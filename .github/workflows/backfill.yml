@@ -1,0 +1,56 @@
+name: Backfill Historical Baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Target rolling window in days (e.g. 30 or 90)"
+        required: true
+        default: "30"
+      max_per_run:
+        description: "Days to process in this run (re-run until 0 missing)"
+        required: true
+        default: "10"
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install chart renderer dependency
+        run: pip install -r requirements.txt
+
+      - name: Stream missing days from adsb.lol archive
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/ingest_day.py \
+            --backfill-days "${{ github.event.inputs.days }}" \
+            --max-per-run "${{ github.event.inputs.max_per_run }}"
+
+      - name: Rebuild static site, Atom feed, and 1200x675 card
+        run: |
+          python3 scripts/build_site.py
+          python3 scripts/render_card.py
+
+      - name: Commit backfilled days and updated Pages artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily docs
+          if git diff --cached --quiet; then
+            echo "No new days to commit."
+          else
+            git commit -m "chore(data): backfill historical GNSS baseline"
+            git push
+          fi

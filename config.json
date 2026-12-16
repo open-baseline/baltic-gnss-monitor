@@ -1,0 +1,87 @@
+{
+  "project": {
+    "name": "Baltic GNSS Monitor",
+    "tagline": "Independent open-data index of GNSS degradation over the Baltic Sea",
+    "site_url": "https://open-baseline.github.io/baltic-gnss-monitor/",
+    "attribution": "Published under Open Baseline. Independent open-data monitoring project; source code and aggregated data are public for independent verification.",
+    "contact": ""
+  },
+  "rules": {
+    "altitude_min_ft": 10000,
+    "nac_p_lt": 8,
+    "nic_lt": 7,
+    "include_mlat_nac_p_zero": true,
+    "anomaly_percentile": 95,
+    "control_max_pct_for_alert": 2.5
+  },
+  "zones": [
+    {
+      "id": "southern_baltic",
+      "name": "Southern Baltic",
+      "subtitle": "Bornholm – Gdansk – Kaliningrad",
+      "role": "target",
+      "bbox": {
+        "lat_min": 54.0,
+        "lat_max": 56.2,
+        "lon_min": 14.0,
+        "lon_max": 21.5
+      },
+      "query": {
+        "lat": 55.1,
+        "lon": 17.8,
+        "radius_nm": 180
+      }
+    },
+    {
+      "id": "central_baltic",
+      "name": "Central Baltic",
+      "subtitle": "Gotland – Lithuania – Latvia – Estonia",
+      "role": "target",
+      "bbox": {
+        "lat_min": 56.2,
+        "lat_max": 59.0,
+        "lon_min": 17.5,
+        "lon_max": 24.5
+      },
+      "query": {
+        "lat": 57.6,
+        "lon": 21.0,
+        "radius_nm": 170
+      }
+    },
+    {
+      "id": "gulf_of_finland",
+      "name": "Gulf of Finland",
+      "subtitle": "Helsinki – Tallinn – St. Petersburg axis",
+      "role": "target",
+      "bbox": {
+        "lat_min": 59.0,
+        "lat_max": 61.0,
+        "lon_min": 22.0,
+        "lon_max": 30.5
+      },
+      "query": {
+        "lat": 60.0,
+        "lon": 26.2,
+        "radius_nm": 160
+      }
+    },
+    {
+      "id": "control_kattegat",
+      "name": "Control · Kattegat",
+      "subtitle": "Western reference zone (Jutland – Kattegat)",
+      "role": "control",
+      "bbox": {
+        "lat_min": 55.5,
+        "lat_max": 57.8,
+        "lon_min": 8.5,
+        "lon_max": 12.2
+      },
+      "query": {
+        "lat": 56.6,
+        "lon": 10.4,
+        "radius_nm": 110
+      }
+    }
+  ]
+}

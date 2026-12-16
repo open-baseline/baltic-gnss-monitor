@@ -1,0 +1,8 @@
+Baltic GNSS Monitor · 2026-12-16 20:21Z (≥10k ft)
+
+• Southern Baltic: 90.0% (9/10)
+• Central Baltic: 63.6% (7/11)
+• Gulf of Finland: 80.0% (4/5)
+• Control · Kattegat: 0.0% (0/11)
+
+Method & data (adsb.lol · ODbL 1.0): https://open-baseline.github.io/baltic-gnss-monitor/

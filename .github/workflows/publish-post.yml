@@ -1,0 +1,49 @@
+name: Publish Approved Social Update
+
+on:
+  schedule:
+    - cron: "30 6 * * 1" # Monday 06:30 UTC (07:30 CET) weekly summary
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Target platform"
+        type: choice
+        options:
+          - x
+          - bluesky
+        default: x
+      dry_run:
+        description: "Dry run only (do not post)"
+        type: boolean
+        default: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Configure 'production-post' in GitHub Settings -> Environments with Required Reviewers
+    # to require explicit 1-click human approval before any post leaves GitHub.
+    environment: production-post
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preview or publish latest_post.txt + latest_card.png
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: |
+          PLATFORM="${{ github.event.inputs.platform || 'x' }}"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 scripts/post_social.py --platform "$PLATFORM"
+          else
+            python3 scripts/post_social.py --platform "$PLATFORM" --live
+          fi
