@@ -1,8 +1,8 @@
-Baltic GNSS Monitor · 2026-12-18
+Baltic GNSS Monitor · 2026-12-19 [>P95]
 
-• Southern Baltic: 47.2% (90d med 44.2%, n=405)
-• Central Baltic: 58.2% (90d med 54.8%, n=354)
-• Gulf of Finland: 61.2% (90d med 68.3%, n=219)
-• Control · Kattegat: 2.1% (n=470)
+• Southern Baltic: 45.1% (90d med 44.2%, n=439)
+• Central Baltic: 64.2% (90d med 54.8%, n=352)
+• Gulf of Finland: 84.2% (90d med 68.3%, n=209)
+• Control · Kattegat: 2.0% (n=501)
 
 Method & CSV (adsb.lol · ODbL 1.0): https://open-baseline.github.io/baltic-gnss-monitor/
