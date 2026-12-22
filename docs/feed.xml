@@ -3,8 +3,15 @@
   <title>Baltic GNSS Monitor</title>
   <subtitle>Independent open-data index of GNSS degradation over the Baltic Sea</subtitle>
   <id>urn:baltic-gnss:feed</id>
-  <updated>2026-12-21T06:15:34Z</updated>
+  <updated>2026-12-22T06:04:23Z</updated>
   <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
+  <entry>
+    <title>Baltic GNSS Monitor · 2026-12-21</title>
+    <id>urn:baltic-gnss:2026-12-21</id>
+    <updated>2026-12-21T06:00:00Z</updated>
+    <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
+    <summary>Southern Baltic: 45.9% (201/438) · Central Baltic: 53.4% (202/378) · Gulf of Finland: 63.8% (139/218) · Control · Kattegat: 3.1% (15/478)</summary>
+  </entry>
   <entry>
     <title>Baltic GNSS Monitor · 2026-12-20</title>
     <id>urn:baltic-gnss:2026-12-20</id>
@@ -95,12 +102,5 @@
     <updated>2026-12-08T06:00:00Z</updated>
     <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
     <summary>Southern Baltic: 35.6% (127/357) · Central Baltic: 44.2% (148/335) · Gulf of Finland: 67.3% (142/211) · Control · Kattegat: 1.8% (7/385)</summary>
-  </entry>
-  <entry>
-    <title>Baltic GNSS Monitor · 2026-12-07</title>
-    <id>urn:baltic-gnss:2026-12-07</id>
-    <updated>2026-12-07T06:00:00Z</updated>
-    <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
-    <summary>Southern Baltic: 37.1% (157/423) · Central Baltic: 49.1% (181/369) · Gulf of Finland: 68.3% (149/218) · Control · Kattegat: 2.8% (14/495)</summary>
   </entry>
 </feed>

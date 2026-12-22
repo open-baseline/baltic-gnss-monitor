@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-21T06:15:05.303803+00:00",
-  "days_count": 15,
+  "generated_at_utc": "2026-12-22T06:03:56.491647+00:00",
+  "days_count": 16,
   "date_range": [
     "2026-12-06",
-    "2026-12-20"
+    "2026-12-21"
   ],
-  "control_latest_pct": 3.3,
+  "control_latest_pct": 3.1,
   "anomaly_triggered": false,
   "anomaly_zones": [],
   "zones": {
@@ -13,67 +13,67 @@
       "name": "Southern Baltic",
       "subtitle": "Bornholm \u2013 Gdansk \u2013 Kaliningrad",
       "role": "target",
-      "days": 15,
-      "median_90d_pct": 44.3,
+      "days": 16,
+      "median_90d_pct": 44.7,
       "p95_90d_pct": 48.7,
-      "last_7d_avg_pct": 46.7,
-      "latest_date": "2026-12-20",
-      "latest_degraded_pct": 49.1,
-      "latest_severe_pct": 37.7,
-      "latest_unique_aircraft": 483,
-      "latest_degraded_aircraft": 237,
-      "latest_mlat_fallback": 65,
-      "latest_drop_in_zone": 223,
+      "last_7d_avg_pct": 46.3,
+      "latest_date": "2026-12-21",
+      "latest_degraded_pct": 45.9,
+      "latest_severe_pct": 37.0,
+      "latest_unique_aircraft": 438,
+      "latest_degraded_aircraft": 201,
+      "latest_mlat_fallback": 60,
+      "latest_drop_in_zone": 187,
       "anomaly": false
     },
     "central_baltic": {
       "name": "Central Baltic",
       "subtitle": "Gotland \u2013 Lithuania \u2013 Latvia \u2013 Estonia",
       "role": "target",
-      "days": 15,
-      "median_90d_pct": 54.9,
+      "days": 16,
+      "median_90d_pct": 54.8,
       "p95_90d_pct": 63.0,
-      "last_7d_avg_pct": 58.6,
-      "latest_date": "2026-12-20",
-      "latest_degraded_pct": 63.0,
-      "latest_severe_pct": 53.1,
-      "latest_unique_aircraft": 403,
-      "latest_degraded_aircraft": 254,
-      "latest_mlat_fallback": 71,
-      "latest_drop_in_zone": 239,
+      "last_7d_avg_pct": 58.2,
+      "latest_date": "2026-12-21",
+      "latest_degraded_pct": 53.4,
+      "latest_severe_pct": 47.4,
+      "latest_unique_aircraft": 378,
+      "latest_degraded_aircraft": 202,
+      "latest_mlat_fallback": 66,
+      "latest_drop_in_zone": 180,
       "anomaly": false
     },
     "gulf_of_finland": {
       "name": "Gulf of Finland",
       "subtitle": "Helsinki \u2013 Tallinn \u2013 St. Petersburg axis",
       "role": "target",
-      "days": 15,
+      "days": 16,
       "median_90d_pct": 68.3,
       "p95_90d_pct": 75.1,
-      "last_7d_avg_pct": 70.1,
-      "latest_date": "2026-12-20",
-      "latest_degraded_pct": 72.1,
-      "latest_severe_pct": 65.5,
-      "latest_unique_aircraft": 229,
-      "latest_degraded_aircraft": 165,
-      "latest_mlat_fallback": 67,
-      "latest_drop_in_zone": 153,
+      "last_7d_avg_pct": 68.5,
+      "latest_date": "2026-12-21",
+      "latest_degraded_pct": 63.8,
+      "latest_severe_pct": 55.5,
+      "latest_unique_aircraft": 218,
+      "latest_degraded_aircraft": 139,
+      "latest_mlat_fallback": 53,
+      "latest_drop_in_zone": 129,
       "anomaly": false
     },
     "control_kattegat": {
       "name": "Control \u00b7 Kattegat",
       "subtitle": "Western reference zone (Jutland \u2013 Kattegat)",
       "role": "control",
-      "days": 15,
-      "median_90d_pct": 2.1,
+      "days": 16,
+      "median_90d_pct": 2.2,
       "p95_90d_pct": 3.7,
-      "last_7d_avg_pct": 2.2,
-      "latest_date": "2026-12-20",
-      "latest_degraded_pct": 3.3,
-      "latest_severe_pct": 2.5,
-      "latest_unique_aircraft": 511,
-      "latest_degraded_aircraft": 17,
-      "latest_mlat_fallback": 3,
+      "last_7d_avg_pct": 2.4,
+      "latest_date": "2026-12-21",
+      "latest_degraded_pct": 3.1,
+      "latest_severe_pct": 2.7,
+      "latest_unique_aircraft": 478,
+      "latest_degraded_aircraft": 15,
+      "latest_mlat_fallback": 4,
       "latest_drop_in_zone": 13,
       "anomaly": false
     }
@@ -274,6 +274,19 @@
         "drop_in_zone_aircraft": 223,
         "degraded_pct": 49.1,
         "severe_pct": 37.7
+      },
+      {
+        "date": "2026-12-21",
+        "zone_id": "southern_baltic",
+        "zone_name": "Southern Baltic",
+        "role": "target",
+        "unique_aircraft": 438,
+        "degraded_aircraft": 201,
+        "severe_aircraft": 162,
+        "mlat_fallback_aircraft": 60,
+        "drop_in_zone_aircraft": 187,
+        "degraded_pct": 45.9,
+        "severe_pct": 37.0
       }
     ],
     "central_baltic": [
@@ -471,6 +484,19 @@
         "drop_in_zone_aircraft": 239,
         "degraded_pct": 63.0,
         "severe_pct": 53.1
+      },
+      {
+        "date": "2026-12-21",
+        "zone_id": "central_baltic",
+        "zone_name": "Central Baltic",
+        "role": "target",
+        "unique_aircraft": 378,
+        "degraded_aircraft": 202,
+        "severe_aircraft": 179,
+        "mlat_fallback_aircraft": 66,
+        "drop_in_zone_aircraft": 180,
+        "degraded_pct": 53.4,
+        "severe_pct": 47.4
       }
     ],
     "gulf_of_finland": [
@@ -668,6 +694,19 @@
         "drop_in_zone_aircraft": 153,
         "degraded_pct": 72.1,
         "severe_pct": 65.5
+      },
+      {
+        "date": "2026-12-21",
+        "zone_id": "gulf_of_finland",
+        "zone_name": "Gulf of Finland",
+        "role": "target",
+        "unique_aircraft": 218,
+        "degraded_aircraft": 139,
+        "severe_aircraft": 121,
+        "mlat_fallback_aircraft": 53,
+        "drop_in_zone_aircraft": 129,
+        "degraded_pct": 63.8,
+        "severe_pct": 55.5
       }
     ],
     "control_kattegat": [
@@ -865,6 +904,19 @@
         "drop_in_zone_aircraft": 13,
         "degraded_pct": 3.3,
         "severe_pct": 2.5
+      },
+      {
+        "date": "2026-12-21",
+        "zone_id": "control_kattegat",
+        "zone_name": "Control \u00b7 Kattegat",
+        "role": "control",
+        "unique_aircraft": 478,
+        "degraded_aircraft": 15,
+        "severe_aircraft": 13,
+        "mlat_fallback_aircraft": 4,
+        "drop_in_zone_aircraft": 13,
+        "degraded_pct": 3.1,
+        "severe_pct": 2.7
       }
     ]
   }
