@@ -16,7 +16,7 @@
   },
   "history": {
     "start_date": "2025-01-01",
-    "auto_backfill_per_run": 12
+    "auto_backfill_per_run": 35
   },
   "zones": [
     {

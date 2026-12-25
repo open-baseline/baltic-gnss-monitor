@@ -174,38 +174,77 @@ HTML_TEMPLATE = """<!doctype html>
 
     .hero-kpi {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       border-bottom: 1px solid var(--grid);
       background: var(--panel);
     }
     .kpi-cell {
-      padding: 14px 18px;
+      padding: 12px 18px;
       border-right: 1px solid var(--grid);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 14px;
     }
     .kpi-cell:last-child { border-right: 0; }
     .kpi-num {
-      font-size: clamp(24px, 3vw, 34px);
+      font-size: clamp(24px, 2.8vw, 32px);
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1;
       letter-spacing: -0.02em;
     }
     .kpi-num.red { color: var(--red); }
+    .kpi-meta {
+      display: flex;
+      flex-direction: column;
+    }
     .kpi-label {
       font-size: 10px;
+      font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--ash);
-      margin-top: 4px;
+      color: var(--bone);
     }
     .kpi-sub {
       font-family: var(--sans);
       font-size: 12px;
       color: var(--ash);
-      margin-top: 2px;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding: 10px 16px 2px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+    .lg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lg-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+    .lg-line {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top: 2.5px solid var(--bone);
+      flex-shrink: 0;
+    }
+    .lg-line.dashed {
+      border-top-style: dashed;
     }
 
     .chart-wrap {
-      padding: 12px 14px 6px;
+      padding: 6px 14px 6px;
       position: relative;
     }
     svg.viz {
@@ -491,7 +530,7 @@ HTML_TEMPLATE = """<!doctype html>
     <!-- 1. UNIFIED EVENTS OVER TIME PLATE -->
     <section class="hero-plate">
       <div class="sub-bar">
-        <span>01 // COMBINED BALTIC GNSS INTERFERENCE EVENTS OVER TIME <span class="ash" id="hero-span"></span></span>
+        <span>01 // BALTIC GNSS INTERFERENCE OVER TIME</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <div class="toggle-group" id="range-toggle">
             <button class="tbtn" data-range="30">30D</button>
@@ -506,11 +545,12 @@ HTML_TEMPLATE = """<!doctype html>
         </div>
       </div>
       <div class="hero-kpi" id="hero-kpi"></div>
+      <div class="legend-bar" id="hero-legend"></div>
       <div class="chart-wrap">
-        <svg id="hero-svg" class="viz" viewBox="0 0 1280 340" role="img" aria-label="Combined Baltic GNSS interference events over time"></svg>
+        <svg id="hero-svg" class="viz" viewBox="0 0 1280 320" role="img" aria-label="Combined Baltic GNSS interference events over time"></svg>
       </div>
       <div class="explain-strip">
-        <div class="explain-tag">PLAIN READOUT</div>
+        <div class="explain-tag">READOUT</div>
         <p class="explain-text" id="explain-text"></p>
       </div>
     </section>
@@ -675,25 +715,22 @@ HTML_TEMPLATE = """<!doctype html>
       document.getElementById('plate-code').textContent =
         `OPEN BASELINE // ${BASELINE.date_range[0]} → ${BASELINE.date_range[1]} (${BASELINE.days_count}D)`;
       readoutEl.innerHTML = `
-        <div class="plate-cell"><span class="lbl">LATEST DAY</span><span class="val">${last.date}</span></div>
-        <div class="plate-cell"><span class="lbl">BALTIC EVENTS</span><span class="val red">${last.bEvents.toLocaleString('en-US')}</span></div>
-        <div class="plate-cell"><span class="lbl">BALTIC SHARE</span><span class="val red">${last.bPct.toFixed(1)}%</span></div>
-        <div class="plate-cell"><span class="lbl">CONTROL</span><span class="val">${last.cPct.toFixed(1)}%</span></div>
+        <div class="plate-cell"><span class="lbl">LATEST FULL DAY</span><span class="val">${last.date}</span></div>
+        <div class="plate-cell"><span class="lbl">LATEST BALTIC</span><span class="val red">${last.bEvents.toLocaleString('en-US')} (${last.bPct.toFixed(1)}%)</span></div>
       `;
     } else if (SNAPSHOT) {
       const bEv = SNAPSHOT.zones.filter(z => z.role === 'target').reduce((s, z) => s + z.degraded_aircraft, 0);
       const bTot = SNAPSHOT.zones.filter(z => z.role === 'target').reduce((s, z) => s + z.unique_aircraft, 0);
-      const cZ = SNAPSHOT.zones.find(z => z.role === 'control');
       readoutEl.innerHTML = `
         <div class="plate-cell"><span class="lbl">SNAPSHOT</span><span class="val">${fmtUtc(SNAPSHOT.window_utc.end)}</span></div>
         <div class="plate-cell"><span class="lbl">BALTIC EVENTS</span><span class="val red">${bEv}/${bTot}</span></div>
-        <div class="plate-cell"><span class="lbl">CONTROL</span><span class="val">${cZ ? cZ.degraded_pct.toFixed(1) : '0.0'}%</span></div>
       `;
     }
 
-    // Hero KPI + Explanation
+    // Hero KPI (3 clean numbers — zero redundant clutter)
     const kpiEl = document.getElementById('hero-kpi');
     const explainEl = document.getElementById('explain-text');
+    let kpiStats = null;
     if (useBaseline && dailyAgg.length) {
       const sumBEvents = dailyAgg.reduce((s, d) => s + d.bEvents, 0);
       const sumBTotal = dailyAgg.reduce((s, d) => s + d.bTotal, 0);
@@ -704,36 +741,34 @@ HTML_TEMPLATE = """<!doctype html>
       const bRate = sumBTotal ? (sumBEvents / sumBTotal) * 100 : 0;
       const cRate = sumCTotal ? (sumCEvents / sumCTotal) * 100 : 0;
       const dropRatio = sumBEvents ? (sumBDrop / sumBEvents) * 100 : 0;
-
-      document.getElementById('hero-span').textContent =
-        `· ${BASELINE.date_range[0]} → ${BASELINE.date_range[1]} (${BASELINE.days_count} DAYS)`;
+      kpiStats = { sumBEvents, sumBTotal, sumCEvents, sumCTotal, avgDaily, bRate, cRate, dropRatio };
 
       kpiEl.innerHTML = `
         <div class="kpi-cell">
           <div class="kpi-num red">${sumBEvents.toLocaleString('en-US')}</div>
-          <div class="kpi-label">Total Baltic Events (${BASELINE.days_count}d)</div>
-          <div class="kpi-sub">~${avgDaily.toLocaleString('en-US')} affected civil flights / day</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-num red">${bRate.toFixed(1)}%</div>
-          <div class="kpi-label">Baltic Affected Share</div>
-          <div class="kpi-sub">${sumBEvents.toLocaleString('en-US')} of ${sumBTotal.toLocaleString('en-US')} aircraft-days</div>
+          <div class="kpi-meta">
+            <span class="kpi-label">Baltic Events (${BASELINE.days_count}d)</span>
+            <span class="kpi-sub">~${avgDaily.toLocaleString('en-US')}/day · ${bRate.toFixed(1)}% of civil flights</span>
+          </div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-num">${sumCEvents.toLocaleString('en-US')}</div>
-          <div class="kpi-label">Kattegat Control Events</div>
-          <div class="kpi-sub">${cRate.toFixed(1)}% of ${sumCTotal.toLocaleString('en-US')} flights (normal sky)</div>
+          <div class="kpi-meta">
+            <span class="kpi-label">Kattegat Control</span>
+            <span class="kpi-sub">${cRate.toFixed(1)}% of ${sumCTotal.toLocaleString('en-US')} flights (normal sky)</span>
+          </div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-num">${dropRatio.toFixed(0)}%</div>
-          <div class="kpi-label">Confirmed Drop-in-Zone</div>
-          <div class="kpi-sub">Entered clean, lost GPS inside corridor</div>
+          <div class="kpi-meta">
+            <span class="kpi-label">Drop-in-Zone</span>
+            <span class="kpi-sub">Entered clean, lost GPS inside corridor</span>
+          </div>
         </div>
       `;
 
       explainEl.innerHTML =
-        `Every red bar is the <strong>total number of civil airliners (≥ 10,000 ft) that lost GPS integrity across the Baltic Sea on a single day</strong> — averaging <strong>${avgDaily.toLocaleString('en-US')} flights/day (${bRate.toFixed(1)}%)</strong>. ` +
-        `<span>By comparison, the western Kattegat control zone records only ${cRate.toFixed(1)}% (${sumCEvents.toLocaleString('en-US')} events total), confirming the disruption is regional interference rather than a data-feed artifact.</span>`;
+        `Daily civil airliners (≥ 10,000 ft) losing GPS integrity across the Baltic Sea (<strong>${bRate.toFixed(1)}%</strong>) vs. Kattegat control (<strong>${cRate.toFixed(1)}%</strong>).`;
     } else {
       kpiEl.innerHTML = `<div class="kpi-cell" style="grid-column:1/-1"><div class="kpi-label">Waiting for daily baseline archives</div></div>`;
       explainEl.textContent = 'Daily combined event counts appear automatically once historical days from adsb.lol are ingested.';
@@ -741,6 +776,7 @@ HTML_TEMPLATE = """<!doctype html>
 
     // Hero Chart Renderer (3 modes x 3 range windows: 30d / 90d / all)
     const heroSvg = document.getElementById('hero-svg');
+    const heroLegend = document.getElementById('hero-legend');
     let currentMode = 'events';
     let currentRange = 'all';
 
@@ -755,17 +791,23 @@ HTML_TEMPLATE = """<!doctype html>
       heroSvg.innerHTML = '';
       const view = slicedDaily();
       if (!useBaseline || view.length < 2) {
+        heroLegend.innerHTML = '';
         const t = svgEl('text', { x: 24, y: 48, fill: '#8A9098', 'font-size': 13, 'font-family': 'monospace' }, heroSvg);
         t.textContent = 'Run Backfill Historical Baseline (≥ 2 days) to display the combined time series.';
         return;
       }
 
-      const W = 1280, H = 340;
-      const padL = 62, padR = 26, padT = 26, padB = 42;
+      const W = 1280, H = 320;
+      const padL = 62, padR = 46, padT = 16, padB = 38;
       const cw = W - padL - padR, ch = H - padT - padB;
       const n = view.length;
 
       if (mode === 'events') {
+        heroLegend.innerHTML = `
+          <span class="lg-item"><i class="lg-swatch" style="background:#EB331E"></i>Baltic events / day (3 corridors)</span>
+          <span class="lg-item"><i class="lg-line" style="border-color:#ECEAE4"></i>7-day rolling average</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:#ECEAE4"></i>Kattegat control (base)</span>
+        `;
         const maxVal = Math.max(100, ...view.map(d => d.bEvents));
         const yTop = Math.ceil(maxVal / 100) * 100;
         const step = yTop <= 400 ? 100 : (yTop <= 1000 ? 200 : Math.ceil(yTop / 5 / 100) * 100);
@@ -789,7 +831,6 @@ HTML_TEMPLATE = """<!doctype html>
             fill: '#EB331E', 'fill-opacity': 0.88, style: 'cursor:pointer',
           }, heroSvg);
 
-          // Control events bar at bottom in bone/ash
           const chCtrl = (d.cEvents / yTop) * ch;
           svgEl('rect', {
             x: cx - barW / 2, y: padT + ch - Math.max(1.5, chCtrl), width: barW, height: Math.max(1.5, chCtrl),
@@ -816,18 +857,18 @@ HTML_TEMPLATE = """<!doctype html>
           });
         });
 
-        // 7-day rolling average crisp bone line
         const avgPts = view.map((d, i) => {
           const x = padL + (i + 0.5) * slotW;
           const y = padT + ch - (d.bEvents7 / yTop) * ch;
           return `${x.toFixed(1)},${y.toFixed(1)}`;
         }).join(' ');
         svgEl('polyline', { points: avgPts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 2.2 }, heroSvg);
-
-        // Inline legend top-left
-        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
-        lg.innerHTML = `<tspan fill="#EB331E">■</tspan> BALTIC EVENTS / DAY   <tspan fill="#ECEAE4">━</tspan> 7D AVG   <tspan fill="#ECEAE4">▪</tspan> KATTEGAT CONTROL (BASE)`;
       } else if (mode === 'share') {
+        heroLegend.innerHTML = `
+          <span class="lg-item"><i class="lg-swatch" style="background:#EB331E"></i>Baltic combined (%)</span>
+          <span class="lg-item"><i class="lg-line dashed" style="border-color:#ECEAE4"></i>7-day rolling average</span>
+          <span class="lg-item"><i class="lg-line dashed" style="border-color:#8A9098"></i>Kattegat control (%)</span>
+        `;
         const yTop = 100;
         for (const v of [0, 20, 40, 60, 80, 100]) {
           const y = padT + ch - (v / yTop) * ch;
@@ -843,10 +884,22 @@ HTML_TEMPLATE = """<!doctype html>
         svgEl('polyline', { points: bPts, fill: 'none', stroke: '#EB331E', 'stroke-width': n > 180 ? 1.5 : 2.6 }, heroSvg);
         svgEl('polyline', { points: b7Pts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, heroSvg);
         svgEl('polyline', { points: cPts, fill: 'none', stroke: '#8A9098', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, heroSvg);
-
-        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
-        lg.innerHTML = `<tspan fill="#EB331E">━</tspan> BALTIC COMBINED (%)   <tspan fill="#ECEAE4">┄</tspan> 7D AVG   <tspan fill="#8A9098">┄</tspan> KATTEGAT CONTROL (%)`;
       } else {
+        const zColors = {
+          gulf_of_finland: '#EB331E',
+          central_baltic: '#ECEAE4',
+          southern_baltic: '#E0A12B',
+          control_kattegat: '#8A9098',
+        };
+        heroLegend.innerHTML = CONFIG.zones.map(z => {
+          const bz = BASELINE.zones[z.id];
+          const med = bz ? ` (${bz.median_90d_pct.toFixed(0)}% med)` : '';
+          const icon = z.role === 'control'
+            ? `<i class="lg-line dashed" style="border-color:${zColors[z.id]}"></i>`
+            : `<i class="lg-swatch" style="background:${zColors[z.id]}"></i>`;
+          return `<span class="lg-item">${icon}${z.name}${med}</span>`;
+        }).join('');
+
         const yTop = 100;
         for (const v of [0, 20, 40, 60, 80, 100]) {
           const y = padT + ch - (v / yTop) * ch;
@@ -854,12 +907,6 @@ HTML_TEMPLATE = """<!doctype html>
           const lbl = svgEl('text', { x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: '#8A9098', 'font-size': 11, 'font-family': 'monospace' }, heroSvg);
           lbl.textContent = v + '%';
         }
-        const zColors = {
-          gulf_of_finland: '#EB331E',
-          central_baltic: '#ECEAE4',
-          southern_baltic: '#E0A12B',
-          control_kattegat: '#6E7781',
-        };
         const dates = view.map(d => d.date);
         const dateSet = new Set(dates);
         const xAt = i => padL + (i / (dates.length - 1)) * cw;
@@ -870,15 +917,13 @@ HTML_TEMPLATE = """<!doctype html>
           svgEl('polyline', {
             points: pts, fill: 'none',
             stroke: zColors[z.id] || '#ECEAE4',
-            'stroke-width': z.role === 'control' ? 1.6 : (n > 180 ? 1.5 : 2.3),
+            'stroke-width': z.role === 'control' ? 1.8 : (n > 180 ? 1.5 : 2.5),
             'stroke-dasharray': z.role === 'control' ? '6 4' : 'none',
           }, heroSvg);
         }
-        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
-        lg.innerHTML = `<tspan fill="#EB331E">━</tspan> GULF OF FINLAND   <tspan fill="#ECEAE4">━</tspan> CENTRAL BALTIC   <tspan fill="#E0A12B">━</tspan> SOUTHERN BALTIC   <tspan fill="#6E7781">┄</tspan> KATTEGAT CONTROL`;
       }
 
-      // X-axis date ticks (adapts automatically from 2 days to 730+ days)
+      // X-axis date ticks (with right-edge safe anchor so last date never clips)
       const maxTicks = 8;
       const stride = Math.max(1, Math.ceil((n - 1) / (maxTicks - 1)));
       const tickIdxs = new Set([0, n - 1]);
@@ -887,7 +932,8 @@ HTML_TEMPLATE = """<!doctype html>
       for (const idx of [...tickIdxs].sort((a, b) => a - b)) {
         const x = mode === 'events' ? padL + (idx + 0.5) * slotW : padL + (idx / (n - 1)) * cw;
         svgEl('line', { x1: x, y1: padT + ch, x2: x, y2: padT + ch + 5, stroke: '#3A3F46', 'stroke-width': 1 }, heroSvg);
-        const lbl = svgEl('text', { x, y: padT + ch + 20, 'text-anchor': 'middle', fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        const anchor = idx === 0 ? 'start' : (idx === n - 1 ? 'end' : 'middle');
+        const lbl = svgEl('text', { x, y: padT + ch + 20, 'text-anchor': anchor, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
         lbl.textContent = n > 120 ? view[idx].date.slice(0, 7) : view[idx].date;
       }
     }
