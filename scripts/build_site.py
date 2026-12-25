@@ -492,10 +492,17 @@ HTML_TEMPLATE = """<!doctype html>
     <section class="hero-plate">
       <div class="sub-bar">
         <span>01 // COMBINED BALTIC GNSS INTERFERENCE EVENTS OVER TIME <span class="ash" id="hero-span"></span></span>
-        <div class="toggle-group" id="metric-toggle">
-          <button class="tbtn active" data-mode="events">EVENTS (N / DAY)</button>
-          <button class="tbtn" data-mode="share">SHARE (%)</button>
-          <button class="tbtn" data-mode="zones">BY ZONE (%)</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <div class="toggle-group" id="range-toggle">
+            <button class="tbtn" data-range="30">30D</button>
+            <button class="tbtn" data-range="90">90D</button>
+            <button class="tbtn active" data-range="all">ALL</button>
+          </div>
+          <div class="toggle-group" id="metric-toggle">
+            <button class="tbtn active" data-mode="events">EVENTS (N / DAY)</button>
+            <button class="tbtn" data-mode="share">SHARE (%)</button>
+            <button class="tbtn" data-mode="zones">BY ZONE (%)</button>
+          </div>
         </div>
       </div>
       <div class="hero-kpi" id="hero-kpi"></div>
@@ -732,11 +739,22 @@ HTML_TEMPLATE = """<!doctype html>
       explainEl.textContent = 'Daily combined event counts appear automatically once historical days from adsb.lol are ingested.';
     }
 
-    // Hero Chart Renderer (3 modes: events / share / zones)
+    // Hero Chart Renderer (3 modes x 3 range windows: 30d / 90d / all)
     const heroSvg = document.getElementById('hero-svg');
+    let currentMode = 'events';
+    let currentRange = 'all';
+
+    function slicedDaily() {
+      if (currentRange === 'all') return dailyAgg;
+      const k = parseInt(currentRange, 10);
+      return dailyAgg.slice(-k);
+    }
+
     function renderHeroChart(mode) {
+      currentMode = mode;
       heroSvg.innerHTML = '';
-      if (!useBaseline || dailyAgg.length < 2) {
+      const view = slicedDaily();
+      if (!useBaseline || view.length < 2) {
         const t = svgEl('text', { x: 24, y: 48, fill: '#8A9098', 'font-size': 13, 'font-family': 'monospace' }, heroSvg);
         t.textContent = 'Run Backfill Historical Baseline (≥ 2 days) to display the combined time series.';
         return;
@@ -745,10 +763,10 @@ HTML_TEMPLATE = """<!doctype html>
       const W = 1280, H = 340;
       const padL = 62, padR = 26, padT = 26, padB = 42;
       const cw = W - padL - padR, ch = H - padT - padB;
-      const n = dailyAgg.length;
+      const n = view.length;
 
       if (mode === 'events') {
-        const maxVal = Math.max(100, ...dailyAgg.map(d => d.bEvents));
+        const maxVal = Math.max(100, ...view.map(d => d.bEvents));
         const yTop = Math.ceil(maxVal / 100) * 100;
         const step = yTop <= 400 ? 100 : (yTop <= 1000 ? 200 : Math.ceil(yTop / 5 / 100) * 100);
 
@@ -760,9 +778,9 @@ HTML_TEMPLATE = """<!doctype html>
         }
 
         const slotW = cw / n;
-        const barW = Math.max(2, Math.min(34, slotW * 0.72));
+        const barW = Math.max(1.2, Math.min(34, slotW * (n > 180 ? 0.92 : 0.72)));
 
-        dailyAgg.forEach((d, i) => {
+        view.forEach((d, i) => {
           const cx = padL + (i + 0.5) * slotW;
           const bh = (d.bEvents / yTop) * ch;
           const by = padT + ch - bh;
@@ -799,7 +817,7 @@ HTML_TEMPLATE = """<!doctype html>
         });
 
         // 7-day rolling average crisp bone line
-        const avgPts = dailyAgg.map((d, i) => {
+        const avgPts = view.map((d, i) => {
           const x = padL + (i + 0.5) * slotW;
           const y = padT + ch - (d.bEvents7 / yTop) * ch;
           return `${x.toFixed(1)},${y.toFixed(1)}`;
@@ -818,13 +836,13 @@ HTML_TEMPLATE = """<!doctype html>
           lbl.textContent = v + '%';
         }
         const xAt = i => padL + (i / (n - 1)) * cw;
-        const bPts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct / yTop) * ch).toFixed(1)}`).join(' ');
-        const b7Pts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct7 / yTop) * ch).toFixed(1)}`).join(' ');
-        const cPts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.cPct / yTop) * ch).toFixed(1)}`).join(' ');
+        const bPts = view.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct / yTop) * ch).toFixed(1)}`).join(' ');
+        const b7Pts = view.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct7 / yTop) * ch).toFixed(1)}`).join(' ');
+        const cPts = view.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.cPct / yTop) * ch).toFixed(1)}`).join(' ');
 
-        svgEl('polyline', { points: bPts, fill: 'none', stroke: '#EB331E', 'stroke-width': 2.8 }, heroSvg);
-        svgEl('polyline', { points: b7Pts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, heroSvg);
-        svgEl('polyline', { points: cPts, fill: 'none', stroke: '#8A9098', 'stroke-width': 2.0, 'stroke-dasharray': '6 4' }, heroSvg);
+        svgEl('polyline', { points: bPts, fill: 'none', stroke: '#EB331E', 'stroke-width': n > 180 ? 1.5 : 2.6 }, heroSvg);
+        svgEl('polyline', { points: b7Pts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, heroSvg);
+        svgEl('polyline', { points: cPts, fill: 'none', stroke: '#8A9098', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, heroSvg);
 
         const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
         lg.innerHTML = `<tspan fill="#EB331E">━</tspan> BALTIC COMBINED (%)   <tspan fill="#ECEAE4">┄</tspan> 7D AVG   <tspan fill="#8A9098">┄</tspan> KATTEGAT CONTROL (%)`;
@@ -842,16 +860,17 @@ HTML_TEMPLATE = """<!doctype html>
           southern_baltic: '#E0A12B',
           control_kattegat: '#6E7781',
         };
-        const dates = dailyAgg.map(d => d.date);
+        const dates = view.map(d => d.date);
+        const dateSet = new Set(dates);
         const xAt = i => padL + (i / (dates.length - 1)) * cw;
         for (const z of CONFIG.zones) {
-          const rows = BASELINE.series[z.id] || [];
+          const rows = (BASELINE.series[z.id] || []).filter(r => dateSet.has(r.date));
           if (rows.length < 2) continue;
           const pts = rows.map(r => `${xAt(dates.indexOf(r.date)).toFixed(1)},${(padT + ch - (r.degraded_pct / yTop) * ch).toFixed(1)}`).join(' ');
           svgEl('polyline', {
             points: pts, fill: 'none',
             stroke: zColors[z.id] || '#ECEAE4',
-            'stroke-width': z.role === 'control' ? 1.8 : 2.3,
+            'stroke-width': z.role === 'control' ? 1.6 : (n > 180 ? 1.5 : 2.3),
             'stroke-dasharray': z.role === 'control' ? '6 4' : 'none',
           }, heroSvg);
         }
@@ -859,8 +878,8 @@ HTML_TEMPLATE = """<!doctype html>
         lg.innerHTML = `<tspan fill="#EB331E">━</tspan> GULF OF FINLAND   <tspan fill="#ECEAE4">━</tspan> CENTRAL BALTIC   <tspan fill="#E0A12B">━</tspan> SOUTHERN BALTIC   <tspan fill="#6E7781">┄</tspan> KATTEGAT CONTROL`;
       }
 
-      // X-axis date ticks (adapts automatically from 2 days to 365+ days)
-      const maxTicks = 7;
+      // X-axis date ticks (adapts automatically from 2 days to 730+ days)
+      const maxTicks = 8;
       const stride = Math.max(1, Math.ceil((n - 1) / (maxTicks - 1)));
       const tickIdxs = new Set([0, n - 1]);
       for (let i = 0; i < n; i += stride) tickIdxs.add(i);
@@ -869,7 +888,7 @@ HTML_TEMPLATE = """<!doctype html>
         const x = mode === 'events' ? padL + (idx + 0.5) * slotW : padL + (idx / (n - 1)) * cw;
         svgEl('line', { x1: x, y1: padT + ch, x2: x, y2: padT + ch + 5, stroke: '#3A3F46', 'stroke-width': 1 }, heroSvg);
         const lbl = svgEl('text', { x, y: padT + ch + 20, 'text-anchor': 'middle', fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
-        lbl.textContent = dailyAgg[idx].date;
+        lbl.textContent = n > 120 ? view[idx].date.slice(0, 7) : view[idx].date;
       }
     }
 
@@ -879,6 +898,14 @@ HTML_TEMPLATE = """<!doctype html>
         document.querySelectorAll('#metric-toggle .tbtn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         renderHeroChart(btn.dataset.mode);
+      });
+    });
+    document.querySelectorAll('#range-toggle .tbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#range-toggle .tbtn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentRange = btn.dataset.range;
+        renderHeroChart(currentMode);
       });
     });
 

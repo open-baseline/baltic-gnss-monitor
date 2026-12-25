@@ -14,6 +14,10 @@
     "anomaly_percentile": 95,
     "control_max_pct_for_alert": 2.5
   },
+  "history": {
+    "start_date": "2025-01-01",
+    "auto_backfill_per_run": 12
+  },
   "zones": [
     {
       "id": "southern_baltic",

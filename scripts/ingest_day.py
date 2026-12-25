@@ -20,12 +20,14 @@ import ssl
 import statistics
 import sys
 import tarfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.json"
 DAILY_DIR = ROOT / "data" / "daily"
+UNAVAILABLE_PATH = DAILY_DIR / "_unavailable.json"
 CSV_PATH = ROOT / "docs" / "data" / "daily_metrics.csv"
 BASELINE_PATH = ROOT / "docs" / "data" / "baseline.json"
 
@@ -354,41 +356,95 @@ def fetch_github_json(url: str) -> dict | list:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def list_prod_releases(year: int, max_pages: int = 4) -> list[tuple[str, str, list[str]]]:
-    found: list[tuple[str, str, list[str]]] = []
-    seen_dates: set[str] = set()
-    for page in range(1, max_pages + 1):
-        releases = fetch_github_json(
-            f"https://api.github.com/repos/adsblol/globe_history_{year}/releases?per_page=100&page={page}"
+def load_unavailable_dates() -> set[str]:
+    if not UNAVAILABLE_PATH.exists():
+        return set()
+    try:
+        return set(json.loads(UNAVAILABLE_PATH.read_text(encoding="utf-8")))
+    except Exception:
+        return set()
+
+
+def save_unavailable_dates(dates: set[str]) -> None:
+    DAILY_DIR.mkdir(parents=True, exist_ok=True)
+    UNAVAILABLE_PATH.write_text(json.dumps(sorted(dates), indent=2), encoding="utf-8")
+
+
+def resolve_release_for_date(date_str: str) -> tuple[str, list[str]] | None:
+    """
+    Looks up adsblol/globe_history_YYYY directly by tag for a specific date.
+    Tries prod-0 first, then staging-0 as fallback. Returns None on HTTP 404.
+    """
+    year = date_str[:4]
+    dotted = date_str.replace("-", ".")
+    for suffix in ("planes-readsb-prod-0", "planes-readsb-staging-0"):
+        tag = f"v{dotted}-{suffix}"
+        url = f"https://api.github.com/repos/adsblol/globe_history_{year}/releases/tags/{tag}"
+        try:
+            rel = fetch_github_json(url)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                continue
+            raise
+        assets = sorted(
+            a["browser_download_url"]
+            for a in rel.get("assets", [])
+            if ".tar" in a.get("name", "")
         )
-        if not releases:
+        if assets:
+            return tag, assets
+    return None
+
+
+def iter_dates_backwards(start_date: dt.date, end_date: dt.date) -> list[str]:
+    days = []
+    cur = end_date
+    while cur >= start_date:
+        days.append(cur.isoformat())
+        cur -= dt.timedelta(days=1)
+    return days
+
+
+def run_date_batch(candidate_dates: list[str], max_count: int, cfg: dict) -> int:
+    today_utc = dt.datetime.now(dt.timezone.utc).date()
+    unavailable = load_unavailable_dates()
+    processed = 0
+
+    for date_str in candidate_dates:
+        if processed >= max_count:
             break
-        for rel in releases:
-            tag = rel.get("tag_name", "")
-            if "planes-readsb-prod-0" not in tag:
-                continue
-            m = re.search(r"v(\d{4})\.(\d{2})\.(\d{2})", tag)
-            if not m:
-                continue
-            date_str = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-            if date_str in seen_dates:
-                continue
-            assets = sorted(
-                a["browser_download_url"]
-                for a in rel.get("assets", [])
-                if ".tar" in a.get("name", "")
-            )
-            if assets:
-                seen_dates.add(date_str)
-                found.append((date_str, tag, assets))
-    return sorted(found, key=lambda x: x[0], reverse=True)
+        if (DAILY_DIR / f"{date_str}.json").exists():
+            continue
+        if date_str in unavailable:
+            continue
 
+        try:
+            resolved = resolve_release_for_date(date_str)
+        except Exception as exc:
+            print(f"Lookup error for {date_str}: {exc} (skipping)")
+            continue
 
-def find_latest_prod_release(year: int) -> tuple[str, str, list[str]]:
-    rels = list_prod_releases(year, max_pages=1)
-    if rels:
-        return rels[0]
-    raise RuntimeError(f"No prod release found in adsblol/globe_history_{year}")
+        if resolved is None:
+            d_obj = dt.date.fromisoformat(date_str)
+            # Only cache 404 permanently once date is >= 3 days old
+            if (today_utc - d_obj).days >= 3:
+                unavailable.add(date_str)
+                save_unavailable_dates(unavailable)
+                print(f"No adsb.lol archive for {date_str} (marked unavailable)")
+            else:
+                print(f"Archive for {date_str} not published yet")
+            continue
+
+        tag, assets = resolved
+        try:
+            process_one_release(date_str, tag, assets, cfg)
+            rebuild_exports(cfg)
+            processed += 1
+        except Exception as exc:
+            print(f"Failed processing {date_str} ({tag}): {exc} (continuing)")
+            continue
+
+    return processed
 
 
 def rebuild_exports(cfg: dict) -> dict | None:
@@ -522,33 +578,28 @@ def main() -> int:
         rebuild_exports(cfg)
         return 0
 
+    hist_cfg = cfg.get("history", {})
+    floor_date = dt.date.fromisoformat(hist_cfg.get("start_date", "2025-01-01"))
+    yesterday = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+
     if args.backfill_days:
-        candidates = list_prod_releases(args.year, max_pages=4)
-        if len(candidates) < args.backfill_days:
-            try:
-                candidates.extend(list_prod_releases(args.year - 1, max_pages=2))
-            except Exception:
-                pass
-        candidates = sorted(candidates, key=lambda x: x[0], reverse=True)[: args.backfill_days]
-        missing = [c for c in candidates if not (DAILY_DIR / f"{c[0]}.json").exists()]
-        to_run = missing[: args.max_per_run]
-        print(f"Backfill target: {len(candidates)}d · missing: {len(missing)} · running this batch: {len(to_run)}")
-        for date_str, tag, assets in to_run:
-            process_one_release(date_str, tag, assets, cfg)
-            rebuild_exports(cfg)
-        if not to_run:
+        window_start = max(floor_date, yesterday - dt.timedelta(days=args.backfill_days - 1))
+        candidates = iter_dates_backwards(window_start, yesterday)
+        n_done = run_date_batch(candidates, args.max_per_run, cfg)
+        print(f"Backfill batch complete: processed {n_done} day(s) (range {window_start} -> {yesterday})")
+        if n_done == 0:
             rebuild_exports(cfg)
         return 0
 
     if args.latest:
-        date_str, tag, assets = find_latest_prod_release(args.year)
-        out_file = DAILY_DIR / f"{date_str}.json"
-        if out_file.exists():
-            print(f"Already processed {date_str} ({tag}). Skipping.")
+        # 1) Always fetch most recent days first (yesterday & day before)
+        # 2) Then automatically backfill missing older days down to history.start_date (2025-01-01)
+        auto_n = int(hist_cfg.get("auto_backfill_per_run", 12))
+        candidates = iter_dates_backwards(floor_date, yesterday)
+        n_done = run_date_batch(candidates, max(1, auto_n), cfg)
+        print(f"Daily + auto-backfill complete: processed {n_done} day(s) toward {floor_date}")
+        if n_done == 0:
             rebuild_exports(cfg)
-            return 0
-        process_one_release(date_str, tag, assets, cfg)
-        rebuild_exports(cfg)
         return 0
 
     if not args.date:

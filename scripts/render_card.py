@@ -209,7 +209,8 @@ def render_png(cfg: dict, baseline: dict | None, snapshot: dict | None) -> None:
         stride = max(1, math.ceil((n - 1) / (max_ticks - 1)))
         tick_idxs = sorted({0, n - 1, *range(0, n, stride)})
         ax.set_xticks(tick_idxs)
-        ax.set_xticklabels([daily[i]["date"][5:] for i in tick_idxs], fontsize=9, family="monospace", color=ASH)
+        ax.set_xticklabels([daily[i]["date"][:7] if n > 120 else daily[i]["date"][5:] for i in tick_idxs],
+                           fontsize=9, family="monospace", color=ASH)
         ax.tick_params(axis="both", length=4, color=RULE, width=1.0)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
