@@ -30,7 +30,7 @@ CITIES = [
     {"name": "STOCKHOLM", "lon": 18.07, "lat": 59.33},
     {"name": "TALLINN", "lon": 24.75, "lat": 59.44},
     {"name": "HELSINKI", "lon": 24.94, "lat": 60.17},
-    {"name": "ST. PETERSBURG", "lon": 30.31, "lat": 59.93, "highlight": True},
+    {"name": "ST. PETERSBURG", "lon": 30.31, "lat": 59.93, "highlight": True, "align": "end"},
 ]
 
 HTML_TEMPLATE = """<!doctype html>
@@ -322,6 +322,14 @@ HTML_TEMPLATE = """<!doctype html>
     }
     .bar-sev { background: var(--red); height: 100%; }
     .bar-deg { background: var(--ochre); height: 100%; }
+    .zs-spark {
+      width: 100%;
+      height: 52px;
+      display: block;
+      margin: 6px 0 8px;
+      background: #0D0F11;
+      border: 1px solid var(--grid);
+    }
     .zs-meta {
       display: flex;
       justify-content: space-between;
@@ -899,6 +907,7 @@ HTML_TEMPLATE = """<!doctype html>
     for (const z of stripData) {
       const isCtrl = z.role === 'control';
       const modPct = Math.max(0, z.degraded_pct - z.severe_pct);
+      const zSeries = (useBaseline && BASELINE.series && BASELINE.series[z.id]) ? BASELINE.series[z.id] : [];
       const div = document.createElement('div');
       div.className = 'zone-strip' + (isCtrl ? ' control' : '');
       div.innerHTML = `
@@ -907,16 +916,79 @@ HTML_TEMPLATE = """<!doctype html>
           <span class="zs-pct ${!isCtrl && z.degraded_pct >= 20 ? 'red' : ''}">${z.degraded_pct.toFixed(1)}%</span>
         </div>
         <div class="zs-sub">${z.subtitle}</div>
-        <div class="bar-rail">
+        <div class="bar-rail" title="Latest day: red = severe (NIC/NACp=0), ochre = moderate">
           <div class="bar-sev" style="width:${Math.min(100, z.severe_pct)}%"></div>
           <div class="bar-deg" style="width:${Math.min(100 - z.severe_pct, modPct)}%"></div>
         </div>
+        <div class="zs-spark-host"></div>
         <div class="zs-meta">
           <span>EVENTS: <strong>${z.degraded_aircraft}</strong> / ${z.unique_aircraft}</span>
           <span>MLAT: <strong>${z.mlat_fallback_aircraft ?? 0}</strong></span>
           <span>${z.median_90d_pct != null ? `MEDIAN: <strong>${z.median_90d_pct.toFixed(1)}%</strong>` : `SEVERE: <strong>${z.severe_pct.toFixed(1)}%</strong>`}</span>
         </div>
       `;
+
+      // Mini historical sparkline (fixed 0-100% scale across all 4 zones for honest visual comparison)
+      if (zSeries.length >= 2) {
+        const host = div.querySelector('.zs-spark-host');
+        const sw = 420, sh = 54;
+        const padL = 26, padR = 6, padT = 6, padB = 6;
+        const iw = sw - padL - padR, ih = sh - padT - padB;
+        const sp = svgEl('svg', { class: 'zs-spark', viewBox: `0 0 ${sw} ${sh}` }, host);
+
+        // 0% and 50% subtle reference hairlines
+        for (const gv of [0, 50, 100]) {
+          const gy = padT + ih - (gv / 100) * ih;
+          svgEl('line', { x1: padL, y1: gy, x2: sw - padR, y2: gy, stroke: '#1E2125', 'stroke-width': 0.8 }, sp);
+        }
+        const t100 = svgEl('text', { x: padL - 4, y: padT + 5, 'text-anchor': 'end', fill: '#5E646C', 'font-size': 7.5, 'font-family': 'monospace' }, sp);
+        t100.textContent = '100';
+        const t0 = svgEl('text', { x: padL - 4, y: padT + ih, 'text-anchor': 'end', fill: '#5E646C', 'font-size': 7.5, 'font-family': 'monospace' }, sp);
+        t0.textContent = '0%';
+
+        // Median dashed hairline
+        if (z.median_90d_pct != null) {
+          const my = padT + ih - (z.median_90d_pct / 100) * ih;
+          svgEl('line', {
+            x1: padL, y1: my, x2: sw - padR, y2: my,
+            stroke: isCtrl ? '#5E646C' : '#8A9098',
+            'stroke-width': 0.9, 'stroke-dasharray': '3 3',
+          }, sp);
+        }
+
+        // Sharp 90-degree daily bars (scales smoothly from 2 days to 365+ days)
+        const slot = iw / zSeries.length;
+        const bw = Math.max(1.2, Math.min(14, slot * 0.72));
+        zSeries.forEach((r, i) => {
+          const cx = padL + (i + 0.5) * slot;
+          const bh = Math.max(1, (r.degraded_pct / 100) * ih);
+          const by = padT + ih - bh;
+          const bar = svgEl('rect', {
+            x: cx - bw / 2, y: by, width: bw, height: bh,
+            fill: isCtrl ? '#ECEAE4' : '#EB331E',
+            'fill-opacity': isCtrl ? 0.65 : 0.85,
+            style: 'cursor:pointer',
+          }, sp);
+          bar.addEventListener('mouseenter', () => {
+            bar.setAttribute('fill-opacity', '1');
+            tip.style.display = 'block';
+            tip.innerHTML = `
+              <strong>${z.name} · ${r.date}</strong><br/>
+              Degraded: <span style="color:${isCtrl ? '#ECEAE4' : '#EB331E'}">${r.degraded_pct.toFixed(1)}%</span> (${r.degraded_aircraft}/${r.unique_aircraft})<br/>
+              Severe: ${r.severe_pct.toFixed(1)}% · MLAT: ${r.mlat_fallback_aircraft}
+            `;
+          });
+          bar.addEventListener('mousemove', ev => {
+            tip.style.left = (ev.clientX + 14) + 'px';
+            tip.style.top = (ev.clientY - 12) + 'px';
+          });
+          bar.addEventListener('mouseleave', () => {
+            bar.setAttribute('fill-opacity', isCtrl ? '0.65' : '0.85');
+            tip.style.display = 'none';
+          });
+        });
+      }
+
       stripsEl.appendChild(div);
     }
 
@@ -967,8 +1039,11 @@ HTML_TEMPLATE = """<!doctype html>
     for (const c of CITIES) {
       const [x, y] = proj(c.lon, c.lat);
       svgEl('rect', { x: x - 2, y: y - 2, width: 4, height: 4, fill: c.highlight ? '#ECEAE4' : '#5E646C' }, mapSvg);
+      const isEnd = c.align === 'end';
       const t = svgEl('text', {
-        x: x + 6, y: y + 3,
+        x: isEnd ? x - 6 : x + 6,
+        y: isEnd ? y + 12 : y + 3,
+        'text-anchor': isEnd ? 'end' : 'start',
         fill: c.highlight ? '#ECEAE4' : '#8A9098',
         'font-size': c.highlight ? 9.5 : 8.5,
         'font-weight': c.highlight ? 700 : 400,
