@@ -15,7 +15,7 @@
     "control_max_pct_for_alert": 2.5
   },
   "history": {
-    "start_date": "2025-01-01",
+    "start_date": "2026-01-01",
     "auto_backfill_per_run": 35
   },
   "zones": [
