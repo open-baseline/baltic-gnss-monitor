@@ -3,430 +3,532 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Baltic GNSS Monitor</title>
+  <title>Baltic GNSS Monitor · Forensic Evidence Plate</title>
   <link rel="alternate" type="application/atom+xml" title="Baltic GNSS Monitor Feed" href="feed.xml" />
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
     :root {
-      --bg: #f6f4ef;
-      --paper: #fdfcf9;
-      --ink: #16181c;
-      --muted: #5d626b;
-      --line: #dcd7cc;
-      --clean: #2a6b5c;
-      --clean-soft: #e4f0ec;
-      --degraded: #c47218;
-      --degraded-soft: #faecd8;
-      --severe: #b83227;
-      --severe-soft: #f9e2df;
-      --control: #4a5a70;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-      --serif: Georgia, "Times New Roman", serif;
+      --bg: #0B0C0D;
+      --panel: #101214;
+      --land: #16181B;
+      --coast: #5E646C;
+      --grid: #1E2125;
+      --rule: #3A3F46;
+      --bone: #ECEAE4;
+      --ash: #8A9098;
+      --red: #EB331E;
+      --ochre: #E0A12B;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
     }
 
-    * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.5;
+      color: var(--bone);
+      font-family: var(--mono);
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
 
-    .wrap {
-      max-width: 1120px;
+    .shell {
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 36px 24px 72px;
+      padding: 18px 20px 64px;
     }
 
-    header {
-      border-top: 3px solid var(--ink);
-      border-bottom: 1px solid var(--line);
-      padding: 20px 0 22px;
-      margin-bottom: 28px;
-    }
-
-    .kicker {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 3px;
-      font-weight: 600;
-      font-size: 11px;
-      background: #e9e4d9;
-      color: var(--ink);
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 0 0 10px;
-      line-height: 1.15;
-    }
-
-    .lead {
-      font-size: 15.5px;
-      color: #31353d;
-      max-width: 76ch;
-      margin: 0;
-    }
-
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px 26px;
-      margin-top: 16px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .meta-strip strong { color: var(--ink); font-weight: 600; }
-
-    .section-title {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 34px 0 14px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: baseline;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 6px;
-    }
-
-    .cards {
+    /* Top plate header bar */
+    .plate-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: 10px 1fr auto;
+      border: 1px solid var(--rule);
+      background: var(--panel);
+      margin-bottom: 16px;
     }
-
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 18px 18px 16px;
+    .plate-flag { background: var(--red); }
+    .plate-id {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 16px;
+    }
+    .plate-id h1 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: clamp(19px, 2.4vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .plate-code {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ash);
+      text-transform: uppercase;
+    }
+    .plate-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      border-left: 1px solid var(--rule);
+    }
+    .plate-cell {
+      padding: 10px 16px;
+      border-right: 1px solid var(--grid);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
     }
+    .plate-cell:last-child { border-right: 0; }
+    .plate-cell .lbl { font-size: 9px; color: var(--ash); margin-bottom: 2px; }
+    .plate-cell .val { font-size: 14px; font-weight: 700; color: var(--bone); }
+    .plate-cell .val.red { color: var(--red); }
 
-    .card.control {
-      border-style: dashed;
-      background: #f8f7f3;
+    /* Unified Hero Events Plate */
+    .hero-plate {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      margin-bottom: 18px;
     }
-
-    .card-head {
+    .sub-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--panel);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
+    .ash { color: var(--ash); }
 
-    .card h2 { font-size: 16px; margin: 0; font-weight: 650; }
-
-    .badge {
+    .toggle-group {
+      display: flex;
+      border: 1px solid var(--rule);
+    }
+    .tbtn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ash);
       font-family: var(--mono);
       font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 6px;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-
-    .badge.control { background: #e3e8ef; color: var(--control); }
-    .badge.severe { background: var(--severe-soft); color: var(--severe); }
-    .badge.degraded { background: var(--degraded-soft); color: var(--degraded); }
-    .badge.clean { background: var(--clean-soft); color: var(--clean); }
-
-    .subtitle { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-
-    .big-num {
-      font-family: var(--mono);
-      font-size: 36px;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+    .tbtn:last-child { border-right: 0; }
+    .tbtn:hover { color: var(--bone); background: var(--grid); }
+    .tbtn.active { background: var(--bone); color: var(--bg); }
+
+    .hero-kpi {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--grid);
+      background: var(--panel);
+    }
+    .kpi-cell {
+      padding: 14px 18px;
+      border-right: 1px solid var(--grid);
+    }
+    .kpi-cell:last-child { border-right: 0; }
+    .kpi-num {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .kpi-num.red { color: var(--red); }
+    .kpi-label {
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ash);
+      margin-top: 2px;
     }
 
-    .big-label { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
-
-    .bar-track {
-      height: 8px;
-      background: #e9e5dc;
-      width: 100%;
-      overflow: hidden;
-      display: flex;
-      margin-bottom: 12px;
-    }
-
-    .bar-severe { background: var(--severe); height: 100%; }
-    .bar-degraded { background: var(--degraded); height: 100%; }
-
-    .stats-row {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      border-top: 1px solid #ece8df;
-      padding-top: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stats-row strong { color: var(--ink); }
-
-    .panel {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 16px;
+    .chart-wrap {
+      padding: 12px 14px 6px;
       position: relative;
     }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-
     svg.viz {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    #map-svg {
-      background: #e8eef0;
-      border: 1px solid #d2dbe0;
+    .explain-strip {
+      padding: 12px 16px;
+      border-top: 1px solid var(--rule);
+      background: var(--panel);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 18px;
+      align-items: baseline;
+    }
+    .explain-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      white-space: nowrap;
+    }
+    .explain-text {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--bone);
+      margin: 0;
+      max-width: 96ch;
+    }
+    .explain-text span { color: var(--ash); }
+
+    /* Main Forensic Workspace: Map + Zones */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(360px, 1fr);
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      margin-bottom: 18px;
+    }
+    .chart-col {
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-frame {
+      flex: 1;
+      background: var(--bg);
+      position: relative;
+    }
+    #map-svg { cursor: crosshair; }
+
+    .chart-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      border-top: 1px solid var(--rule);
+      background: var(--panel);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ash);
     }
 
-    .tooltip {
-      position: fixed;
-      pointer-events: none;
-      background: #16181c;
-      color: #f6f4ef;
-      font-family: var(--mono);
+    .matrix-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .zone-strip {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--grid);
+    }
+    .zone-strip.control {
+      border-top: 2px solid var(--bone);
+      border-bottom: 0;
+      background: var(--panel);
+    }
+    .zs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .zs-name {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .zs-pct {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .zs-pct.red { color: var(--red); }
+    .zs-sub {
+      font-family: var(--sans);
       font-size: 11.5px;
-      padding: 8px 10px;
-      border-radius: 3px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-      display: none;
-      z-index: 20;
-      line-height: 1.45;
+      color: var(--ash);
+      margin: 2px 0 10px;
     }
+    .bar-rail {
+      height: 10px;
+      background: var(--grid);
+      display: flex;
+      margin-bottom: 8px;
+    }
+    .bar-sev { background: var(--red); height: 100%; }
+    .bar-deg { background: var(--ochre); height: 100%; }
+    .zs-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--ash);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .zs-meta strong { color: var(--bone); }
 
+    .tick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .tick {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .tick.sev { background: var(--red); }
+    .tick.deg {
+      border: 1.5px solid var(--ochre);
+      background: linear-gradient(135deg, transparent 50%, var(--ochre) 50%);
+    }
+    .tick.nom { border: 1.5px solid var(--bone); }
+
+    /* Table & Press Section */
+    .block {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      margin-bottom: 18px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      font-size: 13px;
+      font-size: 12px;
     }
-
     th, td {
-      padding: 9px 12px;
+      padding: 8px 12px;
       text-align: left;
-      border-bottom: 1px solid #ebe7de;
-      font-variant-numeric: tabular-nums;
+      border-bottom: 1px solid var(--grid);
     }
-
     th {
-      font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      background: #f2efe8;
+      color: var(--ash);
+      background: var(--panel);
+      border-bottom: 1px solid var(--rule);
     }
-
-    td.mono { font-family: var(--mono); font-size: 12px; }
-
-    .sev-dot {
+    .sev-sq {
       display: inline-block;
       width: 8px;
       height: 8px;
-      border-radius: 50%;
       margin-right: 6px;
+      vertical-align: 0;
     }
 
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      border: 1px solid var(--rule);
+      background: var(--panel);
     }
-
-    @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    .note-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
+    .col-box {
       padding: 18px 20px;
-      font-size: 14px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--ash);
     }
-
-    .note-box h3 {
-      font-size: 13px;
+    .col-box:first-child { border-right: 1px solid var(--rule); }
+    .col-box h3 {
       margin: 0 0 10px;
       font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: var(--bone);
     }
-
-    .note-box ul { margin: 0; padding-left: 18px; }
-    .note-box li { margin-bottom: 6px; }
+    .col-box ul { margin: 0; padding-left: 16px; }
+    .col-box li { margin-bottom: 6px; }
+    .col-box strong { color: var(--bone); }
 
     .dl-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin: 12px 0;
     }
-
     .dl-btn {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bone);
       text-decoration: none;
-      border: 1px solid var(--ink);
-      padding: 6px 11px;
+      border: 1px solid var(--rule);
+      padding: 6px 10px;
       background: var(--bg);
     }
+    .dl-btn:hover { background: var(--bone); color: var(--bg); border-color: var(--bone); }
 
-    .dl-btn:hover { background: var(--ink); color: var(--paper); }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #000000;
+      color: var(--bone);
+      border: 1px solid var(--bone);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 8px 10px;
+      display: none;
+      z-index: 30;
+      line-height: 1.45;
+    }
 
     footer {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ash);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
     }
+
+    @media (max-width: 960px) {
+      .plate-bar { grid-template-columns: 8px 1fr; }
+      .plate-readout { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--rule); }
+      .hero-kpi { grid-template-columns: 1fr 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+      .chart-col { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .two-col { grid-template-columns: 1fr; }
+      .col-box:first-child { border-right: 0; border-bottom: 1px solid var(--rule); }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="kicker">
-        <span class="pill" id="mode-pill">Open Data Index</span>
-        <span>GNSS Integrity · Civil Aviation ≥ 10,000 ft</span>
+  <div class="shell">
+    <header class="plate-bar">
+      <div class="plate-flag"></div>
+      <div class="plate-id">
+        <h1>Baltic GNSS Monitor</h1>
+        <span class="plate-code" id="plate-code">OPEN BASELINE // FORENSIC PLATE</span>
       </div>
-      <h1>Baltic GNSS Monitor</h1>
-      <p class="lead">
-        Continuous measurement of satellite navigation degradation (<code>NIC</code> and <code>NACp</code>)
-        broadcast by civil aircraft above 10,000 ft across three Baltic Sea corridors, benchmarked against a
-        western control zone over Kattegat.
-      </p>
-      <div class="meta-strip" id="meta-strip"></div>
+      <div class="plate-readout" id="plate-readout"></div>
     </header>
 
-    <div class="section-title">
-      <span>1 · Zone Summary</span>
-      <span id="zone-note">Unique aircraft ≥ 10,000 ft · ADS-B + MLAT fallback (NACp = 0)</span>
-    </div>
-    <section class="cards" id="zone-cards"></section>
-
-    <div class="section-title">
-      <span>2 · Multi-Day Trend &amp; Baseline</span>
-      <span id="trend-note">Daily share of affected aircraft (%)</span>
-    </div>
-    <section class="panel" id="trend-panel"></section>
-
-    <div class="section-title" id="map-heading">
-      <span>3 · Geographic Snapshot</span>
-      <span>Hover over an aircraft for raw ADS-B parameters</span>
-    </div>
-    <section class="panel" id="map-panel">
-      <div class="legend">
-        <span><i class="dot" style="background: var(--clean)"></i>Nominal (NIC ≥ 7, NACp ≥ 8)</span>
-        <span><i class="dot" style="background: var(--degraded)"></i>Degraded (NIC &lt; 7 or NACp &lt; 8)</span>
-        <span><i class="dot" style="background: var(--severe)"></i>Severe outage (NIC = 0 or NACp = 0)</span>
+    <!-- 1. UNIFIED EVENTS OVER TIME PLATE -->
+    <section class="hero-plate">
+      <div class="sub-bar">
+        <span>01 // COMBINED BALTIC GNSS INTERFERENCE EVENTS OVER TIME <span class="ash" id="hero-span"></span></span>
+        <div class="toggle-group" id="metric-toggle">
+          <button class="tbtn active" data-mode="events">EVENTS (N / DAY)</button>
+          <button class="tbtn" data-mode="share">SHARE (%)</button>
+          <button class="tbtn" data-mode="zones">BY ZONE (%)</button>
+        </div>
       </div>
-      <svg id="map-svg" class="viz" viewBox="0 0 960 470" role="img" aria-label="Baltic Sea monitoring zones"></svg>
+      <div class="hero-kpi" id="hero-kpi"></div>
+      <div class="chart-wrap">
+        <svg id="hero-svg" class="viz" viewBox="0 0 1280 340" role="img" aria-label="Combined Baltic GNSS interference events over time"></svg>
+      </div>
+      <div class="explain-strip">
+        <div class="explain-tag">PLAIN READOUT</div>
+        <p class="explain-text" id="explain-text"></p>
+      </div>
     </section>
 
-    <div class="section-title">
-      <span>4 · Independent Verification · Sample Affected Aircraft</span>
-      <span id="sample-count"></span>
-    </div>
-    <section style="overflow-x: auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>Zone</th>
-            <th>Callsign</th>
-            <th>ICAO</th>
-            <th>Type</th>
-            <th>Altitude</th>
-            <th>Min NIC</th>
-            <th>Min NACp</th>
-            <th>Position</th>
-          </tr>
-        </thead>
-        <tbody id="sample-rows"></tbody>
-      </table>
+    <!-- 2. HYDROGRAPHIC PLATE + ZONE BREAKDOWN -->
+    <section class="workspace">
+      <div class="chart-col">
+        <div class="sub-bar">
+          <span>02 // HYDROGRAPHIC EVIDENCE PLATE · 54°N–61°N / 08°E–31°E</span>
+          <span class="ash" id="map-status">LATEST SNAPSHOT</span>
+        </div>
+        <div class="chart-frame">
+          <svg id="map-svg" class="viz" viewBox="0 0 840 470" role="img" aria-label="Baltic Sea monitoring zones"></svg>
+        </div>
+        <div class="chart-foot">
+          <span id="cursor-coord">CURSOR: --.--°N  --.--°E</span>
+          <span>■ SEVERE (NIC/NACP=0) · ◪ DEGRADED · □ NOMINAL</span>
+        </div>
+      </div>
+      <div class="matrix-col">
+        <div class="sub-bar">
+          <span>03 // CORRIDOR BREAKDOWN</span>
+          <span class="ash" id="zone-sub-tag">LATEST FULL DAY</span>
+        </div>
+        <div id="zone-strips"></div>
+      </div>
     </section>
 
-    <div class="section-title">
-      <span>5 · Data for Press &amp; Methodology</span>
-      <span>Reproducible · CC BY 4.0 / ODbL 1.0</span>
-    </div>
+    <!-- 3. INDEPENDENT VERIFICATION SAMPLES -->
+    <section class="block">
+      <div class="sub-bar">
+        <span>04 // VERIFIABLE AIRCRAFT SAMPLES (LATEST SNAPSHOT)</span>
+        <span class="ash" id="sample-count"></span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Zone</th>
+              <th>Callsign</th>
+              <th>ICAO</th>
+              <th>Type</th>
+              <th>Altitude</th>
+              <th>Min NIC</th>
+              <th>Min NACp</th>
+              <th>Position</th>
+            </tr>
+          </thead>
+          <tbody id="sample-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. METHODOLOGY & PRESS DATA -->
     <section class="two-col">
-      <div class="note-box">
-        <h3>Methodology &amp; Caveats</h3>
+      <div class="col-box">
+        <h3>05 // Methodology &amp; Caveats</h3>
         <ul>
-          <li><strong>ADS-B + MLAT fallback (<code>NACp = 0</code>):</strong> Under heavy interference, modern airliners lose GNSS position and fall back to ground-based MLAT while still transmitting <code>nac_p = 0</code>. Legacy non-ADS-B aircraft (<code>nac_p = null</code>) are excluded.</li>
-          <li><strong>Altitude filter ≥ 10,000 ft:</strong> Removes terrain masking and airport-vicinity noise while preserving line-of-sight to ground transmitters.</li>
-          <li><strong>Unique aircraft per window:</strong> Each ICAO hex is counted once per zone so a single faulty transponder cannot dominate totals.</li>
-          <li><strong>Control zone (Kattegat):</strong> If the control zone rises alongside Baltic corridors, treat the spike as a feed artifact rather than RF interference.</li>
-          <li><strong>Limits:</strong> Raw <code>NIC/NACp</code> captures GNSS loss and degradation but does not alone distinguish jamming from sophisticated spoofing.</li>
+          <li><strong>Combined Event Count:</strong> Daily sum of unique civil aircraft (≥ 10,000 ft) experiencing degraded GNSS (<code>NIC &lt; 7</code>, <code>NACp &lt; 8</code>, or MLAT fallback with <code>NACp = 0</code>) across all three Baltic corridors, benchmarked against the western Kattegat control zone.</li>
+          <li><strong>MLAT Fallback (<code>NACp = 0</code>):</strong> Under heavy jamming, modern airliners lose GNSS position and revert to ground-based MLAT while still broadcasting <code>nac_p = 0</code>. Legacy non-ADS-B aircraft (<code>nac_p = null</code>) are excluded.</li>
+          <li><strong>Traffic Volume Note:</strong> Holiday flight reductions lower absolute event counts even when jamming intensity remains high — toggle <strong>SHARE (%)</strong> above to inspect rate independent of traffic volume.</li>
+          <li><strong>Limits:</strong> Raw <code>NIC/NACp</code> captures GNSS degradation and loss, but does not alone separate jamming from sophisticated spoofing.</li>
         </ul>
       </div>
-      <div class="note-box">
-        <h3>Download &amp; Verification</h3>
+      <div class="col-box">
+        <h3>06 // Press &amp; Open Data (CC BY 4.0 / ODbL 1.0)</h3>
         <p style="margin:0 0 10px">
-          All aggregated time series are published as plain files for journalists and researchers.
+          All daily counts, rates, and baselines are published as plain static files for journalists and researchers.
           Free to reuse with attribution to <strong>Baltic GNSS Monitor</strong> and <strong>adsb.lol (ODbL 1.0)</strong>.
         </p>
         <div class="dl-links">
@@ -436,12 +538,12 @@
           <a class="dl-btn" href="latest_card.png">latest_card.png</a>
           <a class="dl-btn" href="feed.xml">Atom feed</a>
         </div>
-        <p style="margin:12px 0 0; font-size:12.5px; color:var(--muted)" id="attribution-line"></p>
+        <p style="margin:12px 0 0; font-size:12px;" id="attribution-line"></p>
       </div>
     </section>
 
     <footer>
-      <span>Underlying ADS-B data: adsb.lol (Open Database License · ODbL 1.0)</span>
+      <span>SOURCE: ADSB.LOL (ODBL 1.0) · NATURAL EARTH 1:50M · ZERO COOKIES / ZERO TRACKERS</span>
       <span id="footer-build"></span>
     </footer>
   </div>
@@ -453,46 +555,293 @@
     const SNAPSHOT = {"generated_at_utc": "2026-12-25T06:05:49.547247+00:00", "mode": "live_snapshot", "snapshot_count": 2, "window_utc": {"start": "2026-12-25T06:05:22.663391+00:00", "end": "2026-12-25T06:05:43.625023+00:00"}, "sources": ["adsb.lol"], "zones": [{"id": "southern_baltic", "name": "Southern Baltic", "subtitle": "Bornholm \u2013 Gdansk \u2013 Kaliningrad", "role": "target", "bbox": {"lat_min": 54.0, "lat_max": 56.2, "lon_min": 14.0, "lon_max": 21.5}, "unique_aircraft": 8, "degraded_aircraft": 1, "severe_aircraft": 1, "mlat_fallback_aircraft": 0, "drop_in_zone_aircraft": 0, "degraded_pct": 12.5, "severe_pct": 12.5, "diagnostics": {"raw_in_radius": 71, "in_bbox": 24, "excluded_non_adsb": 0, "excluded_low_alt": 8, "excluded_no_gnss": 0, "valid_observations": 16}, "affected_samples": [{"hex": "155c55", "flight": "SDM6323", "type": "SU95", "alt_ft": 23125, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": false, "severity": "severe", "lat": 55.973, "lon": 20.295}]}, {"id": "central_baltic", "name": "Central Baltic", "subtitle": "Gotland \u2013 Lithuania \u2013 Latvia \u2013 Estonia", "role": "target", "bbox": {"lat_min": 56.2, "lat_max": 59.0, "lon_min": 17.5, "lon_max": 24.5}, "unique_aircraft": 13, "degraded_aircraft": 3, "severe_aircraft": 2, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 2, "degraded_pct": 23.1, "severe_pct": 15.4, "diagnostics": {"raw_in_radius": 68, "in_bbox": 26, "excluded_non_adsb": 0, "excluded_low_alt": 0, "excluded_no_gnss": 0, "valid_observations": 26}, "affected_samples": [{"hex": "461e15", "flight": "FIN2KD", "type": "E190", "alt_ft": 39250, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": true, "severity": "severe", "lat": 58.931, "lon": 22.633}, {"hex": "461f6e", "flight": "FIN78D", "type": "A320", "alt_ft": 36000, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": false, "severity": "severe", "lat": 57.205, "lon": 19.479}, {"hex": "461f39", "flight": "FIN1703", "type": "A319", "alt_ft": 35000, "min_nic": 6, "min_nac_p": 9, "mlat_fallback": false, "severity": "degraded", "lat": 56.832, "lon": 18.869}]}, {"id": "gulf_of_finland", "name": "Gulf of Finland", "subtitle": "Helsinki \u2013 Tallinn \u2013 St. Petersburg axis", "role": "target", "bbox": {"lat_min": 59.0, "lat_max": 61.0, "lon_min": 22.0, "lon_max": 30.5}, "unique_aircraft": 8, "degraded_aircraft": 4, "severe_aircraft": 4, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 1, "degraded_pct": 50.0, "severe_pct": 50.0, "diagnostics": {"raw_in_radius": 43, "in_bbox": 29, "excluded_non_adsb": 3, "excluded_low_alt": 12, "excluded_no_gnss": 0, "valid_observations": 14}, "affected_samples": [{"hex": "151e21", "flight": "PBD6835", "type": "B738", "alt_ft": 36000, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": true, "severity": "severe", "lat": 59.691, "lon": 24.056}, {"hex": "461f36", "flight": "FIN5R", "type": "A319", "alt_ft": 29950, "min_nic": 0, "min_nac_p": 9, "mlat_fallback": false, "severity": "severe", "lat": 59.383, "lon": 23.579}, {"hex": "461fa7", "flight": "FIN1DH", "type": "A321", "alt_ft": 26225, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": false, "severity": "severe", "lat": 59.565, "lon": 23.903}, {"hex": "502d95", "flight": "BTI31G", "type": "BCS3", "alt_ft": 10200, "min_nic": 0, "min_nac_p": 8, "mlat_fallback": false, "severity": "severe", "lat": 59.051, "lon": 25.009}]}, {"id": "control_kattegat", "name": "Control \u00b7 Kattegat", "subtitle": "Western reference zone (Jutland \u2013 Kattegat)", "role": "control", "bbox": {"lat_min": 55.5, "lat_max": 57.8, "lon_min": 8.5, "lon_max": 12.2}, "unique_aircraft": 2, "degraded_aircraft": 0, "severe_aircraft": 0, "mlat_fallback_aircraft": 0, "drop_in_zone_aircraft": 0, "degraded_pct": 0.0, "severe_pct": 0.0, "diagnostics": {"raw_in_radius": 42, "in_bbox": 14, "excluded_non_adsb": 0, "excluded_low_alt": 11, "excluded_no_gnss": 0, "valid_observations": 3}, "affected_samples": []}], "map_points": [{"zone_id": "southern_baltic", "hex": "502daa", "flight": "BTI6VP", "aircraft_type": "BCS3", "lat": 54.2935, "lon": 15.6888, "alt_ft": 36000, "min_nic": 8, "min_nac_p": 10, "mlat_fallback": false, "status": "clean"}, {"zone_id": "southern_baltic", "hex": "485814", "flight": "KLM62P", "aircraft_type": "E75L", "lat": 54.0341, "lon": 15.8434, "alt_ft": 33425, "min_nic": 8, "min_nac_p": 11, "mlat_fallback": false, "status": "clean"}, {"zone_id": "southern_baltic", "hex": "502d0f", "flight": "BTI8GJ", "aircraft_type": "BCS3", "lat": 55.2279, "lon": 15.8578, "alt_ft": 38000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "southern_baltic", "hex": "502d5c", "flight": "BTI74A", "aircraft_type": "BCS3", "lat": 55.4549, "lon": 16.0191, "alt_ft": 34000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "southern_baltic", "hex": "502d9f", "flight": "BTI87A", "aircraft_type": "BCS3", "lat": 55.6316, "lon": 16.257, "alt_ft": 38000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "southern_baltic", "hex": "471f6b", "flight": "WZZ81TP", "aircraft_type": "A321", "lat": 54.0001, "lon": 16.4288, "alt_ft": 28375, "min_nic": 8, "min_nac_p": 8, "mlat_fallback": false, "status": "clean"}, {"zone_id": "southern_baltic", "hex": "45ab23", "flight": "FIN3AZ", "aircraft_type": "B738", "lat": 55.6436, "lon": 17.0728, "alt_ft": 40000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "southern_baltic", "hex": "155c55", "flight": "SDM6323", "aircraft_type": "SU95", "lat": 55.9731, "lon": 20.2951, "alt_ft": 23125, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": false, "status": "severe"}, {"zone_id": "central_baltic", "hex": "502d44", "flight": "BTI8FH", "aircraft_type": "BCS3", "lat": 57.2973, "lon": 17.8619, "alt_ft": 38000, "min_nic": 8, "min_nac_p": 10, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "471db4", "flight": "WZZ21NY", "aircraft_type": "A21N", "lat": 56.5056, "lon": 18.1663, "alt_ft": 37000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "502d5f", "flight": "BTI6RV", "aircraft_type": "BCS3", "lat": 56.2539, "lon": 18.5034, "alt_ft": 34000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "461f39", "flight": "FIN1703", "aircraft_type": "A319", "lat": 56.8319, "lon": 18.8694, "alt_ft": 35000, "min_nic": 6, "min_nac_p": 9, "mlat_fallback": false, "status": "degraded"}, {"zone_id": "central_baltic", "hex": "461f6e", "flight": "FIN78D", "aircraft_type": "A320", "lat": 57.2053, "lon": 19.4788, "alt_ft": 36000, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": false, "status": "severe"}, {"zone_id": "central_baltic", "hex": "502d7c", "flight": "BTI83L", "aircraft_type": "BCS3", "lat": 56.3901, "lon": 19.5799, "alt_ft": 34000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "502da9", "flight": "BTI8PW", "aircraft_type": "BCS3", "lat": 56.4246, "lon": 19.8758, "alt_ft": 34000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "461f62", "flight": "FIN3WR", "aircraft_type": "A320", "lat": 58.9123, "lon": 20.1781, "alt_ft": 35925, "min_nic": 8, "min_nac_p": 10, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "461f0d", "flight": "FIN85P", "aircraft_type": "A333", "lat": 58.5144, "lon": 21.8004, "alt_ft": 36000, "min_nic": 8, "min_nac_p": 10, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "461f35", "flight": "FIN52V", "aircraft_type": "A319", "lat": 58.7976, "lon": 22.3192, "alt_ft": 38000, "min_nic": 8, "min_nac_p": 10, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "461e15", "flight": "FIN2KD", "aircraft_type": "E190", "lat": 58.9311, "lon": 22.6328, "alt_ft": 39250, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": true, "status": "severe"}, {"zone_id": "central_baltic", "hex": "502d5b", "flight": "BTI27N", "aircraft_type": "BCS3", "lat": 58.7552, "lon": 23.3633, "alt_ft": 22075, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "central_baltic", "hex": "4601f2", "flight": "FIN7MR", "aircraft_type": "AT75", "lat": 58.218, "lon": 24.1643, "alt_ft": 24000, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "gulf_of_finland", "hex": "461fa3", "flight": "FIN9AK", "aircraft_type": "A321", "lat": 59.5752, "lon": 22.0293, "alt_ft": 31750, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "gulf_of_finland", "hex": "461f6c", "flight": "FIN1AB", "aircraft_type": "A320", "lat": 59.2206, "lon": 23.2348, "alt_ft": 29925, "min_nic": 7, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "gulf_of_finland", "hex": "461f36", "flight": "FIN5R", "aircraft_type": "A319", "lat": 59.3828, "lon": 23.5792, "alt_ft": 29950, "min_nic": 0, "min_nac_p": 9, "mlat_fallback": false, "status": "severe"}, {"zone_id": "gulf_of_finland", "hex": "461e1a", "flight": "FIN1G", "aircraft_type": "E190", "lat": 60.4134, "lon": 23.8329, "alt_ft": 12650, "min_nic": 8, "min_nac_p": 10, "mlat_fallback": false, "status": "clean"}, {"zone_id": "gulf_of_finland", "hex": "461fa7", "flight": "FIN1DH", "aircraft_type": "A321", "lat": 59.5647, "lon": 23.9027, "alt_ft": 26225, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": false, "status": "severe"}, {"zone_id": "gulf_of_finland", "hex": "151e21", "flight": "PBD6835", "aircraft_type": "B738", "lat": 59.691, "lon": 24.0559, "alt_ft": 36000, "min_nic": 0, "min_nac_p": 0, "mlat_fallback": true, "status": "severe"}, {"zone_id": "gulf_of_finland", "hex": "4601fb", "flight": "FIN3V", "aircraft_type": "AT75", "lat": 59.6965, "lon": 24.8935, "alt_ft": 16025, "min_nic": 7, "min_nac_p": 8, "mlat_fallback": false, "status": "clean"}, {"zone_id": "gulf_of_finland", "hex": "502d95", "flight": "BTI31G", "aircraft_type": "BCS3", "lat": 59.0506, "lon": 25.009, "alt_ft": 10200, "min_nic": 0, "min_nac_p": 8, "mlat_fallback": false, "status": "severe"}, {"zone_id": "control_kattegat", "hex": "3c49d5", "flight": "EWG4LC", "aircraft_type": "A320", "lat": 56.3606, "lon": 11.5746, "alt_ft": 37025, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}, {"zone_id": "control_kattegat", "hex": "44cdc5", "flight": "BEL8HW", "aircraft_type": "A320", "lat": 57.3904, "lon": 12.0486, "alt_ft": 10550, "min_nic": 8, "min_nac_p": 9, "mlat_fallback": false, "status": "clean"}]};
     const BASELINE = {"generated_at_utc": "2026-12-25T06:05:22.584783+00:00", "days_count": 19, "date_range": ["2026-12-06", "2026-12-24"], "control_latest_pct": 2.1, "anomaly_triggered": false, "anomaly_zones": [], "zones": {"southern_baltic": {"name": "Southern Baltic", "subtitle": "Bornholm \u2013 Gdansk \u2013 Kaliningrad", "role": "target", "days": 19, "median_90d_pct": 44.3, "p95_90d_pct": 48.7, "last_7d_avg_pct": 45.6, "latest_date": "2026-12-24", "latest_degraded_pct": 45.1, "latest_severe_pct": 35.5, "latest_unique_aircraft": 335, "latest_degraded_aircraft": 151, "latest_mlat_fallback": 48, "latest_drop_in_zone": 144, "anomaly": false}, "central_baltic": {"name": "Central Baltic", "subtitle": "Gotland \u2013 Lithuania \u2013 Latvia \u2013 Estonia", "role": "target", "days": 19, "median_90d_pct": 55.9, "p95_90d_pct": 63.0, "last_7d_avg_pct": 59.5, "latest_date": "2026-12-24", "latest_degraded_pct": 61.1, "latest_severe_pct": 52.6, "latest_unique_aircraft": 270, "latest_degraded_aircraft": 165, "latest_mlat_fallback": 42, "latest_drop_in_zone": 148, "anomaly": false}, "gulf_of_finland": {"name": "Gulf of Finland", "subtitle": "Helsinki \u2013 Tallinn \u2013 St. Petersburg axis", "role": "target", "days": 19, "median_90d_pct": 68.3, "p95_90d_pct": 80.0, "last_7d_avg_pct": 70.5, "latest_date": "2026-12-24", "latest_degraded_pct": 64.9, "latest_severe_pct": 51.5, "latest_unique_aircraft": 171, "latest_degraded_aircraft": 111, "latest_mlat_fallback": 31, "latest_drop_in_zone": 103, "anomaly": false}, "control_kattegat": {"name": "Control \u00b7 Kattegat", "subtitle": "Western reference zone (Jutland \u2013 Kattegat)", "role": "control", "days": 19, "median_90d_pct": 2.1, "p95_90d_pct": 3.7, "last_7d_avg_pct": 2.2, "latest_date": "2026-12-24", "latest_degraded_pct": 2.1, "latest_severe_pct": 1.7, "latest_unique_aircraft": 292, "latest_degraded_aircraft": 6, "latest_mlat_fallback": 1, "latest_drop_in_zone": 5, "anomaly": false}}, "series": {"southern_baltic": [{"date": "2026-12-06", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 411, "degraded_aircraft": 182, "severe_aircraft": 146, "mlat_fallback_aircraft": 53, "drop_in_zone_aircraft": 170, "degraded_pct": 44.3, "severe_pct": 35.5}, {"date": "2026-12-07", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 423, "degraded_aircraft": 157, "severe_aircraft": 128, "mlat_fallback_aircraft": 51, "drop_in_zone_aircraft": 146, "degraded_pct": 37.1, "severe_pct": 30.3}, {"date": "2026-12-08", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 357, "degraded_aircraft": 127, "severe_aircraft": 107, "mlat_fallback_aircraft": 38, "drop_in_zone_aircraft": 116, "degraded_pct": 35.6, "severe_pct": 30.0}, {"date": "2026-12-09", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 354, "degraded_aircraft": 133, "severe_aircraft": 114, "mlat_fallback_aircraft": 31, "drop_in_zone_aircraft": 124, "degraded_pct": 37.6, "severe_pct": 32.2}, {"date": "2026-12-10", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 436, "degraded_aircraft": 160, "severe_aircraft": 135, "mlat_fallback_aircraft": 43, "drop_in_zone_aircraft": 146, "degraded_pct": 36.7, "severe_pct": 31.0}, {"date": "2026-12-11", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 475, "degraded_aircraft": 217, "severe_aircraft": 175, "mlat_fallback_aircraft": 65, "drop_in_zone_aircraft": 202, "degraded_pct": 45.7, "severe_pct": 36.8}, {"date": "2026-12-12", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 413, "degraded_aircraft": 179, "severe_aircraft": 145, "mlat_fallback_aircraft": 55, "drop_in_zone_aircraft": 173, "degraded_pct": 43.3, "severe_pct": 35.1}, {"date": "2026-12-13", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 403, "degraded_aircraft": 190, "severe_aircraft": 153, "mlat_fallback_aircraft": 58, "drop_in_zone_aircraft": 181, "degraded_pct": 47.1, "severe_pct": 38.0}, {"date": "2026-12-14", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 413, "degraded_aircraft": 201, "severe_aircraft": 168, "mlat_fallback_aircraft": 64, "drop_in_zone_aircraft": 190, "degraded_pct": 48.7, "severe_pct": 40.7}, {"date": "2026-12-15", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 372, "degraded_aircraft": 164, "severe_aircraft": 145, "mlat_fallback_aircraft": 52, "drop_in_zone_aircraft": 150, "degraded_pct": 44.1, "severe_pct": 39.0}, {"date": "2026-12-16", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 385, "degraded_aircraft": 170, "severe_aircraft": 143, "mlat_fallback_aircraft": 48, "drop_in_zone_aircraft": 160, "degraded_pct": 44.2, "severe_pct": 37.1}, {"date": "2026-12-17", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 446, "degraded_aircraft": 216, "severe_aircraft": 188, "mlat_fallback_aircraft": 67, "drop_in_zone_aircraft": 204, "degraded_pct": 48.4, "severe_pct": 42.2}, {"date": "2026-12-18", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 405, "degraded_aircraft": 191, "severe_aircraft": 155, "mlat_fallback_aircraft": 77, "drop_in_zone_aircraft": 185, "degraded_pct": 47.2, "severe_pct": 38.3}, {"date": "2026-12-19", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 439, "degraded_aircraft": 198, "severe_aircraft": 154, "mlat_fallback_aircraft": 70, "drop_in_zone_aircraft": 186, "degraded_pct": 45.1, "severe_pct": 35.1}, {"date": "2026-12-20", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 483, "degraded_aircraft": 237, "severe_aircraft": 182, "mlat_fallback_aircraft": 65, "drop_in_zone_aircraft": 223, "degraded_pct": 49.1, "severe_pct": 37.7}, {"date": "2026-12-21", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 438, "degraded_aircraft": 201, "severe_aircraft": 162, "mlat_fallback_aircraft": 60, "drop_in_zone_aircraft": 187, "degraded_pct": 45.9, "severe_pct": 37.0}, {"date": "2026-12-22", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 420, "degraded_aircraft": 183, "severe_aircraft": 147, "mlat_fallback_aircraft": 38, "drop_in_zone_aircraft": 174, "degraded_pct": 43.6, "severe_pct": 35.0}, {"date": "2026-12-23", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 446, "degraded_aircraft": 192, "severe_aircraft": 146, "mlat_fallback_aircraft": 46, "drop_in_zone_aircraft": 181, "degraded_pct": 43.0, "severe_pct": 32.7}, {"date": "2026-12-24", "zone_id": "southern_baltic", "zone_name": "Southern Baltic", "role": "target", "unique_aircraft": 335, "degraded_aircraft": 151, "severe_aircraft": 119, "mlat_fallback_aircraft": 48, "drop_in_zone_aircraft": 144, "degraded_pct": 45.1, "severe_pct": 35.5}], "central_baltic": [{"date": "2026-12-06", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 371, "degraded_aircraft": 183, "severe_aircraft": 166, "mlat_fallback_aircraft": 50, "drop_in_zone_aircraft": 165, "degraded_pct": 49.3, "severe_pct": 44.7}, {"date": "2026-12-07", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 369, "degraded_aircraft": 181, "severe_aircraft": 155, "mlat_fallback_aircraft": 53, "drop_in_zone_aircraft": 161, "degraded_pct": 49.1, "severe_pct": 42.0}, {"date": "2026-12-08", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 335, "degraded_aircraft": 148, "severe_aircraft": 119, "mlat_fallback_aircraft": 29, "drop_in_zone_aircraft": 136, "degraded_pct": 44.2, "severe_pct": 35.5}, {"date": "2026-12-09", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 345, "degraded_aircraft": 133, "severe_aircraft": 116, "mlat_fallback_aircraft": 30, "drop_in_zone_aircraft": 115, "degraded_pct": 38.6, "severe_pct": 33.6}, {"date": "2026-12-10", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 381, "degraded_aircraft": 154, "severe_aircraft": 132, "mlat_fallback_aircraft": 36, "drop_in_zone_aircraft": 134, "degraded_pct": 40.4, "severe_pct": 34.6}, {"date": "2026-12-11", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 394, "degraded_aircraft": 223, "severe_aircraft": 199, "mlat_fallback_aircraft": 81, "drop_in_zone_aircraft": 206, "degraded_pct": 56.6, "severe_pct": 50.5}, {"date": "2026-12-12", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 340, "degraded_aircraft": 186, "severe_aircraft": 165, "mlat_fallback_aircraft": 64, "drop_in_zone_aircraft": 176, "degraded_pct": 54.7, "severe_pct": 48.5}, {"date": "2026-12-13", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 370, "degraded_aircraft": 203, "severe_aircraft": 172, "mlat_fallback_aircraft": 66, "drop_in_zone_aircraft": 191, "degraded_pct": 54.9, "severe_pct": 46.5}, {"date": "2026-12-14", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 368, "degraded_aircraft": 207, "severe_aircraft": 187, "mlat_fallback_aircraft": 65, "drop_in_zone_aircraft": 189, "degraded_pct": 56.2, "severe_pct": 50.8}, {"date": "2026-12-15", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 329, "degraded_aircraft": 191, "severe_aircraft": 167, "mlat_fallback_aircraft": 51, "drop_in_zone_aircraft": 177, "degraded_pct": 58.1, "severe_pct": 50.8}, {"date": "2026-12-16", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 352, "degraded_aircraft": 193, "severe_aircraft": 175, "mlat_fallback_aircraft": 57, "drop_in_zone_aircraft": 181, "degraded_pct": 54.8, "severe_pct": 49.7}, {"date": "2026-12-17", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 376, "degraded_aircraft": 210, "severe_aircraft": 190, "mlat_fallback_aircraft": 59, "drop_in_zone_aircraft": 193, "degraded_pct": 55.9, "severe_pct": 50.5}, {"date": "2026-12-18", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 354, "degraded_aircraft": 206, "severe_aircraft": 185, "mlat_fallback_aircraft": 72, "drop_in_zone_aircraft": 198, "degraded_pct": 58.2, "severe_pct": 52.3}, {"date": "2026-12-19", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 352, "degraded_aircraft": 226, "severe_aircraft": 198, "mlat_fallback_aircraft": 72, "drop_in_zone_aircraft": 211, "degraded_pct": 64.2, "severe_pct": 56.2}, {"date": "2026-12-20", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 403, "degraded_aircraft": 254, "severe_aircraft": 214, "mlat_fallback_aircraft": 71, "drop_in_zone_aircraft": 239, "degraded_pct": 63.0, "severe_pct": 53.1}, {"date": "2026-12-21", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 378, "degraded_aircraft": 202, "severe_aircraft": 179, "mlat_fallback_aircraft": 66, "drop_in_zone_aircraft": 180, "degraded_pct": 53.4, "severe_pct": 47.4}, {"date": "2026-12-22", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 341, "degraded_aircraft": 194, "severe_aircraft": 170, "mlat_fallback_aircraft": 55, "drop_in_zone_aircraft": 184, "degraded_pct": 56.9, "severe_pct": 49.9}, {"date": "2026-12-23", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 366, "degraded_aircraft": 218, "severe_aircraft": 186, "mlat_fallback_aircraft": 53, "drop_in_zone_aircraft": 205, "degraded_pct": 59.6, "severe_pct": 50.8}, {"date": "2026-12-24", "zone_id": "central_baltic", "zone_name": "Central Baltic", "role": "target", "unique_aircraft": 270, "degraded_aircraft": 165, "severe_aircraft": 142, "mlat_fallback_aircraft": 42, "drop_in_zone_aircraft": 148, "degraded_pct": 61.1, "severe_pct": 52.6}], "gulf_of_finland": [{"date": "2026-12-06", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 230, "degraded_aircraft": 168, "severe_aircraft": 151, "mlat_fallback_aircraft": 57, "drop_in_zone_aircraft": 157, "degraded_pct": 73.0, "severe_pct": 65.7}, {"date": "2026-12-07", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 218, "degraded_aircraft": 149, "severe_aircraft": 128, "mlat_fallback_aircraft": 57, "drop_in_zone_aircraft": 140, "degraded_pct": 68.3, "severe_pct": 58.7}, {"date": "2026-12-08", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 211, "degraded_aircraft": 142, "severe_aircraft": 126, "mlat_fallback_aircraft": 53, "drop_in_zone_aircraft": 128, "degraded_pct": 67.3, "severe_pct": 59.7}, {"date": "2026-12-09", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 206, "degraded_aircraft": 141, "severe_aircraft": 127, "mlat_fallback_aircraft": 56, "drop_in_zone_aircraft": 129, "degraded_pct": 68.4, "severe_pct": 61.7}, {"date": "2026-12-10", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 211, "degraded_aircraft": 141, "severe_aircraft": 128, "mlat_fallback_aircraft": 55, "drop_in_zone_aircraft": 132, "degraded_pct": 66.8, "severe_pct": 60.7}, {"date": "2026-12-11", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 235, "degraded_aircraft": 170, "severe_aircraft": 153, "mlat_fallback_aircraft": 77, "drop_in_zone_aircraft": 165, "degraded_pct": 72.3, "severe_pct": 65.1}, {"date": "2026-12-12", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 216, "degraded_aircraft": 144, "severe_aircraft": 134, "mlat_fallback_aircraft": 59, "drop_in_zone_aircraft": 136, "degraded_pct": 66.7, "severe_pct": 62.0}, {"date": "2026-12-13", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 219, "degraded_aircraft": 154, "severe_aircraft": 134, "mlat_fallback_aircraft": 59, "drop_in_zone_aircraft": 149, "degraded_pct": 70.3, "severe_pct": 61.2}, {"date": "2026-12-14", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 217, "degraded_aircraft": 163, "severe_aircraft": 146, "mlat_fallback_aircraft": 65, "drop_in_zone_aircraft": 153, "degraded_pct": 75.1, "severe_pct": 67.3}, {"date": "2026-12-15", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 230, "degraded_aircraft": 157, "severe_aircraft": 134, "mlat_fallback_aircraft": 61, "drop_in_zone_aircraft": 147, "degraded_pct": 68.3, "severe_pct": 58.3}, {"date": "2026-12-16", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 219, "degraded_aircraft": 139, "severe_aircraft": 125, "mlat_fallback_aircraft": 49, "drop_in_zone_aircraft": 136, "degraded_pct": 63.5, "severe_pct": 57.1}, {"date": "2026-12-17", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 223, "degraded_aircraft": 148, "severe_aircraft": 125, "mlat_fallback_aircraft": 54, "drop_in_zone_aircraft": 140, "degraded_pct": 66.4, "severe_pct": 56.1}, {"date": "2026-12-18", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 219, "degraded_aircraft": 134, "severe_aircraft": 117, "mlat_fallback_aircraft": 61, "drop_in_zone_aircraft": 127, "degraded_pct": 61.2, "severe_pct": 53.4}, {"date": "2026-12-19", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 209, "degraded_aircraft": 176, "severe_aircraft": 164, "mlat_fallback_aircraft": 71, "drop_in_zone_aircraft": 162, "degraded_pct": 84.2, "severe_pct": 78.5}, {"date": "2026-12-20", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 229, "degraded_aircraft": 165, "severe_aircraft": 150, "mlat_fallback_aircraft": 67, "drop_in_zone_aircraft": 153, "degraded_pct": 72.1, "severe_pct": 65.5}, {"date": "2026-12-21", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 218, "degraded_aircraft": 139, "severe_aircraft": 121, "mlat_fallback_aircraft": 53, "drop_in_zone_aircraft": 129, "degraded_pct": 63.8, "severe_pct": 55.5}, {"date": "2026-12-22", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 204, "degraded_aircraft": 137, "severe_aircraft": 118, "mlat_fallback_aircraft": 60, "drop_in_zone_aircraft": 135, "degraded_pct": 67.2, "severe_pct": 57.8}, {"date": "2026-12-23", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 210, "degraded_aircraft": 168, "severe_aircraft": 150, "mlat_fallback_aircraft": 66, "drop_in_zone_aircraft": 157, "degraded_pct": 80.0, "severe_pct": 71.4}, {"date": "2026-12-24", "zone_id": "gulf_of_finland", "zone_name": "Gulf of Finland", "role": "target", "unique_aircraft": 171, "degraded_aircraft": 111, "severe_aircraft": 88, "mlat_fallback_aircraft": 31, "drop_in_zone_aircraft": 103, "degraded_pct": 64.9, "severe_pct": 51.5}], "control_kattegat": [{"date": "2026-12-06", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 449, "degraded_aircraft": 8, "severe_aircraft": 8, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 5, "degraded_pct": 1.8, "severe_pct": 1.8}, {"date": "2026-12-07", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 495, "degraded_aircraft": 14, "severe_aircraft": 11, "mlat_fallback_aircraft": 5, "drop_in_zone_aircraft": 9, "degraded_pct": 2.8, "severe_pct": 2.2}, {"date": "2026-12-08", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 385, "degraded_aircraft": 7, "severe_aircraft": 7, "mlat_fallback_aircraft": 0, "drop_in_zone_aircraft": 4, "degraded_pct": 1.8, "severe_pct": 1.8}, {"date": "2026-12-09", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 402, "degraded_aircraft": 7, "severe_aircraft": 6, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 3, "degraded_pct": 1.7, "severe_pct": 1.5}, {"date": "2026-12-10", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 463, "degraded_aircraft": 17, "severe_aircraft": 14, "mlat_fallback_aircraft": 4, "drop_in_zone_aircraft": 10, "degraded_pct": 3.7, "severe_pct": 3.0}, {"date": "2026-12-11", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 506, "degraded_aircraft": 11, "severe_aircraft": 9, "mlat_fallback_aircraft": 2, "drop_in_zone_aircraft": 10, "degraded_pct": 2.2, "severe_pct": 1.8}, {"date": "2026-12-12", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 411, "degraded_aircraft": 11, "severe_aircraft": 9, "mlat_fallback_aircraft": 2, "drop_in_zone_aircraft": 7, "degraded_pct": 2.7, "severe_pct": 2.2}, {"date": "2026-12-13", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 440, "degraded_aircraft": 17, "severe_aircraft": 13, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 14, "degraded_pct": 3.9, "severe_pct": 3.0}, {"date": "2026-12-14", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 453, "degraded_aircraft": 7, "severe_aircraft": 6, "mlat_fallback_aircraft": 0, "drop_in_zone_aircraft": 3, "degraded_pct": 1.5, "severe_pct": 1.3}, {"date": "2026-12-15", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 466, "degraded_aircraft": 10, "severe_aircraft": 10, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 4, "degraded_pct": 2.1, "severe_pct": 2.1}, {"date": "2026-12-16", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 448, "degraded_aircraft": 7, "severe_aircraft": 6, "mlat_fallback_aircraft": 0, "drop_in_zone_aircraft": 4, "degraded_pct": 1.6, "severe_pct": 1.3}, {"date": "2026-12-17", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 489, "degraded_aircraft": 12, "severe_aircraft": 11, "mlat_fallback_aircraft": 4, "drop_in_zone_aircraft": 9, "degraded_pct": 2.5, "severe_pct": 2.2}, {"date": "2026-12-18", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 470, "degraded_aircraft": 10, "severe_aircraft": 8, "mlat_fallback_aircraft": 0, "drop_in_zone_aircraft": 6, "degraded_pct": 2.1, "severe_pct": 1.7}, {"date": "2026-12-19", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 501, "degraded_aircraft": 10, "severe_aircraft": 9, "mlat_fallback_aircraft": 4, "drop_in_zone_aircraft": 8, "degraded_pct": 2.0, "severe_pct": 1.8}, {"date": "2026-12-20", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 511, "degraded_aircraft": 17, "severe_aircraft": 13, "mlat_fallback_aircraft": 3, "drop_in_zone_aircraft": 13, "degraded_pct": 3.3, "severe_pct": 2.5}, {"date": "2026-12-21", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 478, "degraded_aircraft": 15, "severe_aircraft": 13, "mlat_fallback_aircraft": 4, "drop_in_zone_aircraft": 13, "degraded_pct": 3.1, "severe_pct": 2.7}, {"date": "2026-12-22", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 492, "degraded_aircraft": 10, "severe_aircraft": 9, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 9, "degraded_pct": 2.0, "severe_pct": 1.8}, {"date": "2026-12-23", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 477, "degraded_aircraft": 5, "severe_aircraft": 3, "mlat_fallback_aircraft": 0, "drop_in_zone_aircraft": 4, "degraded_pct": 1.0, "severe_pct": 0.6}, {"date": "2026-12-24", "zone_id": "control_kattegat", "zone_name": "Control \u00b7 Kattegat", "role": "control", "unique_aircraft": 292, "degraded_aircraft": 6, "severe_aircraft": 5, "mlat_fallback_aircraft": 1, "drop_in_zone_aircraft": 5, "degraded_pct": 2.1, "severe_pct": 1.7}]}};
     const COASTLINES = {"source":"Natural Earth 1:50m (Public Domain)","polygons":[[[22.62,58.62],[22.69,58.6],[22.75,58.6],[22.82,58.62],[22.96,58.61],[23.29,58.48],[23.32,58.45],[23.13,58.44],[23.08,58.4],[23.04,58.37],[22.98,58.36],[22.89,58.31],[22.76,58.26],[22.73,58.23],[22.5,58.24],[22.37,58.22],[22.27,58.16],[22.23,58.05],[22.15,57.97],[22.08,57.94],[22.0,57.93],[21.98,57.96],[21.99,58.0],[22.15,58.12],[22.19,58.15],[22.1,58.17],[22.03,58.21],[21.88,58.26],[21.85,58.3],[21.89,58.3],[21.92,58.32],[21.97,58.35],[21.98,58.39],[21.86,58.5],[21.92,58.51],[22.0,58.51],[22.08,58.48],[22.17,58.52],[22.21,58.52],[22.27,58.51],[22.33,58.58],[22.47,58.6],[22.55,58.63]],[[19.08,57.84],[18.99,57.81],[18.95,57.74],[18.88,57.73],[18.81,57.71],[18.79,57.48],[18.91,57.4],[18.84,57.39],[18.78,57.36],[18.74,57.32],[18.7,57.24],[18.54,57.2],[18.48,57.16],[18.39,57.09],[18.34,56.98],[18.25,56.93],[18.15,56.92],[18.21,57.01],[18.29,57.08],[18.21,57.13],[18.16,57.21],[18.11,57.27],[18.15,57.34],[18.13,57.45],[18.14,57.56],[18.2,57.61],[18.28,57.66],[18.41,57.76],[18.54,57.83],[18.72,57.86],[18.81,57.83],[18.84,57.9],[18.9,57.92],[18.96,57.9]],[[12.57,55.79],[12.57,55.68],[12.55,55.66],[12.51,55.64],[12.41,55.62],[12.32,55.59],[12.24,55.54],[12.22,55.47],[12.28,55.41],[12.39,55.39],[12.41,55.29],[12.32,55.24],[12.09,55.19],[12.07,55.07],[12.07,54.98],[12.07,54.91],[12.05,54.82],[11.86,54.77],[11.74,54.92],[11.74,54.97],[11.7,55.04],[11.7,55.1],[11.65,55.19],[11.48,55.21],[11.41,55.21],[11.31,55.2],[11.29,55.2],[11.17,55.33],[11.19,55.47],[11.13,55.53],[11.12,55.57],[11.12,55.6],[11.07,55.63],[11.01,55.64],[10.98,55.72],[11.05,55.74],[11.22,55.73],[11.28,55.74],[11.32,55.75],[11.46,55.88],[11.46,55.91],[11.47,55.94],[11.63,55.96],[11.7,55.91],[11.68,55.83],[11.69,55.73],[11.78,55.7],[11.82,55.7],[11.86,55.77],[11.89,55.81],[11.92,55.83],[11.93,55.9],[11.91,55.94],[11.87,55.97],[12.04,56.05],[12.22,56.12],[12.32,56.12],[12.43,56.11],[12.53,56.08],[12.58,56.06],[12.61,56.03],[12.54,55.96],[12.52,55.92]],[[10.65,55.61],[10.69,55.56],[10.74,55.45],[10.82,55.32],[10.79,55.27],[10.81,55.2],[10.79,55.13],[10.62,55.05],[10.44,55.05],[10.25,55.09],[9.99,55.16],[9.97,55.21],[9.93,55.23],[9.86,55.36],[9.86,55.52],[9.99,55.54],[10.29,55.61],[10.35,55.6],[10.42,55.56],[10.51,55.56],[10.62,55.61]],[[18.42,59.03],[18.37,59.02],[18.35,59.02],[18.38,59.07],[18.4,59.09],[18.46,59.11],[18.49,59.1]],[[18.6,59.47],[18.57,59.44],[18.55,59.48],[18.56,59.49],[18.57,59.53],[18.62,59.55],[18.7,59.53],[18.7,59.52],[18.62,59.49]],[[22.92,58.83],[22.84,58.78],[22.79,58.8],[22.77,58.82],[22.66,58.71],[22.54,58.69],[22.47,58.71],[22.48,58.75],[22.41,58.86],[22.31,58.9],[22.16,58.9],[22.06,58.94],[22.46,58.97],[22.5,59.03],[22.59,59.08],[22.65,59.09],[22.7,59.07],[22.71,59.03],[22.73,59.02],[22.91,58.99],[22.98,58.92],[23.01,58.83]],[[23.34,58.55],[23.26,58.54],[23.06,58.61],[23.11,58.66],[23.17,58.68],[23.33,58.65],[23.36,58.58]],[[21.99,60.34],[21.92,60.33],[21.82,60.38],[21.81,60.4],[21.85,60.41],[21.82,60.45],[21.83,60.47],[21.91,60.44],[21.95,60.4],[21.91,60.39],[21.98,60.36]],[[19.66,60.19],[19.67,60.16],[19.63,60.17],[19.6,60.16],[19.58,60.14],[19.54,60.14],[19.52,60.18],[19.55,60.24],[19.63,60.25]],[[19.99,60.35],[20.02,60.35],[20.03,60.36],[20.09,60.35],[20.17,60.31],[20.18,60.29],[20.24,60.28],[20.26,60.26],[20.19,60.19],[20.16,60.19],[20.13,60.2],[20.07,60.19],[20.04,60.18],[20.03,60.15],[20.03,60.09],[19.8,60.08],[19.75,60.1],[19.67,60.23],[19.69,60.27],[19.74,60.28],[19.78,60.29],[19.79,60.21],[19.85,60.22],[19.87,60.27],[19.87,60.3],[19.85,60.32],[19.81,60.33],[19.79,60.35],[19.82,60.39],[19.89,60.41],[19.94,60.36]],[[19.16,57.92],[19.14,57.86],[19.09,57.86],[19.04,57.91],[19.13,57.98],[19.28,57.98],[19.33,57.96]],[[16.53,56.29],[16.48,56.24],[16.43,56.24],[16.4,56.31],[16.39,56.48],[16.41,56.57],[16.63,56.88],[16.73,56.9],[16.86,57.09],[16.9,57.17],[16.96,57.25],[17.0,57.32],[17.03,57.35],[17.09,57.33],[17.12,57.32],[17.05,57.28],[17.06,57.23],[17.05,57.21],[16.88,56.99],[16.84,56.84],[16.78,56.81]],[[15.09,55.02],[15.05,55.0],[14.89,55.03],[14.68,55.1],[14.71,55.24],[14.77,55.3],[15.13,55.14],[15.14,55.09]],[[13.71,54.38],[13.73,54.32],[13.71,54.28],[13.59,54.34],[13.48,54.34],[13.41,54.25],[13.36,54.25],[13.19,54.33],[13.16,54.36],[13.16,54.4],[13.18,54.51],[13.18,54.54],[13.23,54.58],[13.24,54.64],[13.34,54.7],[13.42,54.7],[13.45,54.65],[13.49,54.62],[13.64,54.58],[13.66,54.56],[13.67,54.54],[13.6,54.49],[13.58,54.46],[13.6,54.43]],[[12.55,54.97],[12.51,54.95],[12.36,54.96],[12.18,54.89],[12.12,54.91],[12.14,54.96],[12.16,54.97],[12.22,54.99],[12.26,55.02],[12.27,55.06],[12.31,55.04],[12.42,55.03],[12.47,55.02],[12.51,55.0]],[[12.67,55.6],[12.57,55.55],[12.55,55.56],[12.52,55.61],[12.57,55.65],[12.6,55.68],[12.62,55.68],[12.65,55.65]],[[11.36,54.89],[11.54,54.83],[11.66,54.83],[11.74,54.81],[11.76,54.77],[11.77,54.68],[11.68,54.65],[11.59,54.66],[11.46,54.63],[11.04,54.77],[11.04,54.89],[11.06,54.94],[11.26,54.95]],[[10.48,54.85],[10.42,54.84],[10.34,54.86],[10.22,54.94],[10.2,54.96],[10.27,54.95],[10.35,54.91],[10.41,54.9],[10.5,54.86]],[[10.06,54.89],[9.96,54.87],[9.9,54.9],[9.81,54.91],[9.77,55.06],[9.78,55.07],[9.83,55.06],[10.0,54.99],[10.06,54.91]],[[10.73,54.75],[10.69,54.75],[10.63,54.83],[10.62,54.85],[10.69,54.9],[10.74,54.96],[10.86,55.05],[10.93,55.16],[10.95,55.16],[10.92,55.06],[10.77,54.8]],[[10.61,55.78],[10.59,55.77],[10.53,55.78],[10.52,55.85],[10.54,55.91],[10.52,55.96],[10.55,55.99],[10.64,55.91],[10.66,55.88],[10.63,55.83]],[[11.28,54.42],[11.13,54.42],[11.07,54.46],[11.01,54.47],[11.04,54.52],[11.08,54.53],[11.23,54.5],[11.28,54.44]],[[11.05,57.25],[11.01,57.23],[10.87,57.26],[10.93,57.31],[11.09,57.33],[11.17,57.32],[11.08,57.28]],[[8.31,54.79],[8.28,54.77],[8.3,54.91],[8.41,55.06],[8.45,55.06],[8.4,55.01],[8.39,54.99],[8.37,54.93],[8.38,54.9],[8.63,54.89],[8.6,54.87],[8.35,54.85]],[[8.59,54.71],[8.55,54.69],[8.45,54.69],[8.4,54.71],[8.42,54.74],[8.47,54.76],[8.51,54.76],[8.57,54.75]],[[22.18,60.37],[22.3,60.35],[22.35,60.36],[22.42,60.3],[22.31,60.27],[22.31,60.23],[22.35,60.2],[22.36,60.17],[22.26,60.17],[22.21,60.2],[22.19,60.24],[22.14,60.26],[22.08,60.29],[22.11,60.31],[22.13,60.36]],[[21.45,60.53],[21.44,60.48],[21.37,60.49],[21.3,60.48],[21.24,60.53],[21.21,60.6],[21.22,60.62],[21.27,60.64],[21.3,60.6]],[[21.83,60.14],[21.73,60.11],[21.7,60.11],[21.7,60.17],[21.76,60.2],[21.86,60.2]],[[20.61,60.04],[20.6,60.02],[20.52,60.01],[20.49,60.03],[20.41,60.03],[20.4,60.04],[20.43,60.06],[20.49,60.07],[20.57,60.07]],[[21.63,60.11],[21.54,60.1],[21.49,60.13],[21.51,60.15],[21.57,60.17],[21.63,60.17],[21.65,60.14]],[[17.98,59.33],[18.13,59.32],[18.21,59.33],[18.27,59.37],[18.34,59.38],[18.4,59.37],[18.46,59.4],[18.51,59.41],[18.56,59.39],[18.62,59.33],[18.5,59.29],[18.41,59.29],[18.37,59.18],[18.32,59.13],[18.29,59.11],[18.1,59.06],[17.97,59.0],[17.83,58.95],[17.77,58.97],[17.67,58.92],[17.46,58.86],[17.35,58.78],[17.1,58.71],[16.98,58.65],[16.64,58.65],[16.32,58.66],[16.21,58.64],[16.32,58.63],[16.39,58.6],[16.48,58.61],[16.68,58.6],[16.79,58.59],[16.92,58.49],[16.82,58.46],[16.65,58.43],[16.72,58.3],[16.77,58.21],[16.7,58.16],[16.69,57.92],[16.6,57.91],[16.56,57.81],[16.59,57.76],[16.58,57.64],[16.6,57.57],[16.65,57.5],[16.63,57.43],[16.48,57.27],[16.48,57.19],[16.51,57.14],[16.53,57.07],[16.46,56.93],[16.41,56.81],[16.35,56.71],[16.22,56.59],[16.15,56.5],[16.0,56.22],[15.92,56.17],[15.83,56.12],[15.72,56.16],[15.63,56.19],[15.51,56.18],[15.33,56.15],[15.05,56.17],[14.78,56.16],[14.71,56.13],[14.75,56.03],[14.66,56.02],[14.56,56.05],[14.47,56.01],[14.4,55.98],[14.26,55.89],[14.22,55.83],[14.2,55.73],[14.28,55.64],[14.34,55.53],[14.17,55.4],[14.08,55.39],[13.81,55.43],[13.32,55.35],[12.89,55.41],[12.94,55.48],[12.94,55.53],[12.96,55.61],[12.98,55.69],[12.97,55.75],[12.94,55.81],[12.83,55.88],[12.59,56.14],[12.52,56.25],[12.47,56.29],[12.51,56.29],[12.71,56.24],[12.75,56.24],[12.8,56.26],[12.74,56.35],[12.69,56.38],[12.66,56.44],[12.77,56.46],[12.86,56.45],[12.92,56.52],[12.88,56.62],[12.79,56.65],[12.72,56.66],[12.57,56.82],[12.42,56.91],[12.15,57.23],[12.05,57.45],[11.96,57.43],[11.92,57.52],[11.89,57.61],[11.88,57.68],[11.73,57.72],[11.73,57.76],[11.7,57.97],[11.55,58.0],[11.45,58.12],[11.43,58.34],[11.33,58.38],[11.25,58.37],[11.25,58.42],[11.27,58.48],[11.22,58.68],[11.21,58.87],[11.17,58.92],[11.15,58.99],[11.17,59.05],[11.2,59.08],[11.3,59.09],[11.39,59.04],[11.39,59.07],[11.37,59.1],[11.13,59.14],[11.09,59.14],[11.0,59.16],[10.95,59.17],[10.83,59.18],[10.74,59.3],[10.64,59.39],[10.63,59.43],[10.63,59.6],[10.6,59.68],[10.6,59.76],[10.53,59.7],[10.57,59.59],[10.49,59.54],[10.4,59.52],[10.41,59.46],[10.45,59.44],[10.45,59.38],[10.43,59.28],[10.24,59.06],[10.21,59.04],[10.18,59.01],[10.08,59.03],[9.96,58.97],[9.84,58.96],[9.8,59.03],[9.64,59.12],[9.56,59.11],[9.63,59.07],[9.7,59.01],[9.66,58.97],[9.62,58.95],[9.55,58.93],[9.31,58.86],[9.4,58.81],[9.32,58.75],[9.24,58.74],[9.19,58.71],[9.18,58.67],[8.93,58.57],[8.52,58.3],[8.31,58.22],[8.17,58.15],[8.04,58.15],[7.88,58.08],[7.47,58.02],[7.19,58.05],[7.0,58.02],[7.0,58.03],[7.0,60.98],[7.04,60.95],[7.08,60.97],[7.05,61.02],[7.04,61.09],[7.55,61.18],[7.6,61.21],[7.4,61.22],[7.35,61.3],[7.45,61.42],[7.44,61.43],[7.33,61.37],[7.28,61.28],[7.3,61.21],[7.28,61.18],[7.17,61.17],[7.0,61.16],[7.0,62.0],[32.0,62.0],[32.0,53.0],[7.0,53.0],[7.0,53.32],[7.06,53.3],[7.2,53.28],[7.15,53.33],[7.05,53.38],[7.07,53.48],[7.11,53.56],[7.21,53.65],[7.29,53.68],[7.63,53.7],[8.01,53.69],[8.17,53.54],[8.11,53.47],[8.2,53.43],[8.25,53.45],[8.28,53.51],[8.3,53.58],[8.33,53.61],[8.45,53.55],[8.49,53.51],[8.5,53.39],[8.54,53.56],[8.51,53.67],[8.53,53.78],[8.58,53.84],[8.62,53.88],[8.9,53.84],[9.21,53.86],[9.32,53.81],[9.59,53.6],[9.67,53.57],[9.78,53.55],[9.63,53.6],[9.31,53.86],[9.22,53.89],[9.07,53.9],[8.98,53.93],[8.92,53.97],[8.9,54.0],[8.91,54.26],[8.85,54.3],[8.78,54.31],[8.74,54.3],[8.64,54.29],[8.63,54.35],[8.65,54.4],[8.83,54.43],[8.95,54.47],[8.96,54.54],[8.88,54.59],[8.79,54.7],[8.68,54.79],[8.66,54.99],[8.64,55.05],[8.57,55.13],[8.67,55.16],[8.65,55.33],[8.62,55.42],[8.35,55.51],[8.13,55.6],[8.18,55.9],[8.2,55.98],[8.12,56.14],[8.13,56.32],[8.16,56.61],[8.23,56.62],[8.28,56.62],[8.47,56.57],[8.55,56.56],[8.61,56.51],[8.67,56.5],[8.72,56.54],[8.74,56.63],[8.89,56.74],[8.99,56.77],[9.07,56.79],[9.14,56.75],[9.2,56.7],[9.21,56.81],[9.25,57.01],[9.11,57.04],[8.99,57.02],[8.88,56.89],[8.77,56.73],[8.6,56.71],[8.47,56.66],[8.35,56.71],[8.27,56.75],[8.27,56.82],[8.28,56.85],[8.43,56.98],[8.62,57.11],[8.81,57.11],[8.95,57.15],[9.04,57.16],[9.3,57.15],[9.43,57.17],[9.55,57.23],[9.82,57.48],[9.96,57.58],[10.26,57.62],[10.53,57.74],[10.61,57.74],[10.48,57.65],[10.46,57.61],[10.44,57.56],[10.54,57.45],[10.52,57.38],[10.52,57.24],[10.44,57.17],[10.34,57.02],[10.3,57.0],[10.29,56.82],[10.3,56.78],[10.28,56.62],[10.38,56.55],[10.49,56.52],[10.85,56.52],[10.88,56.49],[10.93,56.44],[10.89,56.36],[10.86,56.3],[10.75,56.24],[10.62,56.2],[10.54,56.2],[10.43,56.28],[10.37,56.25],[10.32,56.21],[10.23,56.01],[10.18,55.87],[10.16,55.85],[10.11,55.87],[10.02,55.88],[9.9,55.84],[9.96,55.81],[10.02,55.76],[10.0,55.74],[9.9,55.71],[9.81,55.65],[9.77,55.61],[9.66,55.56],[9.59,55.49],[9.63,55.41],[9.64,55.34],[9.67,55.27],[9.64,55.2],[9.5,55.12],[9.45,55.04],[9.57,55.04],[9.65,55.02],[9.69,55.0],[9.73,54.97],[9.71,54.93],[9.75,54.81],[9.89,54.78],[9.95,54.74],[10.02,54.67],[10.03,54.58],[9.94,54.51],[9.87,54.47],[10.14,54.49],[10.17,54.45],[10.21,54.41],[10.36,54.44],[10.73,54.32],[10.96,54.38],[11.01,54.38],[11.06,54.28],[11.01,54.18],[10.81,54.08],[10.85,54.01],[10.92,54.0],[11.1,54.01],[11.4,53.94],[11.46,53.96],[11.7,54.11],[11.8,54.15],[12.11,54.17],[12.17,54.23],[12.3,54.28],[12.38,54.35],[12.58,54.47],[12.78,54.45],[12.9,54.42],[13.03,54.41],[13.15,54.28],[13.45,54.14],[13.72,54.15],[13.82,54.02],[13.87,53.85],[13.95,53.8],[14.03,53.77],[14.25,53.73],[14.49,53.67],[14.58,53.64],[14.57,53.68],[14.55,53.71],[14.56,53.75],[14.56,53.82],[14.35,53.86],[14.17,53.87],[14.05,53.86],[13.93,53.88],[13.9,53.94],[13.92,54.0],[13.87,54.04],[13.83,54.06],[13.82,54.09],[13.83,54.13],[14.04,54.03],[14.21,53.95],[14.25,53.93],[14.38,53.92],[14.72,54.02],[15.29,54.14],[15.9,54.25],[16.04,54.27],[16.19,54.29],[16.24,54.33],[16.29,54.36],[16.38,54.44],[16.56,54.55],[16.89,54.6],[17.01,54.65],[17.26,54.73],[17.84,54.82],[18.09,54.84],[18.32,54.84],[18.54,54.77],[18.76,54.68],[18.8,54.63],[18.68,54.67],[18.5,54.74],[18.44,54.74],[18.59,54.51],[18.67,54.43],[18.84,54.37],[18.98,54.35],[19.41,54.39],[19.56,54.43],[19.6,54.46],[19.76,54.54],[19.86,54.63],[19.94,54.75],[19.95,54.83],[19.97,54.92],[20.11,54.96],[20.4,54.95],[20.52,54.99],[20.68,55.1],[20.85,55.23],[20.9,55.29],[21.01,55.4],[21.06,55.48],[21.09,55.58],[21.11,55.62],[21.12,55.57],[21.1,55.49],[21.03,55.35],[20.86,55.18],[20.59,54.98],[20.68,54.96],[20.77,54.95],[20.89,54.91],[21.0,54.9],[21.19,54.94],[21.22,55.11],[21.24,55.27],[21.2,55.34],[21.24,55.46],[21.17,55.62],[21.06,55.81],[21.05,56.02],[21.05,56.07],[21.01,56.26],[21.03,56.64],[21.07,56.82],[21.26,56.93],[21.35,57.02],[21.41,57.13],[21.42,57.24],[21.46,57.32],[21.73,57.57],[21.94,57.6],[22.23,57.67],[22.55,57.72],[22.62,57.65],[22.65,57.6],[23.04,57.39],[23.14,57.32],[23.29,57.09],[23.65,56.97],[23.93,57.01],[24.05,57.07],[24.28,57.17],[24.38,57.25],[24.4,57.33],[24.36,57.65],[24.3,57.78],[24.32,57.87],[24.33,57.91],[24.46,58.11],[24.49,58.26],[24.54,58.28],[24.55,58.3],[24.53,58.35],[24.39,58.39],[24.34,58.38],[24.29,58.33],[24.24,58.29],[24.11,58.27],[24.01,58.31],[23.77,58.36],[23.71,58.43],[23.69,58.51],[23.56,58.58],[23.51,58.66],[23.53,58.72],[23.65,58.75],[23.68,58.79],[23.53,58.78],[23.5,58.79],[23.5,58.82],[23.43,58.92],[23.49,58.96],[23.52,59.0],[23.47,59.03],[23.48,59.07],[23.52,59.11],[23.49,59.2],[23.64,59.24],[23.78,59.28],[24.08,59.29],[24.05,59.37],[24.18,59.38],[24.38,59.47],[24.58,59.46],[24.88,59.52],[25.44,59.52],[25.52,59.56],[25.51,59.6],[25.51,59.64],[25.62,59.63],[25.79,59.63],[26.46,59.55],[26.62,59.55],[26.85,59.47],[26.97,59.45],[27.34,59.45],[27.89,59.41],[28.0,59.47],[28.01,59.48],[28.06,59.55],[28.05,59.65],[28.01,59.72],[28.06,59.78],[28.13,59.79],[28.21,59.72],[28.33,59.69],[28.42,59.73],[28.45,59.81],[28.52,59.85],[28.6,59.82],[28.75,59.81],[28.87,59.81],[28.95,59.83],[28.98,59.85],[29.01,59.9],[29.08,59.96],[29.15,60.0],[29.67,59.96],[30.12,59.87],[30.16,59.9],[30.17,59.96],[30.06,60.0],[29.98,60.03],[29.87,60.12],[29.72,60.2],[29.57,60.2],[29.37,60.18],[29.07,60.19],[28.81,60.33],[28.64,60.38],[28.52,60.48],[28.49,60.54],[28.62,60.49],[28.64,60.54],[28.65,60.61],[28.58,60.65],[28.51,60.68],[28.18,60.57],[27.8,60.54],[27.76,60.53],[27.67,60.5],[27.53,60.49],[27.46,60.46],[27.24,60.54],[27.21,60.54],[27.08,60.53],[26.95,60.47],[26.72,60.46],[26.61,60.44],[26.53,60.41],[26.52,60.47],[26.55,60.55],[26.6,60.6],[26.61,60.63],[26.57,60.62],[26.5,60.55],[26.46,60.47],[26.38,60.42],[26.2,60.41],[26.04,60.47],[25.96,60.47],[26.01,60.43],[26.04,60.37],[26.04,60.34],[25.95,60.35],[25.85,60.31],[25.76,60.27],[25.72,60.27],[25.66,60.33],[25.55,60.3],[25.46,60.26],[25.27,60.25],[25.16,60.19],[24.96,60.16],[24.85,60.16],[24.6,60.11],[24.52,60.05],[24.45,60.02],[24.34,60.04],[24.03,60.01],[23.72,59.97],[23.59,59.97],[23.46,59.99],[23.33,59.93],[23.18,59.84],[23.02,59.82],[22.96,59.83],[23.01,59.87],[23.12,59.91],[23.19,59.97],[23.2,60.02],[23.15,60.04],[23.08,60.05],[22.99,60.1],[22.91,60.21],[22.87,60.22],[22.84,60.19],[22.82,60.1],[22.79,60.08],[22.75,60.06],[22.7,60.04],[22.65,60.03],[22.46,60.03],[22.44,60.07],[22.44,60.09],[22.47,60.15],[22.44,60.16],[22.47,60.2],[22.51,60.2],[22.56,60.21],[22.59,60.23],[22.59,60.26],[22.52,60.26],[22.51,60.28],[22.58,60.36],[22.58,60.38],[22.56,60.39],[22.52,60.38],[22.26,60.4],[21.93,60.5],[21.85,60.51],[21.81,60.59],[21.73,60.58],[21.61,60.53],[21.53,60.57],[21.44,60.6],[21.41,60.64],[21.41,60.7],[21.4,60.77],[21.38,60.85],[21.36,60.97],[21.38,61.06],[21.45,61.13],[21.48,61.17],[21.51,61.28],[21.52,61.41],[21.5,61.45],[21.51,61.48],[21.57,61.48],[21.55,61.51],[21.53,61.52],[21.5,61.55],[21.52,61.57],[21.59,61.57],[21.6,61.58],[21.61,61.59],[21.55,61.67],[21.55,61.7],[21.47,61.81],[21.38,61.91],[21.26,61.99],[21.26,62.0],[17.43,62.0],[17.41,61.97],[17.37,61.87],[17.4,61.78],[17.42,61.74],[17.47,61.68],[17.33,61.69],[17.2,61.72],[17.22,61.66],[17.13,61.58],[17.15,61.5],[17.16,61.46],[17.14,61.38],[17.18,61.36],[17.2,61.31],[17.16,61.28],[17.18,61.25],[17.19,61.15],[17.21,60.99],[17.2,60.95],[17.28,60.81],[17.26,60.76],[17.25,60.7],[17.36,60.64],[17.46,60.64],[17.56,60.64],[17.59,60.63],[17.63,60.59],[17.66,60.54],[17.74,60.54],[17.87,60.58],[17.96,60.59],[18.01,60.51],[18.16,60.41],[18.25,60.36],[18.4,60.34],[18.56,60.25],[18.54,60.15],[18.6,60.12],[18.79,60.08],[18.85,60.03],[18.88,59.98],[18.93,59.94],[18.99,59.83],[18.97,59.76],[18.9,59.73],[18.72,59.66],[18.64,59.6],[18.58,59.57],[18.4,59.49],[18.34,59.48],[18.28,59.44],[18.22,59.42],[18.16,59.43],[17.96,59.36]]]};
-    const CITIES = [{"name": "Copenhagen", "lon": 12.57, "lat": 55.68}, {"name": "Bornholm", "lon": 14.92, "lat": 55.13}, {"name": "Kaliningrad", "lon": 20.45, "lat": 54.71, "highlight": true}, {"name": "Gotland", "lon": 18.48, "lat": 57.47}, {"name": "Stockholm", "lon": 18.07, "lat": 59.33}, {"name": "Tallinn", "lon": 24.75, "lat": 59.44}, {"name": "Helsinki", "lon": 24.94, "lat": 60.17}, {"name": "St. Petersburg", "lon": 30.31, "lat": 59.93, "highlight": true}];
+    const CITIES = [{"name": "COPENHAGEN", "lon": 12.57, "lat": 55.68}, {"name": "BORNHOLM", "lon": 14.92, "lat": 55.13}, {"name": "KALININGRAD", "lon": 20.45, "lat": 54.71, "highlight": true}, {"name": "GOTLAND", "lon": 18.48, "lat": 57.47}, {"name": "STOCKHOLM", "lon": 18.07, "lat": 59.33}, {"name": "TALLINN", "lon": 24.75, "lat": 59.44}, {"name": "HELSINKI", "lon": 24.94, "lat": 60.17}, {"name": "ST. PETERSBURG", "lon": 30.31, "lat": 59.93, "highlight": true}];
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const tip = document.getElementById('tooltip');
+
+    function svgEl(tag, attrs, parent) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    }
 
     function fmtUtc(iso) {
       if (!iso) return '—';
-      return new Date(iso).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      return new Date(iso).toISOString().replace('T', ' ').slice(0, 16) + 'Z';
     }
 
     const useBaseline = BASELINE && BASELINE.days_count >= 1;
-    document.getElementById('mode-pill').textContent = useBaseline
-      ? `Daily Index · ${BASELINE.days_count} day(s)`
-      : 'Live Snapshot Mode';
+    const targetIds = CONFIG.zones.filter(z => z.role === 'target').map(z => z.id);
+    const controlId = (CONFIG.zones.find(z => z.role === 'control') || {}).id || 'control_kattegat';
 
+    // Aggregate daily totals across all 3 Baltic corridors vs Control
+    let dailyAgg = [];
+    if (useBaseline) {
+      const dates = [...new Set(Object.values(BASELINE.series).flat().map(r => r.date))].sort();
+      dailyAgg = dates.map(date => {
+        let bEvents = 0, bTotal = 0, bSevere = 0, bDrop = 0;
+        for (const zid of targetIds) {
+          const r = (BASELINE.series[zid] || []).find(x => x.date === date);
+          if (r) {
+            bEvents += r.degraded_aircraft;
+            bTotal += r.unique_aircraft;
+            bSevere += r.severe_aircraft;
+            bDrop += r.drop_in_zone_aircraft;
+          }
+        }
+        const cr = (BASELINE.series[controlId] || []).find(x => x.date === date);
+        const cEvents = cr ? cr.degraded_aircraft : 0;
+        const cTotal = cr ? cr.unique_aircraft : 0;
+        return {
+          date,
+          bEvents,
+          bTotal,
+          bSevere,
+          bDrop,
+          bPct: bTotal ? (bEvents / bTotal) * 100 : 0,
+          cEvents,
+          cTotal,
+          cPct: cTotal ? (cEvents / cTotal) * 100 : 0,
+        };
+      });
+      // 7-day rolling averages
+      for (let i = 0; i < dailyAgg.length; i++) {
+        const win = dailyAgg.slice(Math.max(0, i - 6), i + 1);
+        dailyAgg[i].bEvents7 = win.reduce((s, d) => s + d.bEvents, 0) / win.length;
+        dailyAgg[i].bPct7 = win.reduce((s, d) => s + d.bPct, 0) / win.length;
+      }
+    }
+
+    // Header bar
     document.getElementById('attribution-line').textContent =
       CONFIG.project.attribution + (CONFIG.project.contact ? ` · Contact: ${CONFIG.project.contact}` : '');
-    document.getElementById('footer-build').textContent =
-      'Built ' + fmtUtc(new Date().toISOString());
+    document.getElementById('footer-build').textContent = 'BUILT ' + fmtUtc(new Date().toISOString());
 
-    // Meta strip
-    const metaEl = document.getElementById('meta-strip');
+    const readoutEl = document.getElementById('plate-readout');
     if (useBaseline) {
-      metaEl.innerHTML = `
-        <span>Coverage: <strong>${BASELINE.date_range[0]}</strong> → <strong>${BASELINE.date_range[1]}</strong> (${BASELINE.days_count}d)</span>
-        <span>Latest full day: <strong>${BASELINE.date_range[1]}</strong></span>
-        <span>Control zone: <strong>${BASELINE.control_latest_pct.toFixed(1)}%</strong></span>
-        <span>Status: <strong>${BASELINE.anomaly_triggered ? 'ANOMALY ABOVE P95' : 'Within 90d range'}</strong></span>
+      const last = dailyAgg[dailyAgg.length - 1];
+      document.getElementById('plate-code').textContent =
+        `OPEN BASELINE // ${BASELINE.date_range[0]} → ${BASELINE.date_range[1]} (${BASELINE.days_count}D)`;
+      readoutEl.innerHTML = `
+        <div class="plate-cell"><span class="lbl">LATEST DAY</span><span class="val">${last.date}</span></div>
+        <div class="plate-cell"><span class="lbl">BALTIC EVENTS</span><span class="val red">${last.bEvents.toLocaleString('en-US')}</span></div>
+        <div class="plate-cell"><span class="lbl">BALTIC SHARE</span><span class="val red">${last.bPct.toFixed(1)}%</span></div>
+        <div class="plate-cell"><span class="lbl">CONTROL</span><span class="val">${last.cPct.toFixed(1)}%</span></div>
       `;
     } else if (SNAPSHOT) {
-      const totalP = SNAPSHOT.zones.reduce((s, z) => s + z.unique_aircraft, 0);
-      const totalD = SNAPSHOT.zones.reduce((s, z) => s + z.degraded_aircraft, 0);
-      metaEl.innerHTML = `
-        <span>Snapshot window: <strong>${fmtUtc(SNAPSHOT.window_utc.start)}</strong> → <strong>${fmtUtc(SNAPSHOT.window_utc.end).slice(11)}</strong></span>
-        <span>Rounds: <strong>${SNAPSHOT.snapshot_count}</strong></span>
-        <span>Source: <strong>${SNAPSHOT.sources.join(', ')}</strong></span>
-        <span>Valid aircraft: <strong>${totalP}</strong> (${totalD} degraded)</span>
+      const bEv = SNAPSHOT.zones.filter(z => z.role === 'target').reduce((s, z) => s + z.degraded_aircraft, 0);
+      const bTot = SNAPSHOT.zones.filter(z => z.role === 'target').reduce((s, z) => s + z.unique_aircraft, 0);
+      const cZ = SNAPSHOT.zones.find(z => z.role === 'control');
+      readoutEl.innerHTML = `
+        <div class="plate-cell"><span class="lbl">SNAPSHOT</span><span class="val">${fmtUtc(SNAPSHOT.window_utc.end)}</span></div>
+        <div class="plate-cell"><span class="lbl">BALTIC EVENTS</span><span class="val red">${bEv}/${bTot}</span></div>
+        <div class="plate-cell"><span class="lbl">CONTROL</span><span class="val">${cZ ? cZ.degraded_pct.toFixed(1) : '0.0'}%</span></div>
       `;
     }
 
-    // Zone cards (prefer daily baseline latest day if present, else live snapshot)
-    const cardsEl = document.getElementById('zone-cards');
-    const cardData = useBaseline
+    // Hero KPI + Explanation
+    const kpiEl = document.getElementById('hero-kpi');
+    const explainEl = document.getElementById('explain-text');
+    if (useBaseline && dailyAgg.length) {
+      const sumBEvents = dailyAgg.reduce((s, d) => s + d.bEvents, 0);
+      const sumBTotal = dailyAgg.reduce((s, d) => s + d.bTotal, 0);
+      const sumBDrop = dailyAgg.reduce((s, d) => s + d.bDrop, 0);
+      const sumCEvents = dailyAgg.reduce((s, d) => s + d.cEvents, 0);
+      const sumCTotal = dailyAgg.reduce((s, d) => s + d.cTotal, 0);
+      const avgDaily = Math.round(sumBEvents / dailyAgg.length);
+      const bRate = sumBTotal ? (sumBEvents / sumBTotal) * 100 : 0;
+      const cRate = sumCTotal ? (sumCEvents / sumCTotal) * 100 : 0;
+      const dropRatio = sumBEvents ? (sumBDrop / sumBEvents) * 100 : 0;
+
+      document.getElementById('hero-span').textContent =
+        `· ${BASELINE.date_range[0]} → ${BASELINE.date_range[1]} (${BASELINE.days_count} DAYS)`;
+
+      kpiEl.innerHTML = `
+        <div class="kpi-cell">
+          <div class="kpi-num red">${sumBEvents.toLocaleString('en-US')}</div>
+          <div class="kpi-label">Total Baltic Events (${BASELINE.days_count}d)</div>
+          <div class="kpi-sub">~${avgDaily.toLocaleString('en-US')} affected civil flights / day</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num red">${bRate.toFixed(1)}%</div>
+          <div class="kpi-label">Baltic Affected Share</div>
+          <div class="kpi-sub">${sumBEvents.toLocaleString('en-US')} of ${sumBTotal.toLocaleString('en-US')} aircraft-days</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">${sumCEvents.toLocaleString('en-US')}</div>
+          <div class="kpi-label">Kattegat Control Events</div>
+          <div class="kpi-sub">${cRate.toFixed(1)}% of ${sumCTotal.toLocaleString('en-US')} flights (normal sky)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">${dropRatio.toFixed(0)}%</div>
+          <div class="kpi-label">Confirmed Drop-in-Zone</div>
+          <div class="kpi-sub">Entered clean, lost GPS inside corridor</div>
+        </div>
+      `;
+
+      explainEl.innerHTML =
+        `Every red bar is the <strong>total number of civil airliners (≥ 10,000 ft) that lost GPS integrity across the Baltic Sea on a single day</strong> — averaging <strong>${avgDaily.toLocaleString('en-US')} flights/day (${bRate.toFixed(1)}%)</strong>. ` +
+        `<span>By comparison, the western Kattegat control zone records only ${cRate.toFixed(1)}% (${sumCEvents.toLocaleString('en-US')} events total), confirming the disruption is regional interference rather than a data-feed artifact.</span>`;
+    } else {
+      kpiEl.innerHTML = `<div class="kpi-cell" style="grid-column:1/-1"><div class="kpi-label">Waiting for daily baseline archives</div></div>`;
+      explainEl.textContent = 'Daily combined event counts appear automatically once historical days from adsb.lol are ingested.';
+    }
+
+    // Hero Chart Renderer (3 modes: events / share / zones)
+    const heroSvg = document.getElementById('hero-svg');
+    function renderHeroChart(mode) {
+      heroSvg.innerHTML = '';
+      if (!useBaseline || dailyAgg.length < 2) {
+        const t = svgEl('text', { x: 24, y: 48, fill: '#8A9098', 'font-size': 13, 'font-family': 'monospace' }, heroSvg);
+        t.textContent = 'Run Backfill Historical Baseline (≥ 2 days) to display the combined time series.';
+        return;
+      }
+
+      const W = 1280, H = 340;
+      const padL = 62, padR = 26, padT = 26, padB = 42;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const n = dailyAgg.length;
+
+      if (mode === 'events') {
+        const maxVal = Math.max(100, ...dailyAgg.map(d => d.bEvents));
+        const yTop = Math.ceil(maxVal / 100) * 100;
+        const step = yTop <= 400 ? 100 : (yTop <= 1000 ? 200 : Math.ceil(yTop / 5 / 100) * 100);
+
+        for (let v = 0; v <= yTop; v += step) {
+          const y = padT + ch - (v / yTop) * ch;
+          svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: v === 0 ? '#3A3F46' : '#1E2125', 'stroke-width': 1 }, heroSvg);
+          const lbl = svgEl('text', { x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: '#8A9098', 'font-size': 11, 'font-family': 'monospace' }, heroSvg);
+          lbl.textContent = v.toLocaleString('en-US');
+        }
+
+        const slotW = cw / n;
+        const barW = Math.max(2, Math.min(34, slotW * 0.72));
+
+        dailyAgg.forEach((d, i) => {
+          const cx = padL + (i + 0.5) * slotW;
+          const bh = (d.bEvents / yTop) * ch;
+          const by = padT + ch - bh;
+          const bar = svgEl('rect', {
+            x: cx - barW / 2, y: by, width: barW, height: Math.max(1, bh),
+            fill: '#EB331E', 'fill-opacity': 0.88, style: 'cursor:pointer',
+          }, heroSvg);
+
+          // Control events bar at bottom in bone/ash
+          const chCtrl = (d.cEvents / yTop) * ch;
+          svgEl('rect', {
+            x: cx - barW / 2, y: padT + ch - Math.max(1.5, chCtrl), width: barW, height: Math.max(1.5, chCtrl),
+            fill: '#ECEAE4',
+          }, heroSvg);
+
+          bar.addEventListener('mouseenter', () => {
+            bar.setAttribute('fill-opacity', '1');
+            tip.style.display = 'block';
+            tip.innerHTML = `
+              <strong>${d.date}</strong><br/>
+              Baltic events: <span style="color:#EB331E">${d.bEvents}</span> / ${d.bTotal} (${d.bPct.toFixed(1)}%)<br/>
+              7d rolling avg: ${Math.round(d.bEvents7)} events/day<br/>
+              Kattegat control: ${d.cEvents} / ${d.cTotal} (${d.cPct.toFixed(1)}%)
+            `;
+          });
+          bar.addEventListener('mousemove', ev => {
+            tip.style.left = (ev.clientX + 14) + 'px';
+            tip.style.top = (ev.clientY - 12) + 'px';
+          });
+          bar.addEventListener('mouseleave', () => {
+            bar.setAttribute('fill-opacity', '0.88');
+            tip.style.display = 'none';
+          });
+        });
+
+        // 7-day rolling average crisp bone line
+        const avgPts = dailyAgg.map((d, i) => {
+          const x = padL + (i + 0.5) * slotW;
+          const y = padT + ch - (d.bEvents7 / yTop) * ch;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        svgEl('polyline', { points: avgPts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 2.2 }, heroSvg);
+
+        // Inline legend top-left
+        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lg.innerHTML = `<tspan fill="#EB331E">■</tspan> BALTIC EVENTS / DAY   <tspan fill="#ECEAE4">━</tspan> 7D AVG   <tspan fill="#ECEAE4">▪</tspan> KATTEGAT CONTROL (BASE)`;
+      } else if (mode === 'share') {
+        const yTop = 100;
+        for (const v of [0, 20, 40, 60, 80, 100]) {
+          const y = padT + ch - (v / yTop) * ch;
+          svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: v === 0 ? '#3A3F46' : '#1E2125', 'stroke-width': 1 }, heroSvg);
+          const lbl = svgEl('text', { x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: '#8A9098', 'font-size': 11, 'font-family': 'monospace' }, heroSvg);
+          lbl.textContent = v + '%';
+        }
+        const xAt = i => padL + (i / (n - 1)) * cw;
+        const bPts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct / yTop) * ch).toFixed(1)}`).join(' ');
+        const b7Pts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct7 / yTop) * ch).toFixed(1)}`).join(' ');
+        const cPts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.cPct / yTop) * ch).toFixed(1)}`).join(' ');
+
+        svgEl('polyline', { points: bPts, fill: 'none', stroke: '#EB331E', 'stroke-width': 2.8 }, heroSvg);
+        svgEl('polyline', { points: b7Pts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, heroSvg);
+        svgEl('polyline', { points: cPts, fill: 'none', stroke: '#8A9098', 'stroke-width': 2.0, 'stroke-dasharray': '6 4' }, heroSvg);
+
+        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lg.innerHTML = `<tspan fill="#EB331E">━</tspan> BALTIC COMBINED (%)   <tspan fill="#ECEAE4">┄</tspan> 7D AVG   <tspan fill="#8A9098">┄</tspan> KATTEGAT CONTROL (%)`;
+      } else {
+        const yTop = 100;
+        for (const v of [0, 20, 40, 60, 80, 100]) {
+          const y = padT + ch - (v / yTop) * ch;
+          svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: v === 0 ? '#3A3F46' : '#1E2125', 'stroke-width': 1 }, heroSvg);
+          const lbl = svgEl('text', { x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: '#8A9098', 'font-size': 11, 'font-family': 'monospace' }, heroSvg);
+          lbl.textContent = v + '%';
+        }
+        const zColors = {
+          gulf_of_finland: '#EB331E',
+          central_baltic: '#ECEAE4',
+          southern_baltic: '#E0A12B',
+          control_kattegat: '#6E7781',
+        };
+        const dates = dailyAgg.map(d => d.date);
+        const xAt = i => padL + (i / (dates.length - 1)) * cw;
+        for (const z of CONFIG.zones) {
+          const rows = BASELINE.series[z.id] || [];
+          if (rows.length < 2) continue;
+          const pts = rows.map(r => `${xAt(dates.indexOf(r.date)).toFixed(1)},${(padT + ch - (r.degraded_pct / yTop) * ch).toFixed(1)}`).join(' ');
+          svgEl('polyline', {
+            points: pts, fill: 'none',
+            stroke: zColors[z.id] || '#ECEAE4',
+            'stroke-width': z.role === 'control' ? 1.8 : 2.3,
+            'stroke-dasharray': z.role === 'control' ? '6 4' : 'none',
+          }, heroSvg);
+        }
+        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lg.innerHTML = `<tspan fill="#EB331E">━</tspan> GULF OF FINLAND   <tspan fill="#ECEAE4">━</tspan> CENTRAL BALTIC   <tspan fill="#E0A12B">━</tspan> SOUTHERN BALTIC   <tspan fill="#6E7781">┄</tspan> KATTEGAT CONTROL`;
+      }
+
+      // X-axis date ticks (adapts automatically from 2 days to 365+ days)
+      const maxTicks = 7;
+      const stride = Math.max(1, Math.ceil((n - 1) / (maxTicks - 1)));
+      const tickIdxs = new Set([0, n - 1]);
+      for (let i = 0; i < n; i += stride) tickIdxs.add(i);
+      const slotW = cw / n;
+      for (const idx of [...tickIdxs].sort((a, b) => a - b)) {
+        const x = mode === 'events' ? padL + (idx + 0.5) * slotW : padL + (idx / (n - 1)) * cw;
+        svgEl('line', { x1: x, y1: padT + ch, x2: x, y2: padT + ch + 5, stroke: '#3A3F46', 'stroke-width': 1 }, heroSvg);
+        const lbl = svgEl('text', { x, y: padT + ch + 20, 'text-anchor': 'middle', fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lbl.textContent = dailyAgg[idx].date;
+      }
+    }
+
+    renderHeroChart('events');
+    document.querySelectorAll('#metric-toggle .tbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#metric-toggle .tbtn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderHeroChart(btn.dataset.mode);
+      });
+    });
+
+    // Zone breakdown strips
+    const stripsEl = document.getElementById('zone-strips');
+    const stripData = useBaseline
       ? CONFIG.zones.map(z => {
           const b = BASELINE.zones[z.id];
           return {
@@ -502,226 +851,159 @@
             degraded_aircraft: b ? b.latest_degraded_aircraft : 0,
             unique_aircraft: b ? b.latest_unique_aircraft : 0,
             mlat_fallback_aircraft: b ? b.latest_mlat_fallback : 0,
+            drop_in_zone_aircraft: b ? b.latest_drop_in_zone : 0,
             median_90d_pct: b ? b.median_90d_pct : null,
-            last_7d_avg_pct: b ? b.last_7d_avg_pct : null,
           };
         })
       : (SNAPSHOT ? SNAPSHOT.zones : []);
 
-    for (const z of cardData) {
+    document.getElementById('zone-sub-tag').textContent = useBaseline
+      ? `FULL DAY · ${BASELINE.date_range[1]}`
+      : 'LIVE SNAPSHOT';
+
+    for (const z of stripData) {
       const isCtrl = z.role === 'control';
-      let badgeText = 'Nominal', badgeCls = 'clean';
-      if (isCtrl) { badgeText = 'Control'; badgeCls = 'control'; }
-      else if (z.severe_pct >= 10 || z.degraded_pct >= 20) { badgeText = 'Elevated'; badgeCls = 'severe'; }
-      else if (z.degraded_pct >= 5) { badgeText = 'Noticeable'; badgeCls = 'degraded'; }
-
       const modPct = Math.max(0, z.degraded_pct - z.severe_pct);
-      const numColor = z.degraded_pct >= 20 && !isCtrl
-        ? 'var(--severe)'
-        : (z.degraded_pct >= 5 && !isCtrl ? 'var(--degraded)' : 'var(--ink)');
-
-      const baselineLine = z.median_90d_pct != null
-        ? `<span>90d median: <strong>${z.median_90d_pct.toFixed(1)}%</strong></span><span>7d avg: <strong>${z.last_7d_avg_pct.toFixed(1)}%</strong></span>`
-        : `<span>Severe: <strong>${z.severe_pct.toFixed(1)}%</strong></span><span>MLAT fallback: <strong>${z.mlat_fallback_aircraft ?? 0}</strong></span>`;
-
-      const card = document.createElement('article');
-      card.className = 'card' + (isCtrl ? ' control' : '');
-      card.innerHTML = `
-        <div>
-          <div class="card-head">
-            <h2>${z.name}</h2>
-            <span class="badge ${badgeCls}">${badgeText}</span>
-          </div>
-          <p class="subtitle">${z.subtitle}</p>
-          <div class="big-num" style="color:${numColor}">${z.degraded_pct.toFixed(1)}%</div>
-          <div class="big-label">affected aircraft (${z.degraded_aircraft} of ${z.unique_aircraft} unique)</div>
-          <div class="bar-track">
-            <div class="bar-severe" style="width:${Math.min(100, z.severe_pct)}%"></div>
-            <div class="bar-degraded" style="width:${Math.min(100 - z.severe_pct, modPct)}%"></div>
-          </div>
+      const div = document.createElement('div');
+      div.className = 'zone-strip' + (isCtrl ? ' control' : '');
+      div.innerHTML = `
+        <div class="zs-head">
+          <span class="zs-name">${z.name}</span>
+          <span class="zs-pct ${!isCtrl && z.degraded_pct >= 20 ? 'red' : ''}">${z.degraded_pct.toFixed(1)}%</span>
         </div>
-        <div class="stats-row">${baselineLine}</div>
+        <div class="zs-sub">${z.subtitle}</div>
+        <div class="bar-rail">
+          <div class="bar-sev" style="width:${Math.min(100, z.severe_pct)}%"></div>
+          <div class="bar-deg" style="width:${Math.min(100 - z.severe_pct, modPct)}%"></div>
+        </div>
+        <div class="zs-meta">
+          <span>EVENTS: <strong>${z.degraded_aircraft}</strong> / ${z.unique_aircraft}</span>
+          <span>MLAT: <strong>${z.mlat_fallback_aircraft ?? 0}</strong></span>
+          <span>${z.median_90d_pct != null ? `MEDIAN: <strong>${z.median_90d_pct.toFixed(1)}%</strong>` : `SEVERE: <strong>${z.severe_pct.toFixed(1)}%</strong>`}</span>
+        </div>
       `;
-      cardsEl.appendChild(card);
+      stripsEl.appendChild(div);
     }
 
-    // Trend chart
-    const trendPanel = document.getElementById('trend-panel');
-    const NS = 'http://www.w3.org/2000/svg';
-    function svgEl(tag, attrs, parent) {
-      const node = document.createElementNS(NS, tag);
-      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-      parent.appendChild(node);
-      return node;
+    // Hydrographic Evidence Map
+    const mapSvg = document.getElementById('map-svg');
+    const LON_MIN = 7.5, LON_MAX = 31.2, LAT_MIN = 53.6, LAT_MAX = 61.3;
+    const MW = 840, MH = 470;
+    const proj = (lon, lat) => [
+      ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * MW,
+      ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * MH,
+    ];
+
+    for (let lon = 10; lon <= 30; lon += 4) {
+      const [x] = proj(lon, LAT_MIN);
+      svgEl('line', { x1: x, y1: 0, x2: x, y2: MH, stroke: '#1E2125', 'stroke-width': 1 }, mapSvg);
+      const t = svgEl('text', { x: x + 4, y: MH - 6, fill: '#5E646C', 'font-size': 9.5, 'font-family': 'monospace' }, mapSvg);
+      t.textContent = lon + '°E';
+    }
+    for (let lat = 54; lat <= 61; lat += 2) {
+      const [, y] = proj(LON_MIN, lat);
+      svgEl('line', { x1: 0, y1: y, x2: MW, y2: y, stroke: '#1E2125', 'stroke-width': 1 }, mapSvg);
+      const t = svgEl('text', { x: 6, y: y - 4, fill: '#5E646C', 'font-size': 9.5, 'font-family': 'monospace' }, mapSvg);
+      t.textContent = lat + '°N';
+    }
+    for (const coords of COASTLINES.polygons || []) {
+      const pts = coords.map(([lo, la]) => proj(lo, la).map(n => n.toFixed(1)).join(',')).join(' ');
+      svgEl('polygon', { points: pts, fill: '#16181B', stroke: '#5E646C', 'stroke-width': 0.9 }, mapSvg);
+    }
+    for (const z of CONFIG.zones) {
+      const [x1, y1] = proj(z.bbox.lon_min, z.bbox.lat_max);
+      const [x2, y2] = proj(z.bbox.lon_max, z.bbox.lat_min);
+      const isCtrl = z.role === 'control';
+      svgEl('rect', {
+        x: x1, y: y1, width: x2 - x1, height: y2 - y1,
+        fill: isCtrl ? 'rgba(236,234,228,0.03)' : 'rgba(235,51,30,0.04)',
+        stroke: isCtrl ? '#ECEAE4' : '#EB331E',
+        'stroke-opacity': isCtrl ? 0.55 : 0.65,
+        'stroke-width': 1.1,
+        'stroke-dasharray': isCtrl ? '6 4' : 'none',
+      }, mapSvg);
+      const lbl = svgEl('text', {
+        x: x1 + 6, y: y1 + 13,
+        fill: isCtrl ? '#ECEAE4' : '#EB331E',
+        'font-size': 10, 'font-weight': 700, 'font-family': 'monospace',
+      }, mapSvg);
+      lbl.textContent = z.name.toUpperCase();
+    }
+    for (const c of CITIES) {
+      const [x, y] = proj(c.lon, c.lat);
+      svgEl('rect', { x: x - 2, y: y - 2, width: 4, height: 4, fill: c.highlight ? '#ECEAE4' : '#5E646C' }, mapSvg);
+      const t = svgEl('text', {
+        x: x + 6, y: y + 3,
+        fill: c.highlight ? '#ECEAE4' : '#8A9098',
+        'font-size': c.highlight ? 9.5 : 8.5,
+        'font-weight': c.highlight ? 700 : 400,
+        'font-family': 'monospace',
+      }, mapSvg);
+      t.textContent = c.name;
     }
 
-    if (useBaseline && BASELINE.days_count >= 2) {
-      const colors = {
-        southern_baltic: '#b83227',
-        central_baltic: '#c47218',
-        gulf_of_finland: '#2f6c80',
-        control_kattegat: '#4a5a70',
-      };
-      const legendDiv = document.createElement('div');
-      legendDiv.className = 'legend';
-      legendDiv.innerHTML = CONFIG.zones.map(z =>
-        `<span><i class="dot" style="background:${colors[z.id] || '#333'}"></i>${z.name}</span>`
-      ).join('');
-      trendPanel.appendChild(legendDiv);
-
-      const tsvg = svgEl('svg', { class: 'viz', viewBox: '0 0 960 260' }, trendPanel);
-      const padL = 44, padR = 18, padT = 16, padB = 30;
-      const cw = 960 - padL - padR, ch = 260 - padT - padB;
-      const allDates = [...new Set(Object.values(BASELINE.series).flat().map(r => r.date))].sort();
-      const maxY = Math.max(40, ...Object.values(BASELINE.series).flat().map(r => r.degraded_pct));
-      const yTop = Math.ceil(maxY / 10) * 10;
-
-      for (let g = 0; g <= 4; g++) {
-        const val = (yTop / 4) * g;
-        const y = padT + ch - (val / yTop) * ch;
-        svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: '#e8e4da', 'stroke-width': 1 }, tsvg);
-        const lbl = svgEl('text', { x: padL - 8, y: y + 4, 'text-anchor': 'end', fill: '#6c727a', 'font-size': 10, 'font-family': 'monospace' }, tsvg);
-        lbl.textContent = Math.round(val) + '%';
-      }
-
-      for (const z of CONFIG.zones) {
-        const rows = BASELINE.series[z.id] || [];
-        if (rows.length < 2) continue;
-        const pts = rows.map(r => {
-          const i = allDates.indexOf(r.date);
-          const x = padL + (i / (allDates.length - 1)) * cw;
-          const y = padT + ch - (r.degraded_pct / yTop) * ch;
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        svgEl('polyline', {
-          points: pts,
-          fill: 'none',
-          stroke: colors[z.id] || '#333',
-          'stroke-width': z.role === 'control' ? 1.6 : 2.4,
-          'stroke-dasharray': z.role === 'control' ? '5 4' : 'none',
-        }, tsvg);
-      }
-
-      const tickIndices = [0, Math.floor((allDates.length - 1) / 2), allDates.length - 1];
-      for (const idx of new Set(tickIndices)) {
-        const x = padL + (idx / (allDates.length - 1)) * cw;
-        const lbl = svgEl('text', { x, y: 252, 'text-anchor': 'middle', fill: '#6c727a', 'font-size': 10, 'font-family': 'monospace' }, tsvg);
-        lbl.textContent = allDates[idx];
-      }
-    } else {
-      trendPanel.innerHTML = `<p style="margin:0; font-size:13.5px; color:var(--muted)">
-        Multi-day trend chart activates automatically once ≥ 2 daily archives from <code>adsblol/globe_history</code> are ingested via <code>scripts/ingest_day.py</code>.
-      </p>`;
-    }
-
-    // Geographic map (from latest live snapshot)
-    const svg = document.getElementById('map-svg');
     if (SNAPSHOT && SNAPSHOT.map_points && SNAPSHOT.map_points.length) {
-      const LON_MIN = 7.5, LON_MAX = 31.2, LAT_MIN = 53.6, LAT_MAX = 61.3;
-      const W = 960, H = 470;
-      const proj = (lon, lat) => [
-        ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * W,
-        ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * H,
-      ];
-
-      for (let lon = 10; lon <= 30; lon += 5) {
-        const [x] = proj(lon, LAT_MIN);
-        svgEl('line', { x1: x, y1: 0, x2: x, y2: H, stroke: '#d6dfe3', 'stroke-width': 1 }, svg);
-        const t = svgEl('text', { x: x + 4, y: H - 6, fill: '#7d8c94', 'font-size': 10, 'font-family': 'monospace' }, svg);
-        t.textContent = lon + '°E';
-      }
-      for (let lat = 54; lat <= 61; lat += 2) {
-        const [, y] = proj(LON_MIN, lat);
-        svgEl('line', { x1: 0, y1: y, x2: W, y2: y, stroke: '#d6dfe3', 'stroke-width': 1 }, svg);
-        const t = svgEl('text', { x: 6, y: y - 4, fill: '#7d8c94', 'font-size': 10, 'font-family': 'monospace' }, svg);
-        t.textContent = lat + '°N';
-      }
-      for (const coords of COASTLINES.polygons || []) {
-        const pts = coords.map(([lo, la]) => proj(lo, la).map(n => n.toFixed(1)).join(',')).join(' ');
-        svgEl('polygon', { points: pts, fill: '#ebe7dc', stroke: '#bfb8a8', 'stroke-width': 0.9 }, svg);
-      }
-      for (const z of SNAPSHOT.zones) {
-        const [x1, y1] = proj(z.bbox.lon_min, z.bbox.lat_max);
-        const [x2, y2] = proj(z.bbox.lon_max, z.bbox.lat_min);
-        const isCtrl = z.role === 'control';
-        svgEl('rect', {
-          x: x1, y: y1, width: x2 - x1, height: y2 - y1,
-          fill: isCtrl ? 'rgba(74,90,112,0.06)' : 'rgba(184,50,39,0.05)',
-          stroke: isCtrl ? '#4a5a70' : '#7b3a32',
-          'stroke-width': 1.2,
-          'stroke-dasharray': isCtrl ? '5 4' : 'none',
-        }, svg);
-        const lbl = svgEl('text', {
-          x: x1 + 6, y: y1 + 14,
-          fill: isCtrl ? '#3a4a5e' : '#5e231c',
-          'font-size': 11, 'font-weight': 600, 'font-family': 'monospace',
-        }, svg);
-        lbl.textContent = `${z.name} (${z.degraded_pct.toFixed(0)}%)`;
-      }
-      for (const c of CITIES) {
-        const [x, y] = proj(c.lon, c.lat);
-        svgEl('circle', { cx: x, cy: y, r: c.highlight ? 3.5 : 2.2, fill: c.highlight ? '#16181c' : '#6c727a' }, svg);
-        const t = svgEl('text', {
-          x: x + 6, y: y + 3,
-          fill: c.highlight ? '#16181c' : '#5d626b',
-          'font-size': c.highlight ? 11 : 10,
-          'font-weight': c.highlight ? 700 : 500,
-          'font-family': 'sans-serif',
-        }, svg);
-        t.textContent = c.name;
-      }
-
+      document.getElementById('map-status').textContent = `SNAPSHOT · ${fmtUtc(SNAPSHOT.window_utc.end)}`;
       const order = { clean: 0, degraded: 1, severe: 2 };
-      const tip = document.getElementById('tooltip');
       for (const p of [...SNAPSHOT.map_points].sort((a, b) => order[a.status] - order[b.status])) {
         const [x, y] = proj(p.lon, p.lat);
-        const fill = p.status === 'severe' ? '#b83227' : (p.status === 'degraded' ? '#c47218' : '#2a6b5c');
-        const circle = svgEl('circle', {
-          cx: x, cy: y, r: p.status === 'clean' ? 4.0 : 5.6,
-          fill, stroke: '#fdfcf9', 'stroke-width': 1.2, style: 'cursor:pointer',
-        }, svg);
-        circle.addEventListener('mouseenter', () => {
+        const sz = p.status === 'clean' ? 7 : 9;
+        const attrs = p.status === 'severe'
+          ? { x: x - sz / 2, y: y - sz / 2, width: sz, height: sz, fill: '#EB331E', stroke: '#0B0C0D', 'stroke-width': 1 }
+          : (p.status === 'degraded'
+            ? { x: x - sz / 2, y: y - sz / 2, width: sz, height: sz, fill: '#E0A12B', stroke: '#0B0C0D', 'stroke-width': 1 }
+            : { x: x - sz / 2, y: y - sz / 2, width: sz, height: sz, fill: '#0B0C0D', stroke: '#ECEAE4', 'stroke-width': 1.4 });
+        const sq = svgEl('rect', { ...attrs, style: 'cursor:pointer' }, mapSvg);
+        sq.addEventListener('mouseenter', () => {
           tip.style.display = 'block';
           tip.innerHTML = `
-            <strong>${p.flight || p.hex.toUpperCase()}</strong> (${p.aircraft_type || 'unknown'})<br/>
-            Alt: ${p.alt_ft.toLocaleString('en-US')} ft<br/>
-            Min NIC: ${p.min_nic ?? '—'} · Min NACp: ${p.min_nac_p ?? '—'}${p.mlat_fallback ? ' · MLAT fallback' : ''}<br/>
-            ${p.status.toUpperCase()} · ${p.lat}°N, ${p.lon}°E
+            <strong>${p.flight || p.hex.toUpperCase()}</strong> (${p.aircraft_type || '—'})<br/>
+            ALT: ${p.alt_ft.toLocaleString('en-US')} FT<br/>
+            NIC: ${p.min_nic ?? '—'} · NACP: ${p.min_nac_p ?? '—'}${p.mlat_fallback ? ' · MLAT' : ''}<br/>
+            ${p.status.toUpperCase()} · ${p.lat}°N ${p.lon}°E
           `;
         });
-        circle.addEventListener('mousemove', ev => {
+        sq.addEventListener('mousemove', ev => {
           tip.style.left = (ev.clientX + 14) + 'px';
           tip.style.top = (ev.clientY - 12) + 'px';
         });
-        circle.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+        sq.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
       }
-    } else {
-      document.getElementById('map-panel').innerHTML = '<p style="margin:0;color:var(--muted)">No live snapshot loaded.</p>';
     }
+
+    // Live cursor coordinates on map
+    const coordEl = document.getElementById('cursor-coord');
+    mapSvg.addEventListener('mousemove', ev => {
+      const r = mapSvg.getBoundingClientRect();
+      const fx = (ev.clientX - r.left) / r.width;
+      const fy = (ev.clientY - r.top) / r.height;
+      const lon = LON_MIN + fx * (LON_MAX - LON_MIN);
+      const lat = LAT_MAX - fy * (LAT_MAX - LAT_MIN);
+      coordEl.textContent = `CURSOR: ${lat.toFixed(2)}°N  ${lon.toFixed(2)}°E`;
+    });
 
     // Verification samples table
     const rowsEl = document.getElementById('sample-rows');
     let sampleCount = 0;
-    const sampleZones = SNAPSHOT ? SNAPSHOT.zones : [];
-    for (const z of sampleZones) {
+    for (const z of (SNAPSHOT ? SNAPSHOT.zones : [])) {
       for (const s of z.affected_samples || []) {
         sampleCount++;
-        const color = s.severity === 'severe' ? 'var(--severe)' : 'var(--degraded)';
+        const col = s.severity === 'severe' ? '#EB331E' : '#E0A12B';
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${z.name}</td>
-          <td class="mono"><span class="sev-dot" style="background:${color}"></span>${s.flight}${s.mlat_fallback ? ' <span style="color:var(--severe);font-size:10px">[MLAT]</span>' : ''}</td>
-          <td class="mono">${s.hex}</td>
-          <td class="mono">${s.type}</td>
-          <td class="mono">${s.alt_ft.toLocaleString('en-US')} ft</td>
-          <td class="mono"><strong>${s.min_nic ?? '—'}</strong></td>
-          <td class="mono"><strong>${s.min_nac_p ?? '—'}</strong></td>
-          <td class="mono">${s.lat}°N, ${s.lon}°E</td>
+          <td><span class="sev-sq" style="background:${col}"></span>${s.flight}${s.mlat_fallback ? ' <span style="color:#EB331E">[MLAT]</span>' : ''}</td>
+          <td>${s.hex}</td>
+          <td>${s.type}</td>
+          <td>${s.alt_ft.toLocaleString('en-US')} FT</td>
+          <td><strong>${s.min_nic ?? '—'}</strong></td>
+          <td><strong>${s.min_nac_p ?? '—'}</strong></td>
+          <td>${s.lat}°N, ${s.lon}°E</td>
         `;
         rowsEl.appendChild(tr);
       }
     }
-    document.getElementById('sample-count').textContent = `${sampleCount} verifiable observations`;
+    document.getElementById('sample-count').textContent = `${sampleCount} OBSERVATIONS`;
   </script>
 </body>
 </html>

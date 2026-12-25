@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Builds the static website (docs/index.html) and Atom feed (docs/feed.xml)
+Builds the Forensic Plate static website (docs/index.html) and Atom feed (docs/feed.xml)
 from config.json, docs/data/baseline.json (if present), and docs/data/latest_snapshot.json.
-Zero external runtime dependencies or CDN calls.
+Zero rounded corners, zero external runtime dependencies, zero CDN calls.
 """
 
 from __future__ import annotations
@@ -23,14 +23,14 @@ OUT_HTML = DOCS_DIR / "index.html"
 OUT_FEED = DOCS_DIR / "feed.xml"
 
 CITIES = [
-    {"name": "Copenhagen", "lon": 12.57, "lat": 55.68},
-    {"name": "Bornholm", "lon": 14.92, "lat": 55.13},
-    {"name": "Kaliningrad", "lon": 20.45, "lat": 54.71, "highlight": True},
-    {"name": "Gotland", "lon": 18.48, "lat": 57.47},
-    {"name": "Stockholm", "lon": 18.07, "lat": 59.33},
-    {"name": "Tallinn", "lon": 24.75, "lat": 59.44},
-    {"name": "Helsinki", "lon": 24.94, "lat": 60.17},
-    {"name": "St. Petersburg", "lon": 30.31, "lat": 59.93, "highlight": True},
+    {"name": "COPENHAGEN", "lon": 12.57, "lat": 55.68},
+    {"name": "BORNHOLM", "lon": 14.92, "lat": 55.13},
+    {"name": "KALININGRAD", "lon": 20.45, "lat": 54.71, "highlight": True},
+    {"name": "GOTLAND", "lon": 18.48, "lat": 57.47},
+    {"name": "STOCKHOLM", "lon": 18.07, "lat": 59.33},
+    {"name": "TALLINN", "lon": 24.75, "lat": 59.44},
+    {"name": "HELSINKI", "lon": 24.94, "lat": 60.17},
+    {"name": "ST. PETERSBURG", "lon": 30.31, "lat": 59.93, "highlight": True},
 ]
 
 HTML_TEMPLATE = """<!doctype html>
@@ -38,430 +38,532 @@ HTML_TEMPLATE = """<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>__PROJECT_NAME__</title>
+  <title>__PROJECT_NAME__ · Forensic Evidence Plate</title>
   <link rel="alternate" type="application/atom+xml" title="__PROJECT_NAME__ Feed" href="feed.xml" />
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
     :root {
-      --bg: #f6f4ef;
-      --paper: #fdfcf9;
-      --ink: #16181c;
-      --muted: #5d626b;
-      --line: #dcd7cc;
-      --clean: #2a6b5c;
-      --clean-soft: #e4f0ec;
-      --degraded: #c47218;
-      --degraded-soft: #faecd8;
-      --severe: #b83227;
-      --severe-soft: #f9e2df;
-      --control: #4a5a70;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-      --serif: Georgia, "Times New Roman", serif;
+      --bg: #0B0C0D;
+      --panel: #101214;
+      --land: #16181B;
+      --coast: #5E646C;
+      --grid: #1E2125;
+      --rule: #3A3F46;
+      --bone: #ECEAE4;
+      --ash: #8A9098;
+      --red: #EB331E;
+      --ochre: #E0A12B;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
     }
 
-    * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.5;
+      color: var(--bone);
+      font-family: var(--mono);
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
 
-    .wrap {
-      max-width: 1120px;
+    .shell {
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 36px 24px 72px;
+      padding: 18px 20px 64px;
     }
 
-    header {
-      border-top: 3px solid var(--ink);
-      border-bottom: 1px solid var(--line);
-      padding: 20px 0 22px;
-      margin-bottom: 28px;
-    }
-
-    .kicker {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 3px;
-      font-weight: 600;
-      font-size: 11px;
-      background: #e9e4d9;
-      color: var(--ink);
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 0 0 10px;
-      line-height: 1.15;
-    }
-
-    .lead {
-      font-size: 15.5px;
-      color: #31353d;
-      max-width: 76ch;
-      margin: 0;
-    }
-
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px 26px;
-      margin-top: 16px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .meta-strip strong { color: var(--ink); font-weight: 600; }
-
-    .section-title {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 34px 0 14px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: baseline;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 6px;
-    }
-
-    .cards {
+    /* Top plate header bar */
+    .plate-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: 10px 1fr auto;
+      border: 1px solid var(--rule);
+      background: var(--panel);
+      margin-bottom: 16px;
     }
-
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 18px 18px 16px;
+    .plate-flag { background: var(--red); }
+    .plate-id {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 16px;
+    }
+    .plate-id h1 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: clamp(19px, 2.4vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .plate-code {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ash);
+      text-transform: uppercase;
+    }
+    .plate-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      border-left: 1px solid var(--rule);
+    }
+    .plate-cell {
+      padding: 10px 16px;
+      border-right: 1px solid var(--grid);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
     }
+    .plate-cell:last-child { border-right: 0; }
+    .plate-cell .lbl { font-size: 9px; color: var(--ash); margin-bottom: 2px; }
+    .plate-cell .val { font-size: 14px; font-weight: 700; color: var(--bone); }
+    .plate-cell .val.red { color: var(--red); }
 
-    .card.control {
-      border-style: dashed;
-      background: #f8f7f3;
+    /* Unified Hero Events Plate */
+    .hero-plate {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      margin-bottom: 18px;
     }
-
-    .card-head {
+    .sub-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--panel);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
+    .ash { color: var(--ash); }
 
-    .card h2 { font-size: 16px; margin: 0; font-weight: 650; }
-
-    .badge {
+    .toggle-group {
+      display: flex;
+      border: 1px solid var(--rule);
+    }
+    .tbtn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ash);
       font-family: var(--mono);
       font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 6px;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-
-    .badge.control { background: #e3e8ef; color: var(--control); }
-    .badge.severe { background: var(--severe-soft); color: var(--severe); }
-    .badge.degraded { background: var(--degraded-soft); color: var(--degraded); }
-    .badge.clean { background: var(--clean-soft); color: var(--clean); }
-
-    .subtitle { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-
-    .big-num {
-      font-family: var(--mono);
-      font-size: 36px;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+    .tbtn:last-child { border-right: 0; }
+    .tbtn:hover { color: var(--bone); background: var(--grid); }
+    .tbtn.active { background: var(--bone); color: var(--bg); }
+
+    .hero-kpi {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--grid);
+      background: var(--panel);
+    }
+    .kpi-cell {
+      padding: 14px 18px;
+      border-right: 1px solid var(--grid);
+    }
+    .kpi-cell:last-child { border-right: 0; }
+    .kpi-num {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .kpi-num.red { color: var(--red); }
+    .kpi-label {
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ash);
+      margin-top: 2px;
     }
 
-    .big-label { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
-
-    .bar-track {
-      height: 8px;
-      background: #e9e5dc;
-      width: 100%;
-      overflow: hidden;
-      display: flex;
-      margin-bottom: 12px;
-    }
-
-    .bar-severe { background: var(--severe); height: 100%; }
-    .bar-degraded { background: var(--degraded); height: 100%; }
-
-    .stats-row {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      border-top: 1px solid #ece8df;
-      padding-top: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stats-row strong { color: var(--ink); }
-
-    .panel {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 16px;
+    .chart-wrap {
+      padding: 12px 14px 6px;
       position: relative;
     }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-
     svg.viz {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    #map-svg {
-      background: #e8eef0;
-      border: 1px solid #d2dbe0;
+    .explain-strip {
+      padding: 12px 16px;
+      border-top: 1px solid var(--rule);
+      background: var(--panel);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 18px;
+      align-items: baseline;
+    }
+    .explain-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      white-space: nowrap;
+    }
+    .explain-text {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--bone);
+      margin: 0;
+      max-width: 96ch;
+    }
+    .explain-text span { color: var(--ash); }
+
+    /* Main Forensic Workspace: Map + Zones */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(360px, 1fr);
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      margin-bottom: 18px;
+    }
+    .chart-col {
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-frame {
+      flex: 1;
+      background: var(--bg);
+      position: relative;
+    }
+    #map-svg { cursor: crosshair; }
+
+    .chart-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      border-top: 1px solid var(--rule);
+      background: var(--panel);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ash);
     }
 
-    .tooltip {
-      position: fixed;
-      pointer-events: none;
-      background: #16181c;
-      color: #f6f4ef;
-      font-family: var(--mono);
+    .matrix-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .zone-strip {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--grid);
+    }
+    .zone-strip.control {
+      border-top: 2px solid var(--bone);
+      border-bottom: 0;
+      background: var(--panel);
+    }
+    .zs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .zs-name {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .zs-pct {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .zs-pct.red { color: var(--red); }
+    .zs-sub {
+      font-family: var(--sans);
       font-size: 11.5px;
-      padding: 8px 10px;
-      border-radius: 3px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-      display: none;
-      z-index: 20;
-      line-height: 1.45;
+      color: var(--ash);
+      margin: 2px 0 10px;
     }
+    .bar-rail {
+      height: 10px;
+      background: var(--grid);
+      display: flex;
+      margin-bottom: 8px;
+    }
+    .bar-sev { background: var(--red); height: 100%; }
+    .bar-deg { background: var(--ochre); height: 100%; }
+    .zs-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--ash);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .zs-meta strong { color: var(--bone); }
 
+    .tick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .tick {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .tick.sev { background: var(--red); }
+    .tick.deg {
+      border: 1.5px solid var(--ochre);
+      background: linear-gradient(135deg, transparent 50%, var(--ochre) 50%);
+    }
+    .tick.nom { border: 1.5px solid var(--bone); }
+
+    /* Table & Press Section */
+    .block {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      margin-bottom: 18px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      font-size: 13px;
+      font-size: 12px;
     }
-
     th, td {
-      padding: 9px 12px;
+      padding: 8px 12px;
       text-align: left;
-      border-bottom: 1px solid #ebe7de;
-      font-variant-numeric: tabular-nums;
+      border-bottom: 1px solid var(--grid);
     }
-
     th {
-      font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      background: #f2efe8;
+      color: var(--ash);
+      background: var(--panel);
+      border-bottom: 1px solid var(--rule);
     }
-
-    td.mono { font-family: var(--mono); font-size: 12px; }
-
-    .sev-dot {
+    .sev-sq {
       display: inline-block;
       width: 8px;
       height: 8px;
-      border-radius: 50%;
       margin-right: 6px;
+      vertical-align: 0;
     }
 
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      border: 1px solid var(--rule);
+      background: var(--panel);
     }
-
-    @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    .note-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
+    .col-box {
       padding: 18px 20px;
-      font-size: 14px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--ash);
     }
-
-    .note-box h3 {
-      font-size: 13px;
+    .col-box:first-child { border-right: 1px solid var(--rule); }
+    .col-box h3 {
       margin: 0 0 10px;
       font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: var(--bone);
     }
-
-    .note-box ul { margin: 0; padding-left: 18px; }
-    .note-box li { margin-bottom: 6px; }
+    .col-box ul { margin: 0; padding-left: 16px; }
+    .col-box li { margin-bottom: 6px; }
+    .col-box strong { color: var(--bone); }
 
     .dl-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin: 12px 0;
     }
-
     .dl-btn {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bone);
       text-decoration: none;
-      border: 1px solid var(--ink);
-      padding: 6px 11px;
+      border: 1px solid var(--rule);
+      padding: 6px 10px;
       background: var(--bg);
     }
+    .dl-btn:hover { background: var(--bone); color: var(--bg); border-color: var(--bone); }
 
-    .dl-btn:hover { background: var(--ink); color: var(--paper); }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #000000;
+      color: var(--bone);
+      border: 1px solid var(--bone);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 8px 10px;
+      display: none;
+      z-index: 30;
+      line-height: 1.45;
+    }
 
     footer {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ash);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
     }
+
+    @media (max-width: 960px) {
+      .plate-bar { grid-template-columns: 8px 1fr; }
+      .plate-readout { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--rule); }
+      .hero-kpi { grid-template-columns: 1fr 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+      .chart-col { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .two-col { grid-template-columns: 1fr; }
+      .col-box:first-child { border-right: 0; border-bottom: 1px solid var(--rule); }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="kicker">
-        <span class="pill" id="mode-pill">Open Data Index</span>
-        <span>GNSS Integrity · Civil Aviation ≥ 10,000 ft</span>
+  <div class="shell">
+    <header class="plate-bar">
+      <div class="plate-flag"></div>
+      <div class="plate-id">
+        <h1>__PROJECT_NAME__</h1>
+        <span class="plate-code" id="plate-code">OPEN BASELINE // FORENSIC PLATE</span>
       </div>
-      <h1>__PROJECT_NAME__</h1>
-      <p class="lead">
-        Continuous measurement of satellite navigation degradation (<code>NIC</code> and <code>NACp</code>)
-        broadcast by civil aircraft above 10,000 ft across three Baltic Sea corridors, benchmarked against a
-        western control zone over Kattegat.
-      </p>
-      <div class="meta-strip" id="meta-strip"></div>
+      <div class="plate-readout" id="plate-readout"></div>
     </header>
 
-    <div class="section-title">
-      <span>1 · Zone Summary</span>
-      <span id="zone-note">Unique aircraft ≥ 10,000 ft · ADS-B + MLAT fallback (NACp = 0)</span>
-    </div>
-    <section class="cards" id="zone-cards"></section>
-
-    <div class="section-title">
-      <span>2 · Multi-Day Trend &amp; Baseline</span>
-      <span id="trend-note">Daily share of affected aircraft (%)</span>
-    </div>
-    <section class="panel" id="trend-panel"></section>
-
-    <div class="section-title" id="map-heading">
-      <span>3 · Geographic Snapshot</span>
-      <span>Hover over an aircraft for raw ADS-B parameters</span>
-    </div>
-    <section class="panel" id="map-panel">
-      <div class="legend">
-        <span><i class="dot" style="background: var(--clean)"></i>Nominal (NIC ≥ 7, NACp ≥ 8)</span>
-        <span><i class="dot" style="background: var(--degraded)"></i>Degraded (NIC &lt; 7 or NACp &lt; 8)</span>
-        <span><i class="dot" style="background: var(--severe)"></i>Severe outage (NIC = 0 or NACp = 0)</span>
+    <!-- 1. UNIFIED EVENTS OVER TIME PLATE -->
+    <section class="hero-plate">
+      <div class="sub-bar">
+        <span>01 // COMBINED BALTIC GNSS INTERFERENCE EVENTS OVER TIME <span class="ash" id="hero-span"></span></span>
+        <div class="toggle-group" id="metric-toggle">
+          <button class="tbtn active" data-mode="events">EVENTS (N / DAY)</button>
+          <button class="tbtn" data-mode="share">SHARE (%)</button>
+          <button class="tbtn" data-mode="zones">BY ZONE (%)</button>
+        </div>
       </div>
-      <svg id="map-svg" class="viz" viewBox="0 0 960 470" role="img" aria-label="Baltic Sea monitoring zones"></svg>
+      <div class="hero-kpi" id="hero-kpi"></div>
+      <div class="chart-wrap">
+        <svg id="hero-svg" class="viz" viewBox="0 0 1280 340" role="img" aria-label="Combined Baltic GNSS interference events over time"></svg>
+      </div>
+      <div class="explain-strip">
+        <div class="explain-tag">PLAIN READOUT</div>
+        <p class="explain-text" id="explain-text"></p>
+      </div>
     </section>
 
-    <div class="section-title">
-      <span>4 · Independent Verification · Sample Affected Aircraft</span>
-      <span id="sample-count"></span>
-    </div>
-    <section style="overflow-x: auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>Zone</th>
-            <th>Callsign</th>
-            <th>ICAO</th>
-            <th>Type</th>
-            <th>Altitude</th>
-            <th>Min NIC</th>
-            <th>Min NACp</th>
-            <th>Position</th>
-          </tr>
-        </thead>
-        <tbody id="sample-rows"></tbody>
-      </table>
+    <!-- 2. HYDROGRAPHIC PLATE + ZONE BREAKDOWN -->
+    <section class="workspace">
+      <div class="chart-col">
+        <div class="sub-bar">
+          <span>02 // HYDROGRAPHIC EVIDENCE PLATE · 54°N–61°N / 08°E–31°E</span>
+          <span class="ash" id="map-status">LATEST SNAPSHOT</span>
+        </div>
+        <div class="chart-frame">
+          <svg id="map-svg" class="viz" viewBox="0 0 840 470" role="img" aria-label="Baltic Sea monitoring zones"></svg>
+        </div>
+        <div class="chart-foot">
+          <span id="cursor-coord">CURSOR: --.--°N  --.--°E</span>
+          <span>■ SEVERE (NIC/NACP=0) · ◪ DEGRADED · □ NOMINAL</span>
+        </div>
+      </div>
+      <div class="matrix-col">
+        <div class="sub-bar">
+          <span>03 // CORRIDOR BREAKDOWN</span>
+          <span class="ash" id="zone-sub-tag">LATEST FULL DAY</span>
+        </div>
+        <div id="zone-strips"></div>
+      </div>
     </section>
 
-    <div class="section-title">
-      <span>5 · Data for Press &amp; Methodology</span>
-      <span>Reproducible · CC BY 4.0 / ODbL 1.0</span>
-    </div>
+    <!-- 3. INDEPENDENT VERIFICATION SAMPLES -->
+    <section class="block">
+      <div class="sub-bar">
+        <span>04 // VERIFIABLE AIRCRAFT SAMPLES (LATEST SNAPSHOT)</span>
+        <span class="ash" id="sample-count"></span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Zone</th>
+              <th>Callsign</th>
+              <th>ICAO</th>
+              <th>Type</th>
+              <th>Altitude</th>
+              <th>Min NIC</th>
+              <th>Min NACp</th>
+              <th>Position</th>
+            </tr>
+          </thead>
+          <tbody id="sample-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. METHODOLOGY & PRESS DATA -->
     <section class="two-col">
-      <div class="note-box">
-        <h3>Methodology &amp; Caveats</h3>
+      <div class="col-box">
+        <h3>05 // Methodology &amp; Caveats</h3>
         <ul>
-          <li><strong>ADS-B + MLAT fallback (<code>NACp = 0</code>):</strong> Under heavy interference, modern airliners lose GNSS position and fall back to ground-based MLAT while still transmitting <code>nac_p = 0</code>. Legacy non-ADS-B aircraft (<code>nac_p = null</code>) are excluded.</li>
-          <li><strong>Altitude filter ≥ 10,000 ft:</strong> Removes terrain masking and airport-vicinity noise while preserving line-of-sight to ground transmitters.</li>
-          <li><strong>Unique aircraft per window:</strong> Each ICAO hex is counted once per zone so a single faulty transponder cannot dominate totals.</li>
-          <li><strong>Control zone (Kattegat):</strong> If the control zone rises alongside Baltic corridors, treat the spike as a feed artifact rather than RF interference.</li>
-          <li><strong>Limits:</strong> Raw <code>NIC/NACp</code> captures GNSS loss and degradation but does not alone distinguish jamming from sophisticated spoofing.</li>
+          <li><strong>Combined Event Count:</strong> Daily sum of unique civil aircraft (≥ 10,000 ft) experiencing degraded GNSS (<code>NIC &lt; 7</code>, <code>NACp &lt; 8</code>, or MLAT fallback with <code>NACp = 0</code>) across all three Baltic corridors, benchmarked against the western Kattegat control zone.</li>
+          <li><strong>MLAT Fallback (<code>NACp = 0</code>):</strong> Under heavy jamming, modern airliners lose GNSS position and revert to ground-based MLAT while still broadcasting <code>nac_p = 0</code>. Legacy non-ADS-B aircraft (<code>nac_p = null</code>) are excluded.</li>
+          <li><strong>Traffic Volume Note:</strong> Holiday flight reductions lower absolute event counts even when jamming intensity remains high — toggle <strong>SHARE (%)</strong> above to inspect rate independent of traffic volume.</li>
+          <li><strong>Limits:</strong> Raw <code>NIC/NACp</code> captures GNSS degradation and loss, but does not alone separate jamming from sophisticated spoofing.</li>
         </ul>
       </div>
-      <div class="note-box">
-        <h3>Download &amp; Verification</h3>
+      <div class="col-box">
+        <h3>06 // Press &amp; Open Data (CC BY 4.0 / ODbL 1.0)</h3>
         <p style="margin:0 0 10px">
-          All aggregated time series are published as plain files for journalists and researchers.
+          All daily counts, rates, and baselines are published as plain static files for journalists and researchers.
           Free to reuse with attribution to <strong>__PROJECT_NAME__</strong> and <strong>adsb.lol (ODbL 1.0)</strong>.
         </p>
         <div class="dl-links">
@@ -471,12 +573,12 @@ HTML_TEMPLATE = """<!doctype html>
           <a class="dl-btn" href="latest_card.png">latest_card.png</a>
           <a class="dl-btn" href="feed.xml">Atom feed</a>
         </div>
-        <p style="margin:12px 0 0; font-size:12.5px; color:var(--muted)" id="attribution-line"></p>
+        <p style="margin:12px 0 0; font-size:12px;" id="attribution-line"></p>
       </div>
     </section>
 
     <footer>
-      <span>Underlying ADS-B data: adsb.lol (Open Database License · ODbL 1.0)</span>
+      <span>SOURCE: ADSB.LOL (ODBL 1.0) · NATURAL EARTH 1:50M · ZERO COOKIES / ZERO TRACKERS</span>
       <span id="footer-build"></span>
     </footer>
   </div>
@@ -490,44 +592,291 @@ HTML_TEMPLATE = """<!doctype html>
     const COASTLINES = __COASTLINES_JSON__;
     const CITIES = __CITIES_JSON__;
 
+    const NS = 'http://www.w3.org/2000/svg';
+    const tip = document.getElementById('tooltip');
+
+    function svgEl(tag, attrs, parent) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    }
+
     function fmtUtc(iso) {
       if (!iso) return '—';
-      return new Date(iso).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      return new Date(iso).toISOString().replace('T', ' ').slice(0, 16) + 'Z';
     }
 
     const useBaseline = BASELINE && BASELINE.days_count >= 1;
-    document.getElementById('mode-pill').textContent = useBaseline
-      ? `Daily Index · ${BASELINE.days_count} day(s)`
-      : 'Live Snapshot Mode';
+    const targetIds = CONFIG.zones.filter(z => z.role === 'target').map(z => z.id);
+    const controlId = (CONFIG.zones.find(z => z.role === 'control') || {}).id || 'control_kattegat';
 
+    // Aggregate daily totals across all 3 Baltic corridors vs Control
+    let dailyAgg = [];
+    if (useBaseline) {
+      const dates = [...new Set(Object.values(BASELINE.series).flat().map(r => r.date))].sort();
+      dailyAgg = dates.map(date => {
+        let bEvents = 0, bTotal = 0, bSevere = 0, bDrop = 0;
+        for (const zid of targetIds) {
+          const r = (BASELINE.series[zid] || []).find(x => x.date === date);
+          if (r) {
+            bEvents += r.degraded_aircraft;
+            bTotal += r.unique_aircraft;
+            bSevere += r.severe_aircraft;
+            bDrop += r.drop_in_zone_aircraft;
+          }
+        }
+        const cr = (BASELINE.series[controlId] || []).find(x => x.date === date);
+        const cEvents = cr ? cr.degraded_aircraft : 0;
+        const cTotal = cr ? cr.unique_aircraft : 0;
+        return {
+          date,
+          bEvents,
+          bTotal,
+          bSevere,
+          bDrop,
+          bPct: bTotal ? (bEvents / bTotal) * 100 : 0,
+          cEvents,
+          cTotal,
+          cPct: cTotal ? (cEvents / cTotal) * 100 : 0,
+        };
+      });
+      // 7-day rolling averages
+      for (let i = 0; i < dailyAgg.length; i++) {
+        const win = dailyAgg.slice(Math.max(0, i - 6), i + 1);
+        dailyAgg[i].bEvents7 = win.reduce((s, d) => s + d.bEvents, 0) / win.length;
+        dailyAgg[i].bPct7 = win.reduce((s, d) => s + d.bPct, 0) / win.length;
+      }
+    }
+
+    // Header bar
     document.getElementById('attribution-line').textContent =
       CONFIG.project.attribution + (CONFIG.project.contact ? ` · Contact: ${CONFIG.project.contact}` : '');
-    document.getElementById('footer-build').textContent =
-      'Built ' + fmtUtc(new Date().toISOString());
+    document.getElementById('footer-build').textContent = 'BUILT ' + fmtUtc(new Date().toISOString());
 
-    // Meta strip
-    const metaEl = document.getElementById('meta-strip');
+    const readoutEl = document.getElementById('plate-readout');
     if (useBaseline) {
-      metaEl.innerHTML = `
-        <span>Coverage: <strong>${BASELINE.date_range[0]}</strong> → <strong>${BASELINE.date_range[1]}</strong> (${BASELINE.days_count}d)</span>
-        <span>Latest full day: <strong>${BASELINE.date_range[1]}</strong></span>
-        <span>Control zone: <strong>${BASELINE.control_latest_pct.toFixed(1)}%</strong></span>
-        <span>Status: <strong>${BASELINE.anomaly_triggered ? 'ANOMALY ABOVE P95' : 'Within 90d range'}</strong></span>
+      const last = dailyAgg[dailyAgg.length - 1];
+      document.getElementById('plate-code').textContent =
+        `OPEN BASELINE // ${BASELINE.date_range[0]} → ${BASELINE.date_range[1]} (${BASELINE.days_count}D)`;
+      readoutEl.innerHTML = `
+        <div class="plate-cell"><span class="lbl">LATEST DAY</span><span class="val">${last.date}</span></div>
+        <div class="plate-cell"><span class="lbl">BALTIC EVENTS</span><span class="val red">${last.bEvents.toLocaleString('en-US')}</span></div>
+        <div class="plate-cell"><span class="lbl">BALTIC SHARE</span><span class="val red">${last.bPct.toFixed(1)}%</span></div>
+        <div class="plate-cell"><span class="lbl">CONTROL</span><span class="val">${last.cPct.toFixed(1)}%</span></div>
       `;
     } else if (SNAPSHOT) {
-      const totalP = SNAPSHOT.zones.reduce((s, z) => s + z.unique_aircraft, 0);
-      const totalD = SNAPSHOT.zones.reduce((s, z) => s + z.degraded_aircraft, 0);
-      metaEl.innerHTML = `
-        <span>Snapshot window: <strong>${fmtUtc(SNAPSHOT.window_utc.start)}</strong> → <strong>${fmtUtc(SNAPSHOT.window_utc.end).slice(11)}</strong></span>
-        <span>Rounds: <strong>${SNAPSHOT.snapshot_count}</strong></span>
-        <span>Source: <strong>${SNAPSHOT.sources.join(', ')}</strong></span>
-        <span>Valid aircraft: <strong>${totalP}</strong> (${totalD} degraded)</span>
+      const bEv = SNAPSHOT.zones.filter(z => z.role === 'target').reduce((s, z) => s + z.degraded_aircraft, 0);
+      const bTot = SNAPSHOT.zones.filter(z => z.role === 'target').reduce((s, z) => s + z.unique_aircraft, 0);
+      const cZ = SNAPSHOT.zones.find(z => z.role === 'control');
+      readoutEl.innerHTML = `
+        <div class="plate-cell"><span class="lbl">SNAPSHOT</span><span class="val">${fmtUtc(SNAPSHOT.window_utc.end)}</span></div>
+        <div class="plate-cell"><span class="lbl">BALTIC EVENTS</span><span class="val red">${bEv}/${bTot}</span></div>
+        <div class="plate-cell"><span class="lbl">CONTROL</span><span class="val">${cZ ? cZ.degraded_pct.toFixed(1) : '0.0'}%</span></div>
       `;
     }
 
-    // Zone cards (prefer daily baseline latest day if present, else live snapshot)
-    const cardsEl = document.getElementById('zone-cards');
-    const cardData = useBaseline
+    // Hero KPI + Explanation
+    const kpiEl = document.getElementById('hero-kpi');
+    const explainEl = document.getElementById('explain-text');
+    if (useBaseline && dailyAgg.length) {
+      const sumBEvents = dailyAgg.reduce((s, d) => s + d.bEvents, 0);
+      const sumBTotal = dailyAgg.reduce((s, d) => s + d.bTotal, 0);
+      const sumBDrop = dailyAgg.reduce((s, d) => s + d.bDrop, 0);
+      const sumCEvents = dailyAgg.reduce((s, d) => s + d.cEvents, 0);
+      const sumCTotal = dailyAgg.reduce((s, d) => s + d.cTotal, 0);
+      const avgDaily = Math.round(sumBEvents / dailyAgg.length);
+      const bRate = sumBTotal ? (sumBEvents / sumBTotal) * 100 : 0;
+      const cRate = sumCTotal ? (sumCEvents / sumCTotal) * 100 : 0;
+      const dropRatio = sumBEvents ? (sumBDrop / sumBEvents) * 100 : 0;
+
+      document.getElementById('hero-span').textContent =
+        `· ${BASELINE.date_range[0]} → ${BASELINE.date_range[1]} (${BASELINE.days_count} DAYS)`;
+
+      kpiEl.innerHTML = `
+        <div class="kpi-cell">
+          <div class="kpi-num red">${sumBEvents.toLocaleString('en-US')}</div>
+          <div class="kpi-label">Total Baltic Events (${BASELINE.days_count}d)</div>
+          <div class="kpi-sub">~${avgDaily.toLocaleString('en-US')} affected civil flights / day</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num red">${bRate.toFixed(1)}%</div>
+          <div class="kpi-label">Baltic Affected Share</div>
+          <div class="kpi-sub">${sumBEvents.toLocaleString('en-US')} of ${sumBTotal.toLocaleString('en-US')} aircraft-days</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">${sumCEvents.toLocaleString('en-US')}</div>
+          <div class="kpi-label">Kattegat Control Events</div>
+          <div class="kpi-sub">${cRate.toFixed(1)}% of ${sumCTotal.toLocaleString('en-US')} flights (normal sky)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">${dropRatio.toFixed(0)}%</div>
+          <div class="kpi-label">Confirmed Drop-in-Zone</div>
+          <div class="kpi-sub">Entered clean, lost GPS inside corridor</div>
+        </div>
+      `;
+
+      explainEl.innerHTML =
+        `Every red bar is the <strong>total number of civil airliners (≥ 10,000 ft) that lost GPS integrity across the Baltic Sea on a single day</strong> — averaging <strong>${avgDaily.toLocaleString('en-US')} flights/day (${bRate.toFixed(1)}%)</strong>. ` +
+        `<span>By comparison, the western Kattegat control zone records only ${cRate.toFixed(1)}% (${sumCEvents.toLocaleString('en-US')} events total), confirming the disruption is regional interference rather than a data-feed artifact.</span>`;
+    } else {
+      kpiEl.innerHTML = `<div class="kpi-cell" style="grid-column:1/-1"><div class="kpi-label">Waiting for daily baseline archives</div></div>`;
+      explainEl.textContent = 'Daily combined event counts appear automatically once historical days from adsb.lol are ingested.';
+    }
+
+    // Hero Chart Renderer (3 modes: events / share / zones)
+    const heroSvg = document.getElementById('hero-svg');
+    function renderHeroChart(mode) {
+      heroSvg.innerHTML = '';
+      if (!useBaseline || dailyAgg.length < 2) {
+        const t = svgEl('text', { x: 24, y: 48, fill: '#8A9098', 'font-size': 13, 'font-family': 'monospace' }, heroSvg);
+        t.textContent = 'Run Backfill Historical Baseline (≥ 2 days) to display the combined time series.';
+        return;
+      }
+
+      const W = 1280, H = 340;
+      const padL = 62, padR = 26, padT = 26, padB = 42;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const n = dailyAgg.length;
+
+      if (mode === 'events') {
+        const maxVal = Math.max(100, ...dailyAgg.map(d => d.bEvents));
+        const yTop = Math.ceil(maxVal / 100) * 100;
+        const step = yTop <= 400 ? 100 : (yTop <= 1000 ? 200 : Math.ceil(yTop / 5 / 100) * 100);
+
+        for (let v = 0; v <= yTop; v += step) {
+          const y = padT + ch - (v / yTop) * ch;
+          svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: v === 0 ? '#3A3F46' : '#1E2125', 'stroke-width': 1 }, heroSvg);
+          const lbl = svgEl('text', { x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: '#8A9098', 'font-size': 11, 'font-family': 'monospace' }, heroSvg);
+          lbl.textContent = v.toLocaleString('en-US');
+        }
+
+        const slotW = cw / n;
+        const barW = Math.max(2, Math.min(34, slotW * 0.72));
+
+        dailyAgg.forEach((d, i) => {
+          const cx = padL + (i + 0.5) * slotW;
+          const bh = (d.bEvents / yTop) * ch;
+          const by = padT + ch - bh;
+          const bar = svgEl('rect', {
+            x: cx - barW / 2, y: by, width: barW, height: Math.max(1, bh),
+            fill: '#EB331E', 'fill-opacity': 0.88, style: 'cursor:pointer',
+          }, heroSvg);
+
+          // Control events bar at bottom in bone/ash
+          const chCtrl = (d.cEvents / yTop) * ch;
+          svgEl('rect', {
+            x: cx - barW / 2, y: padT + ch - Math.max(1.5, chCtrl), width: barW, height: Math.max(1.5, chCtrl),
+            fill: '#ECEAE4',
+          }, heroSvg);
+
+          bar.addEventListener('mouseenter', () => {
+            bar.setAttribute('fill-opacity', '1');
+            tip.style.display = 'block';
+            tip.innerHTML = `
+              <strong>${d.date}</strong><br/>
+              Baltic events: <span style="color:#EB331E">${d.bEvents}</span> / ${d.bTotal} (${d.bPct.toFixed(1)}%)<br/>
+              7d rolling avg: ${Math.round(d.bEvents7)} events/day<br/>
+              Kattegat control: ${d.cEvents} / ${d.cTotal} (${d.cPct.toFixed(1)}%)
+            `;
+          });
+          bar.addEventListener('mousemove', ev => {
+            tip.style.left = (ev.clientX + 14) + 'px';
+            tip.style.top = (ev.clientY - 12) + 'px';
+          });
+          bar.addEventListener('mouseleave', () => {
+            bar.setAttribute('fill-opacity', '0.88');
+            tip.style.display = 'none';
+          });
+        });
+
+        // 7-day rolling average crisp bone line
+        const avgPts = dailyAgg.map((d, i) => {
+          const x = padL + (i + 0.5) * slotW;
+          const y = padT + ch - (d.bEvents7 / yTop) * ch;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        svgEl('polyline', { points: avgPts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 2.2 }, heroSvg);
+
+        // Inline legend top-left
+        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lg.innerHTML = `<tspan fill="#EB331E">■</tspan> BALTIC EVENTS / DAY   <tspan fill="#ECEAE4">━</tspan> 7D AVG   <tspan fill="#ECEAE4">▪</tspan> KATTEGAT CONTROL (BASE)`;
+      } else if (mode === 'share') {
+        const yTop = 100;
+        for (const v of [0, 20, 40, 60, 80, 100]) {
+          const y = padT + ch - (v / yTop) * ch;
+          svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: v === 0 ? '#3A3F46' : '#1E2125', 'stroke-width': 1 }, heroSvg);
+          const lbl = svgEl('text', { x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: '#8A9098', 'font-size': 11, 'font-family': 'monospace' }, heroSvg);
+          lbl.textContent = v + '%';
+        }
+        const xAt = i => padL + (i / (n - 1)) * cw;
+        const bPts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct / yTop) * ch).toFixed(1)}`).join(' ');
+        const b7Pts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.bPct7 / yTop) * ch).toFixed(1)}`).join(' ');
+        const cPts = dailyAgg.map((d, i) => `${xAt(i).toFixed(1)},${(padT + ch - (d.cPct / yTop) * ch).toFixed(1)}`).join(' ');
+
+        svgEl('polyline', { points: bPts, fill: 'none', stroke: '#EB331E', 'stroke-width': 2.8 }, heroSvg);
+        svgEl('polyline', { points: b7Pts, fill: 'none', stroke: '#ECEAE4', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, heroSvg);
+        svgEl('polyline', { points: cPts, fill: 'none', stroke: '#8A9098', 'stroke-width': 2.0, 'stroke-dasharray': '6 4' }, heroSvg);
+
+        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lg.innerHTML = `<tspan fill="#EB331E">━</tspan> BALTIC COMBINED (%)   <tspan fill="#ECEAE4">┄</tspan> 7D AVG   <tspan fill="#8A9098">┄</tspan> KATTEGAT CONTROL (%)`;
+      } else {
+        const yTop = 100;
+        for (const v of [0, 20, 40, 60, 80, 100]) {
+          const y = padT + ch - (v / yTop) * ch;
+          svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: v === 0 ? '#3A3F46' : '#1E2125', 'stroke-width': 1 }, heroSvg);
+          const lbl = svgEl('text', { x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: '#8A9098', 'font-size': 11, 'font-family': 'monospace' }, heroSvg);
+          lbl.textContent = v + '%';
+        }
+        const zColors = {
+          gulf_of_finland: '#EB331E',
+          central_baltic: '#ECEAE4',
+          southern_baltic: '#E0A12B',
+          control_kattegat: '#6E7781',
+        };
+        const dates = dailyAgg.map(d => d.date);
+        const xAt = i => padL + (i / (dates.length - 1)) * cw;
+        for (const z of CONFIG.zones) {
+          const rows = BASELINE.series[z.id] || [];
+          if (rows.length < 2) continue;
+          const pts = rows.map(r => `${xAt(dates.indexOf(r.date)).toFixed(1)},${(padT + ch - (r.degraded_pct / yTop) * ch).toFixed(1)}`).join(' ');
+          svgEl('polyline', {
+            points: pts, fill: 'none',
+            stroke: zColors[z.id] || '#ECEAE4',
+            'stroke-width': z.role === 'control' ? 1.8 : 2.3,
+            'stroke-dasharray': z.role === 'control' ? '6 4' : 'none',
+          }, heroSvg);
+        }
+        const lg = svgEl('text', { x: padL, y: 14, fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lg.innerHTML = `<tspan fill="#EB331E">━</tspan> GULF OF FINLAND   <tspan fill="#ECEAE4">━</tspan> CENTRAL BALTIC   <tspan fill="#E0A12B">━</tspan> SOUTHERN BALTIC   <tspan fill="#6E7781">┄</tspan> KATTEGAT CONTROL`;
+      }
+
+      // X-axis date ticks (adapts automatically from 2 days to 365+ days)
+      const maxTicks = 7;
+      const stride = Math.max(1, Math.ceil((n - 1) / (maxTicks - 1)));
+      const tickIdxs = new Set([0, n - 1]);
+      for (let i = 0; i < n; i += stride) tickIdxs.add(i);
+      const slotW = cw / n;
+      for (const idx of [...tickIdxs].sort((a, b) => a - b)) {
+        const x = mode === 'events' ? padL + (idx + 0.5) * slotW : padL + (idx / (n - 1)) * cw;
+        svgEl('line', { x1: x, y1: padT + ch, x2: x, y2: padT + ch + 5, stroke: '#3A3F46', 'stroke-width': 1 }, heroSvg);
+        const lbl = svgEl('text', { x, y: padT + ch + 20, 'text-anchor': 'middle', fill: '#8A9098', 'font-size': 10.5, 'font-family': 'monospace' }, heroSvg);
+        lbl.textContent = dailyAgg[idx].date;
+      }
+    }
+
+    renderHeroChart('events');
+    document.querySelectorAll('#metric-toggle .tbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#metric-toggle .tbtn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderHeroChart(btn.dataset.mode);
+      });
+    });
+
+    // Zone breakdown strips
+    const stripsEl = document.getElementById('zone-strips');
+    const stripData = useBaseline
       ? CONFIG.zones.map(z => {
           const b = BASELINE.zones[z.id];
           return {
@@ -537,226 +886,159 @@ HTML_TEMPLATE = """<!doctype html>
             degraded_aircraft: b ? b.latest_degraded_aircraft : 0,
             unique_aircraft: b ? b.latest_unique_aircraft : 0,
             mlat_fallback_aircraft: b ? b.latest_mlat_fallback : 0,
+            drop_in_zone_aircraft: b ? b.latest_drop_in_zone : 0,
             median_90d_pct: b ? b.median_90d_pct : null,
-            last_7d_avg_pct: b ? b.last_7d_avg_pct : null,
           };
         })
       : (SNAPSHOT ? SNAPSHOT.zones : []);
 
-    for (const z of cardData) {
+    document.getElementById('zone-sub-tag').textContent = useBaseline
+      ? `FULL DAY · ${BASELINE.date_range[1]}`
+      : 'LIVE SNAPSHOT';
+
+    for (const z of stripData) {
       const isCtrl = z.role === 'control';
-      let badgeText = 'Nominal', badgeCls = 'clean';
-      if (isCtrl) { badgeText = 'Control'; badgeCls = 'control'; }
-      else if (z.severe_pct >= 10 || z.degraded_pct >= 20) { badgeText = 'Elevated'; badgeCls = 'severe'; }
-      else if (z.degraded_pct >= 5) { badgeText = 'Noticeable'; badgeCls = 'degraded'; }
-
       const modPct = Math.max(0, z.degraded_pct - z.severe_pct);
-      const numColor = z.degraded_pct >= 20 && !isCtrl
-        ? 'var(--severe)'
-        : (z.degraded_pct >= 5 && !isCtrl ? 'var(--degraded)' : 'var(--ink)');
-
-      const baselineLine = z.median_90d_pct != null
-        ? `<span>90d median: <strong>${z.median_90d_pct.toFixed(1)}%</strong></span><span>7d avg: <strong>${z.last_7d_avg_pct.toFixed(1)}%</strong></span>`
-        : `<span>Severe: <strong>${z.severe_pct.toFixed(1)}%</strong></span><span>MLAT fallback: <strong>${z.mlat_fallback_aircraft ?? 0}</strong></span>`;
-
-      const card = document.createElement('article');
-      card.className = 'card' + (isCtrl ? ' control' : '');
-      card.innerHTML = `
-        <div>
-          <div class="card-head">
-            <h2>${z.name}</h2>
-            <span class="badge ${badgeCls}">${badgeText}</span>
-          </div>
-          <p class="subtitle">${z.subtitle}</p>
-          <div class="big-num" style="color:${numColor}">${z.degraded_pct.toFixed(1)}%</div>
-          <div class="big-label">affected aircraft (${z.degraded_aircraft} of ${z.unique_aircraft} unique)</div>
-          <div class="bar-track">
-            <div class="bar-severe" style="width:${Math.min(100, z.severe_pct)}%"></div>
-            <div class="bar-degraded" style="width:${Math.min(100 - z.severe_pct, modPct)}%"></div>
-          </div>
+      const div = document.createElement('div');
+      div.className = 'zone-strip' + (isCtrl ? ' control' : '');
+      div.innerHTML = `
+        <div class="zs-head">
+          <span class="zs-name">${z.name}</span>
+          <span class="zs-pct ${!isCtrl && z.degraded_pct >= 20 ? 'red' : ''}">${z.degraded_pct.toFixed(1)}%</span>
         </div>
-        <div class="stats-row">${baselineLine}</div>
+        <div class="zs-sub">${z.subtitle}</div>
+        <div class="bar-rail">
+          <div class="bar-sev" style="width:${Math.min(100, z.severe_pct)}%"></div>
+          <div class="bar-deg" style="width:${Math.min(100 - z.severe_pct, modPct)}%"></div>
+        </div>
+        <div class="zs-meta">
+          <span>EVENTS: <strong>${z.degraded_aircraft}</strong> / ${z.unique_aircraft}</span>
+          <span>MLAT: <strong>${z.mlat_fallback_aircraft ?? 0}</strong></span>
+          <span>${z.median_90d_pct != null ? `MEDIAN: <strong>${z.median_90d_pct.toFixed(1)}%</strong>` : `SEVERE: <strong>${z.severe_pct.toFixed(1)}%</strong>`}</span>
+        </div>
       `;
-      cardsEl.appendChild(card);
+      stripsEl.appendChild(div);
     }
 
-    // Trend chart
-    const trendPanel = document.getElementById('trend-panel');
-    const NS = 'http://www.w3.org/2000/svg';
-    function svgEl(tag, attrs, parent) {
-      const node = document.createElementNS(NS, tag);
-      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-      parent.appendChild(node);
-      return node;
+    // Hydrographic Evidence Map
+    const mapSvg = document.getElementById('map-svg');
+    const LON_MIN = 7.5, LON_MAX = 31.2, LAT_MIN = 53.6, LAT_MAX = 61.3;
+    const MW = 840, MH = 470;
+    const proj = (lon, lat) => [
+      ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * MW,
+      ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * MH,
+    ];
+
+    for (let lon = 10; lon <= 30; lon += 4) {
+      const [x] = proj(lon, LAT_MIN);
+      svgEl('line', { x1: x, y1: 0, x2: x, y2: MH, stroke: '#1E2125', 'stroke-width': 1 }, mapSvg);
+      const t = svgEl('text', { x: x + 4, y: MH - 6, fill: '#5E646C', 'font-size': 9.5, 'font-family': 'monospace' }, mapSvg);
+      t.textContent = lon + '°E';
+    }
+    for (let lat = 54; lat <= 61; lat += 2) {
+      const [, y] = proj(LON_MIN, lat);
+      svgEl('line', { x1: 0, y1: y, x2: MW, y2: y, stroke: '#1E2125', 'stroke-width': 1 }, mapSvg);
+      const t = svgEl('text', { x: 6, y: y - 4, fill: '#5E646C', 'font-size': 9.5, 'font-family': 'monospace' }, mapSvg);
+      t.textContent = lat + '°N';
+    }
+    for (const coords of COASTLINES.polygons || []) {
+      const pts = coords.map(([lo, la]) => proj(lo, la).map(n => n.toFixed(1)).join(',')).join(' ');
+      svgEl('polygon', { points: pts, fill: '#16181B', stroke: '#5E646C', 'stroke-width': 0.9 }, mapSvg);
+    }
+    for (const z of CONFIG.zones) {
+      const [x1, y1] = proj(z.bbox.lon_min, z.bbox.lat_max);
+      const [x2, y2] = proj(z.bbox.lon_max, z.bbox.lat_min);
+      const isCtrl = z.role === 'control';
+      svgEl('rect', {
+        x: x1, y: y1, width: x2 - x1, height: y2 - y1,
+        fill: isCtrl ? 'rgba(236,234,228,0.03)' : 'rgba(235,51,30,0.04)',
+        stroke: isCtrl ? '#ECEAE4' : '#EB331E',
+        'stroke-opacity': isCtrl ? 0.55 : 0.65,
+        'stroke-width': 1.1,
+        'stroke-dasharray': isCtrl ? '6 4' : 'none',
+      }, mapSvg);
+      const lbl = svgEl('text', {
+        x: x1 + 6, y: y1 + 13,
+        fill: isCtrl ? '#ECEAE4' : '#EB331E',
+        'font-size': 10, 'font-weight': 700, 'font-family': 'monospace',
+      }, mapSvg);
+      lbl.textContent = z.name.toUpperCase();
+    }
+    for (const c of CITIES) {
+      const [x, y] = proj(c.lon, c.lat);
+      svgEl('rect', { x: x - 2, y: y - 2, width: 4, height: 4, fill: c.highlight ? '#ECEAE4' : '#5E646C' }, mapSvg);
+      const t = svgEl('text', {
+        x: x + 6, y: y + 3,
+        fill: c.highlight ? '#ECEAE4' : '#8A9098',
+        'font-size': c.highlight ? 9.5 : 8.5,
+        'font-weight': c.highlight ? 700 : 400,
+        'font-family': 'monospace',
+      }, mapSvg);
+      t.textContent = c.name;
     }
 
-    if (useBaseline && BASELINE.days_count >= 2) {
-      const colors = {
-        southern_baltic: '#b83227',
-        central_baltic: '#c47218',
-        gulf_of_finland: '#2f6c80',
-        control_kattegat: '#4a5a70',
-      };
-      const legendDiv = document.createElement('div');
-      legendDiv.className = 'legend';
-      legendDiv.innerHTML = CONFIG.zones.map(z =>
-        `<span><i class="dot" style="background:${colors[z.id] || '#333'}"></i>${z.name}</span>`
-      ).join('');
-      trendPanel.appendChild(legendDiv);
-
-      const tsvg = svgEl('svg', { class: 'viz', viewBox: '0 0 960 260' }, trendPanel);
-      const padL = 44, padR = 18, padT = 16, padB = 30;
-      const cw = 960 - padL - padR, ch = 260 - padT - padB;
-      const allDates = [...new Set(Object.values(BASELINE.series).flat().map(r => r.date))].sort();
-      const maxY = Math.max(40, ...Object.values(BASELINE.series).flat().map(r => r.degraded_pct));
-      const yTop = Math.ceil(maxY / 10) * 10;
-
-      for (let g = 0; g <= 4; g++) {
-        const val = (yTop / 4) * g;
-        const y = padT + ch - (val / yTop) * ch;
-        svgEl('line', { x1: padL, y1: y, x2: padL + cw, y2: y, stroke: '#e8e4da', 'stroke-width': 1 }, tsvg);
-        const lbl = svgEl('text', { x: padL - 8, y: y + 4, 'text-anchor': 'end', fill: '#6c727a', 'font-size': 10, 'font-family': 'monospace' }, tsvg);
-        lbl.textContent = Math.round(val) + '%';
-      }
-
-      for (const z of CONFIG.zones) {
-        const rows = BASELINE.series[z.id] || [];
-        if (rows.length < 2) continue;
-        const pts = rows.map(r => {
-          const i = allDates.indexOf(r.date);
-          const x = padL + (i / (allDates.length - 1)) * cw;
-          const y = padT + ch - (r.degraded_pct / yTop) * ch;
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        svgEl('polyline', {
-          points: pts,
-          fill: 'none',
-          stroke: colors[z.id] || '#333',
-          'stroke-width': z.role === 'control' ? 1.6 : 2.4,
-          'stroke-dasharray': z.role === 'control' ? '5 4' : 'none',
-        }, tsvg);
-      }
-
-      const tickIndices = [0, Math.floor((allDates.length - 1) / 2), allDates.length - 1];
-      for (const idx of new Set(tickIndices)) {
-        const x = padL + (idx / (allDates.length - 1)) * cw;
-        const lbl = svgEl('text', { x, y: 252, 'text-anchor': 'middle', fill: '#6c727a', 'font-size': 10, 'font-family': 'monospace' }, tsvg);
-        lbl.textContent = allDates[idx];
-      }
-    } else {
-      trendPanel.innerHTML = `<p style="margin:0; font-size:13.5px; color:var(--muted)">
-        Multi-day trend chart activates automatically once ≥ 2 daily archives from <code>adsblol/globe_history</code> are ingested via <code>scripts/ingest_day.py</code>.
-      </p>`;
-    }
-
-    // Geographic map (from latest live snapshot)
-    const svg = document.getElementById('map-svg');
     if (SNAPSHOT && SNAPSHOT.map_points && SNAPSHOT.map_points.length) {
-      const LON_MIN = 7.5, LON_MAX = 31.2, LAT_MIN = 53.6, LAT_MAX = 61.3;
-      const W = 960, H = 470;
-      const proj = (lon, lat) => [
-        ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * W,
-        ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * H,
-      ];
-
-      for (let lon = 10; lon <= 30; lon += 5) {
-        const [x] = proj(lon, LAT_MIN);
-        svgEl('line', { x1: x, y1: 0, x2: x, y2: H, stroke: '#d6dfe3', 'stroke-width': 1 }, svg);
-        const t = svgEl('text', { x: x + 4, y: H - 6, fill: '#7d8c94', 'font-size': 10, 'font-family': 'monospace' }, svg);
-        t.textContent = lon + '°E';
-      }
-      for (let lat = 54; lat <= 61; lat += 2) {
-        const [, y] = proj(LON_MIN, lat);
-        svgEl('line', { x1: 0, y1: y, x2: W, y2: y, stroke: '#d6dfe3', 'stroke-width': 1 }, svg);
-        const t = svgEl('text', { x: 6, y: y - 4, fill: '#7d8c94', 'font-size': 10, 'font-family': 'monospace' }, svg);
-        t.textContent = lat + '°N';
-      }
-      for (const coords of COASTLINES.polygons || []) {
-        const pts = coords.map(([lo, la]) => proj(lo, la).map(n => n.toFixed(1)).join(',')).join(' ');
-        svgEl('polygon', { points: pts, fill: '#ebe7dc', stroke: '#bfb8a8', 'stroke-width': 0.9 }, svg);
-      }
-      for (const z of SNAPSHOT.zones) {
-        const [x1, y1] = proj(z.bbox.lon_min, z.bbox.lat_max);
-        const [x2, y2] = proj(z.bbox.lon_max, z.bbox.lat_min);
-        const isCtrl = z.role === 'control';
-        svgEl('rect', {
-          x: x1, y: y1, width: x2 - x1, height: y2 - y1,
-          fill: isCtrl ? 'rgba(74,90,112,0.06)' : 'rgba(184,50,39,0.05)',
-          stroke: isCtrl ? '#4a5a70' : '#7b3a32',
-          'stroke-width': 1.2,
-          'stroke-dasharray': isCtrl ? '5 4' : 'none',
-        }, svg);
-        const lbl = svgEl('text', {
-          x: x1 + 6, y: y1 + 14,
-          fill: isCtrl ? '#3a4a5e' : '#5e231c',
-          'font-size': 11, 'font-weight': 600, 'font-family': 'monospace',
-        }, svg);
-        lbl.textContent = `${z.name} (${z.degraded_pct.toFixed(0)}%)`;
-      }
-      for (const c of CITIES) {
-        const [x, y] = proj(c.lon, c.lat);
-        svgEl('circle', { cx: x, cy: y, r: c.highlight ? 3.5 : 2.2, fill: c.highlight ? '#16181c' : '#6c727a' }, svg);
-        const t = svgEl('text', {
-          x: x + 6, y: y + 3,
-          fill: c.highlight ? '#16181c' : '#5d626b',
-          'font-size': c.highlight ? 11 : 10,
-          'font-weight': c.highlight ? 700 : 500,
-          'font-family': 'sans-serif',
-        }, svg);
-        t.textContent = c.name;
-      }
-
+      document.getElementById('map-status').textContent = `SNAPSHOT · ${fmtUtc(SNAPSHOT.window_utc.end)}`;
       const order = { clean: 0, degraded: 1, severe: 2 };
-      const tip = document.getElementById('tooltip');
       for (const p of [...SNAPSHOT.map_points].sort((a, b) => order[a.status] - order[b.status])) {
         const [x, y] = proj(p.lon, p.lat);
-        const fill = p.status === 'severe' ? '#b83227' : (p.status === 'degraded' ? '#c47218' : '#2a6b5c');
-        const circle = svgEl('circle', {
-          cx: x, cy: y, r: p.status === 'clean' ? 4.0 : 5.6,
-          fill, stroke: '#fdfcf9', 'stroke-width': 1.2, style: 'cursor:pointer',
-        }, svg);
-        circle.addEventListener('mouseenter', () => {
+        const sz = p.status === 'clean' ? 7 : 9;
+        const attrs = p.status === 'severe'
+          ? { x: x - sz / 2, y: y - sz / 2, width: sz, height: sz, fill: '#EB331E', stroke: '#0B0C0D', 'stroke-width': 1 }
+          : (p.status === 'degraded'
+            ? { x: x - sz / 2, y: y - sz / 2, width: sz, height: sz, fill: '#E0A12B', stroke: '#0B0C0D', 'stroke-width': 1 }
+            : { x: x - sz / 2, y: y - sz / 2, width: sz, height: sz, fill: '#0B0C0D', stroke: '#ECEAE4', 'stroke-width': 1.4 });
+        const sq = svgEl('rect', { ...attrs, style: 'cursor:pointer' }, mapSvg);
+        sq.addEventListener('mouseenter', () => {
           tip.style.display = 'block';
           tip.innerHTML = `
-            <strong>${p.flight || p.hex.toUpperCase()}</strong> (${p.aircraft_type || 'unknown'})<br/>
-            Alt: ${p.alt_ft.toLocaleString('en-US')} ft<br/>
-            Min NIC: ${p.min_nic ?? '—'} · Min NACp: ${p.min_nac_p ?? '—'}${p.mlat_fallback ? ' · MLAT fallback' : ''}<br/>
-            ${p.status.toUpperCase()} · ${p.lat}°N, ${p.lon}°E
+            <strong>${p.flight || p.hex.toUpperCase()}</strong> (${p.aircraft_type || '—'})<br/>
+            ALT: ${p.alt_ft.toLocaleString('en-US')} FT<br/>
+            NIC: ${p.min_nic ?? '—'} · NACP: ${p.min_nac_p ?? '—'}${p.mlat_fallback ? ' · MLAT' : ''}<br/>
+            ${p.status.toUpperCase()} · ${p.lat}°N ${p.lon}°E
           `;
         });
-        circle.addEventListener('mousemove', ev => {
+        sq.addEventListener('mousemove', ev => {
           tip.style.left = (ev.clientX + 14) + 'px';
           tip.style.top = (ev.clientY - 12) + 'px';
         });
-        circle.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+        sq.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
       }
-    } else {
-      document.getElementById('map-panel').innerHTML = '<p style="margin:0;color:var(--muted)">No live snapshot loaded.</p>';
     }
+
+    // Live cursor coordinates on map
+    const coordEl = document.getElementById('cursor-coord');
+    mapSvg.addEventListener('mousemove', ev => {
+      const r = mapSvg.getBoundingClientRect();
+      const fx = (ev.clientX - r.left) / r.width;
+      const fy = (ev.clientY - r.top) / r.height;
+      const lon = LON_MIN + fx * (LON_MAX - LON_MIN);
+      const lat = LAT_MAX - fy * (LAT_MAX - LAT_MIN);
+      coordEl.textContent = `CURSOR: ${lat.toFixed(2)}°N  ${lon.toFixed(2)}°E`;
+    });
 
     // Verification samples table
     const rowsEl = document.getElementById('sample-rows');
     let sampleCount = 0;
-    const sampleZones = SNAPSHOT ? SNAPSHOT.zones : [];
-    for (const z of sampleZones) {
+    for (const z of (SNAPSHOT ? SNAPSHOT.zones : [])) {
       for (const s of z.affected_samples || []) {
         sampleCount++;
-        const color = s.severity === 'severe' ? 'var(--severe)' : 'var(--degraded)';
+        const col = s.severity === 'severe' ? '#EB331E' : '#E0A12B';
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${z.name}</td>
-          <td class="mono"><span class="sev-dot" style="background:${color}"></span>${s.flight}${s.mlat_fallback ? ' <span style="color:var(--severe);font-size:10px">[MLAT]</span>' : ''}</td>
-          <td class="mono">${s.hex}</td>
-          <td class="mono">${s.type}</td>
-          <td class="mono">${s.alt_ft.toLocaleString('en-US')} ft</td>
-          <td class="mono"><strong>${s.min_nic ?? '—'}</strong></td>
-          <td class="mono"><strong>${s.min_nac_p ?? '—'}</strong></td>
-          <td class="mono">${s.lat}°N, ${s.lon}°E</td>
+          <td><span class="sev-sq" style="background:${col}"></span>${s.flight}${s.mlat_fallback ? ' <span style="color:#EB331E">[MLAT]</span>' : ''}</td>
+          <td>${s.hex}</td>
+          <td>${s.type}</td>
+          <td>${s.alt_ft.toLocaleString('en-US')} FT</td>
+          <td><strong>${s.min_nic ?? '—'}</strong></td>
+          <td><strong>${s.min_nac_p ?? '—'}</strong></td>
+          <td>${s.lat}°N, ${s.lon}°E</td>
         `;
         rowsEl.appendChild(tr);
       }
     }
-    document.getElementById('sample-count').textContent = `${sampleCount} verifiable observations`;
+    document.getElementById('sample-count').textContent = `${sampleCount} OBSERVATIONS`;
   </script>
 </body>
 </html>
@@ -770,16 +1052,25 @@ def build_atom_feed(cfg: dict, baseline: dict | None, snapshot: dict | None) -> 
 
     entries = []
     if baseline and baseline.get("days_count", 0) >= 1:
+        target_ids = [z["id"] for z in cfg["zones"] if z["role"] == "target"]
+        ctrl_id = next((z["id"] for z in cfg["zones"] if z["role"] == "control"), "control_kattegat")
         dates = sorted({r["date"] for rows in baseline["series"].values() for r in rows}, reverse=True)[:14]
         for d in dates:
-            parts = []
-            for z in cfg["zones"]:
-                row = next((r for r in baseline["series"].get(z["id"], []) if r["date"] == d), None)
-                if row:
-                    parts.append(f"{z['name']}: {row['degraded_pct']:.1f}% ({row['degraded_aircraft']}/{row['unique_aircraft']})")
-            summary = html.escape(" · ".join(parts))
+            b_ev, b_tot = 0, 0
+            for zid in target_ids:
+                r = next((x for x in baseline["series"].get(zid, []) if x["date"] == d), None)
+                if r:
+                    b_ev += r["degraded_aircraft"]
+                    b_tot += r["unique_aircraft"]
+            cr = next((x for x in baseline["series"].get(ctrl_id, []) if x["date"] == d), None)
+            c_ev = cr["degraded_aircraft"] if cr else 0
+            c_pct = cr["degraded_pct"] if cr else 0.0
+            b_pct = (b_ev / b_tot * 100) if b_tot else 0.0
+            summary = html.escape(
+                f"Baltic Sea: {b_ev} events / {b_tot} flights ({b_pct:.1f}%) · Kattegat control: {c_ev} ({c_pct:.1f}%)"
+            )
             entries.append(f"""  <entry>
-    <title>{title} · {d}</title>
+    <title>{title} · {d} ({b_ev} Baltic events)</title>
     <id>urn:baltic-gnss:{d}</id>
     <updated>{d}T06:00:00Z</updated>
     <link href="{html.escape(site_url)}" />
@@ -790,7 +1081,7 @@ def build_atom_feed(cfg: dict, baseline: dict | None, snapshot: dict | None) -> 
         parts = [f"{z['name']}: {z['degraded_pct']:.1f}% ({z['degraded_aircraft']}/{z['unique_aircraft']})" for z in snapshot["zones"]]
         summary = html.escape(" · ".join(parts))
         entries.append(f"""  <entry>
-    <title>{title} · Live Snapshot ({ts[:16]}Z)</title>
+    <title>{title} · Snapshot ({ts[:16]}Z)</title>
     <id>urn:baltic-gnss:snapshot:{ts}</id>
     <updated>{now_iso}</updated>
     <link href="{html.escape(site_url)}" />

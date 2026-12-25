@@ -1,8 +1,7 @@
 Baltic GNSS Monitor · 2026-12-24
 
-• Southern Baltic: 45.1% (90d med 44.3%, n=335)
-• Central Baltic: 61.1% (90d med 55.9%, n=270)
-• Gulf of Finland: 64.9% (90d med 68.3%, n=171)
-• Control · Kattegat: 2.1% (n=292)
+• Baltic Sea: 427 affected flights (55.0%)
+• 19d total: 9,972 events (~525/day, 53.2%)
+• Kattegat control: 6 (2.1%)
 
-Method & CSV (adsb.lol · ODbL 1.0): https://open-baseline.github.io/baltic-gnss-monitor/
+Open CSV & method (adsb.lol · ODbL 1.0): https://open-baseline.github.io/baltic-gnss-monitor/
