@@ -71,3 +71,7 @@ date,zone_id,zone_name,role,unique_aircraft,degraded_aircraft,severe_aircraft,ml
 2026-12-23,central_baltic,Central Baltic,target,366,218,186,53,205,59.6,50.8
 2026-12-23,gulf_of_finland,Gulf of Finland,target,210,168,150,66,157,80.0,71.4
 2026-12-23,control_kattegat,Control · Kattegat,control,477,5,3,0,4,1.0,0.6
+2026-12-24,southern_baltic,Southern Baltic,target,335,151,119,48,144,45.1,35.5
+2026-12-24,central_baltic,Central Baltic,target,270,165,142,42,148,61.1,52.6
+2026-12-24,gulf_of_finland,Gulf of Finland,target,171,111,88,31,103,64.9,51.5
+2026-12-24,control_kattegat,Control · Kattegat,control,292,6,5,1,5,2.1,1.7
