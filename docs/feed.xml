@@ -3,8 +3,15 @@
   <title>Baltic GNSS Monitor</title>
   <subtitle>Independent open-data index of GNSS degradation over the Baltic Sea</subtitle>
   <id>urn:baltic-gnss:feed</id>
-  <updated>2026-12-25T10:08:52Z</updated>
+  <updated>2026-12-26T08:23:40Z</updated>
   <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
+  <entry>
+    <title>Baltic GNSS Monitor · 2026-12-25 (412 Baltic events)</title>
+    <id>urn:baltic-gnss:2026-12-25</id>
+    <updated>2026-12-25T06:00:00Z</updated>
+    <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
+    <summary>Baltic Sea: 412 events / 754 flights (54.6%) · Kattegat control: 3 (0.9%)</summary>
+  </entry>
   <entry>
     <title>Baltic GNSS Monitor · 2026-12-24 (427 Baltic events)</title>
     <id>urn:baltic-gnss:2026-12-24</id>
@@ -95,12 +102,5 @@
     <updated>2026-12-12T06:00:00Z</updated>
     <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
     <summary>Baltic Sea: 509 events / 969 flights (52.5%) · Kattegat control: 11 (2.7%)</summary>
-  </entry>
-  <entry>
-    <title>Baltic GNSS Monitor · 2026-12-11 (610 Baltic events)</title>
-    <id>urn:baltic-gnss:2026-12-11</id>
-    <updated>2026-12-11T06:00:00Z</updated>
-    <link href="https://open-baseline.github.io/baltic-gnss-monitor/" />
-    <summary>Baltic Sea: 610 events / 1104 flights (55.3%) · Kattegat control: 11 (2.2%)</summary>
   </entry>
 </feed>
