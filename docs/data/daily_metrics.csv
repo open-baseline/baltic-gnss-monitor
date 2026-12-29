@@ -1,4 +1,140 @@
 date,zone_id,zone_name,role,unique_aircraft,degraded_aircraft,severe_aircraft,mlat_fallback_aircraft,drop_in_zone_aircraft,degraded_pct,severe_pct
+2026-07-23,southern_baltic,Southern Baltic,target,490,312,282,101,301,63.7,57.6
+2026-07-23,central_baltic,Central Baltic,target,400,249,229,58,232,62.3,57.2
+2026-07-23,gulf_of_finland,Gulf of Finland,target,230,164,153,61,147,71.3,66.5
+2026-07-23,control_kattegat,Control · Kattegat,control,497,7,6,1,4,1.4,1.2
+2026-07-24,southern_baltic,Southern Baltic,target,527,336,297,102,319,63.8,56.4
+2026-07-24,central_baltic,Central Baltic,target,381,251,221,51,241,65.9,58.0
+2026-07-24,gulf_of_finland,Gulf of Finland,target,239,163,154,63,152,68.2,64.4
+2026-07-24,control_kattegat,Control · Kattegat,control,514,9,9,2,6,1.8,1.8
+2026-07-25,southern_baltic,Southern Baltic,target,495,312,281,131,301,63.0,56.8
+2026-07-25,central_baltic,Central Baltic,target,373,260,242,76,234,69.7,64.9
+2026-07-25,gulf_of_finland,Gulf of Finland,target,208,153,144,59,129,73.6,69.2
+2026-07-25,control_kattegat,Control · Kattegat,control,469,14,12,1,12,3.0,2.6
+2026-07-26,southern_baltic,Southern Baltic,target,541,320,278,101,299,59.1,51.4
+2026-07-26,central_baltic,Central Baltic,target,434,283,253,75,262,65.2,58.3
+2026-07-26,gulf_of_finland,Gulf of Finland,target,256,170,160,66,152,66.4,62.5
+2026-07-26,control_kattegat,Control · Kattegat,control,525,9,7,2,6,1.7,1.3
+2026-07-27,southern_baltic,Southern Baltic,target,577,356,317,126,341,61.7,54.9
+2026-07-27,central_baltic,Central Baltic,target,414,275,240,79,258,66.4,58.0
+2026-07-27,gulf_of_finland,Gulf of Finland,target,247,172,163,57,160,69.6,66.0
+2026-07-27,control_kattegat,Control · Kattegat,control,517,9,8,0,4,1.7,1.5
+2026-07-28,southern_baltic,Southern Baltic,target,481,291,255,109,278,60.5,53.0
+2026-07-28,central_baltic,Central Baltic,target,379,251,227,68,235,66.2,59.9
+2026-07-28,gulf_of_finland,Gulf of Finland,target,222,178,152,69,163,80.2,68.5
+2026-07-28,control_kattegat,Control · Kattegat,control,524,12,10,1,8,2.3,1.9
+2026-07-29,southern_baltic,Southern Baltic,target,529,311,279,122,291,58.8,52.7
+2026-07-29,central_baltic,Central Baltic,target,406,258,232,65,238,63.5,57.1
+2026-07-29,gulf_of_finland,Gulf of Finland,target,232,166,152,56,143,71.6,65.5
+2026-07-29,control_kattegat,Control · Kattegat,control,549,11,8,0,8,2.0,1.5
+2026-07-30,southern_baltic,Southern Baltic,target,555,306,269,120,292,55.1,48.5
+2026-07-30,central_baltic,Central Baltic,target,427,252,222,65,236,59.0,52.0
+2026-07-30,gulf_of_finland,Gulf of Finland,target,248,167,155,61,146,67.3,62.5
+2026-07-30,control_kattegat,Control · Kattegat,control,572,22,15,3,12,3.8,2.6
+2026-07-31,southern_baltic,Southern Baltic,target,593,336,291,118,323,56.7,49.1
+2026-07-31,central_baltic,Central Baltic,target,444,274,250,88,257,61.7,56.3
+2026-07-31,gulf_of_finland,Gulf of Finland,target,241,157,145,59,142,65.1,60.2
+2026-07-31,control_kattegat,Control · Kattegat,control,528,11,7,1,9,2.1,1.3
+2026-08-01,southern_baltic,Southern Baltic,target,418,228,191,89,213,54.5,45.7
+2026-08-01,central_baltic,Central Baltic,target,281,178,162,42,160,63.3,57.7
+2026-08-01,gulf_of_finland,Gulf of Finland,target,178,104,96,44,90,58.4,53.9
+2026-08-01,control_kattegat,Control · Kattegat,control,360,8,7,2,6,2.2,1.9
+2026-08-02,southern_baltic,Southern Baltic,target,538,325,265,125,313,60.4,49.3
+2026-08-02,central_baltic,Central Baltic,target,407,264,230,59,249,64.9,56.5
+2026-08-02,gulf_of_finland,Gulf of Finland,target,236,166,147,59,152,70.3,62.3
+2026-08-02,control_kattegat,Control · Kattegat,control,519,14,12,1,6,2.7,2.3
+2026-08-03,southern_baltic,Southern Baltic,target,548,331,289,122,314,60.4,52.7
+2026-08-03,central_baltic,Central Baltic,target,418,265,236,55,249,63.4,56.5
+2026-08-03,gulf_of_finland,Gulf of Finland,target,256,176,162,63,154,68.8,63.3
+2026-08-03,control_kattegat,Control · Kattegat,control,545,3,2,1,2,0.6,0.4
+2026-08-04,southern_baltic,Southern Baltic,target,505,288,239,93,272,57.0,47.3
+2026-08-04,central_baltic,Central Baltic,target,389,244,217,56,233,62.7,55.8
+2026-08-04,gulf_of_finland,Gulf of Finland,target,227,163,153,58,144,71.8,67.4
+2026-08-04,control_kattegat,Control · Kattegat,control,520,9,7,1,5,1.7,1.3
+2026-08-05,southern_baltic,Southern Baltic,target,569,285,238,90,262,50.1,41.8
+2026-08-05,central_baltic,Central Baltic,target,426,259,229,54,237,60.8,53.8
+2026-08-05,gulf_of_finland,Gulf of Finland,target,255,178,160,74,158,69.8,62.7
+2026-08-05,control_kattegat,Control · Kattegat,control,562,28,22,5,22,5.0,3.9
+2026-08-06,southern_baltic,Southern Baltic,target,573,297,249,94,279,51.8,43.5
+2026-08-06,central_baltic,Central Baltic,target,420,260,233,58,240,61.9,55.5
+2026-08-06,gulf_of_finland,Gulf of Finland,target,221,185,175,71,170,83.7,79.2
+2026-08-06,control_kattegat,Control · Kattegat,control,551,11,10,0,8,2.0,1.8
+2026-08-07,southern_baltic,Southern Baltic,target,563,283,237,97,269,50.3,42.1
+2026-08-07,central_baltic,Central Baltic,target,409,257,231,62,245,62.8,56.5
+2026-08-07,gulf_of_finland,Gulf of Finland,target,230,166,156,58,152,72.2,67.8
+2026-08-07,control_kattegat,Control · Kattegat,control,571,10,9,2,8,1.8,1.6
+2026-08-08,southern_baltic,Southern Baltic,target,527,322,279,130,308,61.1,52.9
+2026-08-08,central_baltic,Central Baltic,target,391,253,222,65,239,64.7,56.8
+2026-08-08,gulf_of_finland,Gulf of Finland,target,219,152,134,56,132,69.4,61.2
+2026-08-08,control_kattegat,Control · Kattegat,control,497,19,16,4,14,3.8,3.2
+2026-08-09,southern_baltic,Southern Baltic,target,416,236,209,88,215,56.7,50.2
+2026-08-09,central_baltic,Central Baltic,target,285,170,156,48,153,59.6,54.7
+2026-08-09,gulf_of_finland,Gulf of Finland,target,173,124,113,43,102,71.7,65.3
+2026-08-09,control_kattegat,Control · Kattegat,control,415,11,8,0,8,2.7,1.9
+2026-08-10,southern_baltic,Southern Baltic,target,546,296,252,96,281,54.2,46.2
+2026-08-10,central_baltic,Central Baltic,target,404,237,218,74,223,58.7,54.0
+2026-08-10,gulf_of_finland,Gulf of Finland,target,236,149,137,53,130,63.1,58.1
+2026-08-10,control_kattegat,Control · Kattegat,control,558,10,4,0,9,1.8,0.7
+2026-08-11,southern_baltic,Southern Baltic,target,530,285,235,105,262,53.8,44.3
+2026-08-11,central_baltic,Central Baltic,target,438,271,238,63,250,61.9,54.3
+2026-08-11,gulf_of_finland,Gulf of Finland,target,245,175,163,70,158,71.4,66.5
+2026-08-11,control_kattegat,Control · Kattegat,control,527,24,18,6,19,4.6,3.4
+2026-08-12,southern_baltic,Southern Baltic,target,512,241,196,80,223,47.1,38.3
+2026-08-12,central_baltic,Central Baltic,target,403,256,227,53,230,63.5,56.3
+2026-08-12,gulf_of_finland,Gulf of Finland,target,213,130,118,55,115,61.0,55.4
+2026-08-12,control_kattegat,Control · Kattegat,control,493,23,12,1,14,4.7,2.4
+2026-08-13,southern_baltic,Southern Baltic,target,481,223,180,78,209,46.4,37.4
+2026-08-13,central_baltic,Central Baltic,target,373,227,205,45,203,60.9,55.0
+2026-08-13,gulf_of_finland,Gulf of Finland,target,218,152,135,65,146,69.7,61.9
+2026-08-13,control_kattegat,Control · Kattegat,control,486,7,3,0,6,1.4,0.6
+2026-08-14,southern_baltic,Southern Baltic,target,544,267,227,101,255,49.1,41.7
+2026-08-14,central_baltic,Central Baltic,target,431,257,232,101,238,59.6,53.8
+2026-08-14,gulf_of_finland,Gulf of Finland,target,270,192,179,82,170,71.1,66.3
+2026-08-14,control_kattegat,Control · Kattegat,control,586,11,8,1,7,1.9,1.4
+2026-08-15,southern_baltic,Southern Baltic,target,553,256,220,105,237,46.3,39.8
+2026-08-15,central_baltic,Central Baltic,target,402,271,242,75,248,67.4,60.2
+2026-08-15,gulf_of_finland,Gulf of Finland,target,234,192,180,80,171,82.1,76.9
+2026-08-15,control_kattegat,Control · Kattegat,control,511,6,5,1,5,1.2,1.0
+2026-08-16,southern_baltic,Southern Baltic,target,582,272,222,101,256,46.7,38.1
+2026-08-16,central_baltic,Central Baltic,target,437,277,254,88,256,63.4,58.1
+2026-08-16,gulf_of_finland,Gulf of Finland,target,252,183,173,83,169,72.6,68.7
+2026-08-16,control_kattegat,Control · Kattegat,control,575,11,8,2,11,1.9,1.4
+2026-08-17,southern_baltic,Southern Baltic,target,551,250,213,90,236,45.4,38.7
+2026-08-17,central_baltic,Central Baltic,target,436,281,258,67,260,64.4,59.2
+2026-08-17,gulf_of_finland,Gulf of Finland,target,267,191,171,85,180,71.5,64.0
+2026-08-17,control_kattegat,Control · Kattegat,control,569,10,8,0,7,1.8,1.4
+2026-08-18,southern_baltic,Southern Baltic,target,482,255,218,99,242,52.9,45.2
+2026-08-18,central_baltic,Central Baltic,target,399,270,242,89,252,67.7,60.7
+2026-08-18,gulf_of_finland,Gulf of Finland,target,235,164,150,65,145,69.8,63.8
+2026-08-18,control_kattegat,Control · Kattegat,control,578,15,11,3,13,2.6,1.9
+2026-08-19,southern_baltic,Southern Baltic,target,479,217,173,70,197,45.3,36.1
+2026-08-19,central_baltic,Central Baltic,target,410,247,224,75,233,60.2,54.6
+2026-08-19,gulf_of_finland,Gulf of Finland,target,233,174,155,66,158,74.7,66.5
+2026-08-19,control_kattegat,Control · Kattegat,control,497,9,5,0,6,1.8,1.0
+2026-08-20,southern_baltic,Southern Baltic,target,535,273,230,96,251,51.0,43.0
+2026-08-20,central_baltic,Central Baltic,target,442,277,250,88,252,62.7,56.6
+2026-08-20,gulf_of_finland,Gulf of Finland,target,270,215,200,106,192,79.6,74.1
+2026-08-20,control_kattegat,Control · Kattegat,control,564,9,8,2,4,1.6,1.4
+2026-08-21,southern_baltic,Southern Baltic,target,524,323,279,117,304,61.6,53.2
+2026-08-21,central_baltic,Central Baltic,target,412,270,238,90,252,65.5,57.8
+2026-08-21,gulf_of_finland,Gulf of Finland,target,254,175,152,66,158,68.9,59.8
+2026-08-21,control_kattegat,Control · Kattegat,control,543,10,8,1,4,1.8,1.5
+2026-08-22,southern_baltic,Southern Baltic,target,530,308,280,132,287,58.1,52.8
+2026-08-22,central_baltic,Central Baltic,target,391,278,252,108,261,71.1,64.5
+2026-08-22,gulf_of_finland,Gulf of Finland,target,227,164,147,74,143,72.2,64.8
+2026-08-22,control_kattegat,Control · Kattegat,control,476,11,9,0,7,2.3,1.9
+2026-08-23,southern_baltic,Southern Baltic,target,520,296,256,112,282,56.9,49.2
+2026-08-23,central_baltic,Central Baltic,target,424,272,255,106,254,64.2,60.1
+2026-08-23,gulf_of_finland,Gulf of Finland,target,267,187,170,84,164,70.0,63.7
+2026-08-23,control_kattegat,Control · Kattegat,control,524,20,16,1,16,3.8,3.1
+2026-08-24,southern_baltic,Southern Baltic,target,516,304,248,108,290,58.9,48.1
+2026-08-24,central_baltic,Central Baltic,target,424,256,239,104,243,60.4,56.4
+2026-08-24,gulf_of_finland,Gulf of Finland,target,269,199,176,90,183,74.0,65.4
+2026-08-24,control_kattegat,Control · Kattegat,control,492,11,9,3,8,2.2,1.8
+2026-08-25,southern_baltic,Southern Baltic,target,470,257,212,92,247,54.7,45.1
+2026-08-25,central_baltic,Central Baltic,target,380,252,226,94,234,66.3,59.5
+2026-08-25,gulf_of_finland,Gulf of Finland,target,242,185,167,84,160,76.4,69.0
+2026-08-25,control_kattegat,Control · Kattegat,control,532,14,10,3,10,2.6,1.9
 2026-08-26,southern_baltic,Southern Baltic,target,535,297,251,124,283,55.5,46.9
 2026-08-26,central_baltic,Central Baltic,target,408,264,235,106,243,64.7,57.6
 2026-08-26,gulf_of_finland,Gulf of Finland,target,243,183,171,91,167,75.3,70.4
@@ -495,3 +631,7 @@ date,zone_id,zone_name,role,unique_aircraft,degraded_aircraft,severe_aircraft,ml
 2026-12-27,central_baltic,Central Baltic,target,391,232,198,66,213,59.3,50.6
 2026-12-27,gulf_of_finland,Gulf of Finland,target,239,183,166,68,172,76.6,69.5
 2026-12-27,control_kattegat,Control · Kattegat,control,487,7,7,0,5,1.4,1.4
+2026-12-28,southern_baltic,Southern Baltic,target,438,192,157,67,189,43.8,35.8
+2026-12-28,central_baltic,Central Baltic,target,368,194,181,78,182,52.7,49.2
+2026-12-28,gulf_of_finland,Gulf of Finland,target,217,135,121,48,130,62.2,55.8
+2026-12-28,control_kattegat,Control · Kattegat,control,451,8,8,1,5,1.8,1.8

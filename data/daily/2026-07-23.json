@@ -1,0 +1,1098 @@
+{
+  "date": "2026-07-23",
+  "source_tag": "v2026.07.23-planes-readsb-prod-0",
+  "license": "ODbL 1.0 (adsb.lol)",
+  "generated_at_utc": "2026-12-29T09:02:14.131492+00:00",
+  "traces_scanned": 87825,
+  "traces_in_region": 1856,
+  "zones": [
+    {
+      "id": "southern_baltic",
+      "name": "Southern Baltic",
+      "subtitle": "Bornholm \u2013 Gdansk \u2013 Kaliningrad",
+      "role": "target",
+      "unique_aircraft": 490,
+      "degraded_aircraft": 312,
+      "severe_aircraft": 282,
+      "mlat_fallback_aircraft": 101,
+      "drop_in_zone_aircraft": 301,
+      "degraded_pct": 63.7,
+      "severe_pct": 57.6,
+      "hourly_utc": [
+        {
+          "hour_utc": 0,
+          "unique": 2,
+          "degraded": 1,
+          "degraded_pct": 50.0
+        },
+        {
+          "hour_utc": 1,
+          "unique": 3,
+          "degraded": 2,
+          "degraded_pct": 66.7
+        },
+        {
+          "hour_utc": 2,
+          "unique": 3,
+          "degraded": 2,
+          "degraded_pct": 66.7
+        },
+        {
+          "hour_utc": 3,
+          "unique": 11,
+          "degraded": 8,
+          "degraded_pct": 72.7
+        },
+        {
+          "hour_utc": 4,
+          "unique": 27,
+          "degraded": 22,
+          "degraded_pct": 81.5
+        },
+        {
+          "hour_utc": 5,
+          "unique": 51,
+          "degraded": 29,
+          "degraded_pct": 56.9
+        },
+        {
+          "hour_utc": 6,
+          "unique": 47,
+          "degraded": 25,
+          "degraded_pct": 53.2
+        },
+        {
+          "hour_utc": 7,
+          "unique": 38,
+          "degraded": 23,
+          "degraded_pct": 60.5
+        },
+        {
+          "hour_utc": 8,
+          "unique": 48,
+          "degraded": 21,
+          "degraded_pct": 43.8
+        },
+        {
+          "hour_utc": 9,
+          "unique": 69,
+          "degraded": 28,
+          "degraded_pct": 40.6
+        },
+        {
+          "hour_utc": 10,
+          "unique": 60,
+          "degraded": 23,
+          "degraded_pct": 38.3
+        },
+        {
+          "hour_utc": 11,
+          "unique": 63,
+          "degraded": 22,
+          "degraded_pct": 34.9
+        },
+        {
+          "hour_utc": 12,
+          "unique": 78,
+          "degraded": 32,
+          "degraded_pct": 41.0
+        },
+        {
+          "hour_utc": 13,
+          "unique": 78,
+          "degraded": 46,
+          "degraded_pct": 59.0
+        },
+        {
+          "hour_utc": 14,
+          "unique": 63,
+          "degraded": 32,
+          "degraded_pct": 50.8
+        },
+        {
+          "hour_utc": 15,
+          "unique": 48,
+          "degraded": 19,
+          "degraded_pct": 39.6
+        },
+        {
+          "hour_utc": 16,
+          "unique": 52,
+          "degraded": 23,
+          "degraded_pct": 44.2
+        },
+        {
+          "hour_utc": 17,
+          "unique": 57,
+          "degraded": 22,
+          "degraded_pct": 38.6
+        },
+        {
+          "hour_utc": 18,
+          "unique": 48,
+          "degraded": 26,
+          "degraded_pct": 54.2
+        },
+        {
+          "hour_utc": 19,
+          "unique": 55,
+          "degraded": 23,
+          "degraded_pct": 41.8
+        },
+        {
+          "hour_utc": 20,
+          "unique": 48,
+          "degraded": 28,
+          "degraded_pct": 58.3
+        },
+        {
+          "hour_utc": 21,
+          "unique": 19,
+          "degraded": 14,
+          "degraded_pct": 73.7
+        },
+        {
+          "hour_utc": 22,
+          "unique": 13,
+          "degraded": 11,
+          "degraded_pct": 84.6
+        },
+        {
+          "hour_utc": 23,
+          "unique": 6,
+          "degraded": 6,
+          "degraded_pct": 100.0
+        }
+      ],
+      "affected_samples": [
+        {
+          "hex": "4b9e45",
+          "flight": "STW247",
+          "type": "A21N",
+          "alt_ft": 22150,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 54.002,
+          "lon": 19.357
+        },
+        {
+          "hex": "4acab0",
+          "flight": "SAS4638",
+          "type": "A20N",
+          "alt_ft": 38000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 54.001,
+          "lon": 17.465
+        },
+        {
+          "hex": "4d241c",
+          "flight": "WZZ88HV",
+          "type": "A21N",
+          "alt_ft": 36000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 54.857,
+          "lon": 20.268
+        },
+        {
+          "hex": "3c64a2",
+          "flight": "DLH2CF",
+          "type": "A21N",
+          "alt_ft": 34000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 56.193,
+          "lon": 16.077
+        },
+        {
+          "hex": "48af00",
+          "flight": "LOT4HL",
+          "type": "B38M",
+          "alt_ft": 41000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 56.184,
+          "lon": 16.32
+        },
+        {
+          "hex": "782293",
+          "flight": "CKK203",
+          "type": "B77L",
+          "alt_ft": 32000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 56.191,
+          "lon": 15.145
+        },
+        {
+          "hex": "4cad93",
+          "flight": "SAS2737",
+          "type": "A20N",
+          "alt_ft": 37975,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 56.156,
+          "lon": 15.355
+        },
+        {
+          "hex": "4aca93",
+          "flight": "NSZ3562",
+          "type": "B38M",
+          "alt_ft": 26450,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 54.95,
+          "lon": 14.027
+        },
+        {
+          "hex": "461fa8",
+          "flight": "FIN3AW",
+          "type": "A321",
+          "alt_ft": 38000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 56.056,
+          "lon": 17.005
+        },
+        {
+          "hex": "3c64a8",
+          "flight": "DLH9WF",
+          "type": "A21N",
+          "alt_ft": 36975,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 54.028,
+          "lon": 14.802
+        }
+      ]
+    },
+    {
+      "id": "central_baltic",
+      "name": "Central Baltic",
+      "subtitle": "Gotland \u2013 Lithuania \u2013 Latvia \u2013 Estonia",
+      "role": "target",
+      "unique_aircraft": 400,
+      "degraded_aircraft": 249,
+      "severe_aircraft": 229,
+      "mlat_fallback_aircraft": 58,
+      "drop_in_zone_aircraft": 232,
+      "degraded_pct": 62.3,
+      "severe_pct": 57.2,
+      "hourly_utc": [
+        {
+          "hour_utc": 0,
+          "unique": 1,
+          "degraded": 1,
+          "degraded_pct": 100.0
+        },
+        {
+          "hour_utc": 1,
+          "unique": 3,
+          "degraded": 3,
+          "degraded_pct": 100.0
+        },
+        {
+          "hour_utc": 2,
+          "unique": 6,
+          "degraded": 5,
+          "degraded_pct": 83.3
+        },
+        {
+          "hour_utc": 3,
+          "unique": 15,
+          "degraded": 12,
+          "degraded_pct": 80.0
+        },
+        {
+          "hour_utc": 4,
+          "unique": 32,
+          "degraded": 22,
+          "degraded_pct": 68.8
+        },
+        {
+          "hour_utc": 5,
+          "unique": 34,
+          "degraded": 15,
+          "degraded_pct": 44.1
+        },
+        {
+          "hour_utc": 6,
+          "unique": 43,
+          "degraded": 20,
+          "degraded_pct": 46.5
+        },
+        {
+          "hour_utc": 7,
+          "unique": 39,
+          "degraded": 17,
+          "degraded_pct": 43.6
+        },
+        {
+          "hour_utc": 8,
+          "unique": 43,
+          "degraded": 23,
+          "degraded_pct": 53.5
+        },
+        {
+          "hour_utc": 9,
+          "unique": 51,
+          "degraded": 19,
+          "degraded_pct": 37.3
+        },
+        {
+          "hour_utc": 10,
+          "unique": 59,
+          "degraded": 26,
+          "degraded_pct": 44.1
+        },
+        {
+          "hour_utc": 11,
+          "unique": 81,
+          "degraded": 33,
+          "degraded_pct": 40.7
+        },
+        {
+          "hour_utc": 12,
+          "unique": 72,
+          "degraded": 30,
+          "degraded_pct": 41.7
+        },
+        {
+          "hour_utc": 13,
+          "unique": 74,
+          "degraded": 35,
+          "degraded_pct": 47.3
+        },
+        {
+          "hour_utc": 14,
+          "unique": 87,
+          "degraded": 42,
+          "degraded_pct": 48.3
+        },
+        {
+          "hour_utc": 15,
+          "unique": 57,
+          "degraded": 28,
+          "degraded_pct": 49.1
+        },
+        {
+          "hour_utc": 16,
+          "unique": 44,
+          "degraded": 15,
+          "degraded_pct": 34.1
+        },
+        {
+          "hour_utc": 17,
+          "unique": 37,
+          "degraded": 22,
+          "degraded_pct": 59.5
+        },
+        {
+          "hour_utc": 18,
+          "unique": 32,
+          "degraded": 17,
+          "degraded_pct": 53.1
+        },
+        {
+          "hour_utc": 19,
+          "unique": 36,
+          "degraded": 15,
+          "degraded_pct": 41.7
+        },
+        {
+          "hour_utc": 20,
+          "unique": 29,
+          "degraded": 21,
+          "degraded_pct": 72.4
+        },
+        {
+          "hour_utc": 21,
+          "unique": 15,
+          "degraded": 12,
+          "degraded_pct": 80.0
+        },
+        {
+          "hour_utc": 22,
+          "unique": 14,
+          "degraded": 12,
+          "degraded_pct": 85.7
+        },
+        {
+          "hour_utc": 23,
+          "unique": 2,
+          "degraded": 2,
+          "degraded_pct": 100.0
+        }
+      ],
+      "affected_samples": [
+        {
+          "hex": "48c232",
+          "flight": "RYR8588",
+          "type": "B738",
+          "alt_ft": 36000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 56.764,
+          "lon": 17.551
+        },
+        {
+          "hex": "3c64a2",
+          "flight": "DLH2CF",
+          "type": "A21N",
+          "alt_ft": 34000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 58.993,
+          "lon": 20.412
+        },
+        {
+          "hex": "46b8a2",
+          "flight": "AEE7RN",
+          "type": "A20N",
+          "alt_ft": 37975,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 58.216,
+          "lon": 20.479
+        },
+        {
+          "hex": "782293",
+          "flight": "CKK203",
+          "type": "B77L",
+          "alt_ft": 32000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 58.708,
+          "lon": 24.478
+        },
+        {
+          "hex": "4cad93",
+          "flight": "SAS2738",
+          "type": "A20N",
+          "alt_ft": 38025,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 56.819,
+          "lon": 17.53
+        },
+        {
+          "hex": "4aca93",
+          "flight": "NSZ3806",
+          "type": "B38M",
+          "alt_ft": 38000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 57.148,
+          "lon": 17.502
+        },
+        {
+          "hex": "461fa8",
+          "flight": "FIN3AW",
+          "type": "A321",
+          "alt_ft": 33750,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 59.0,
+          "lon": 22.721
+        },
+        {
+          "hex": "3c64a8",
+          "flight": "DLH9WF",
+          "type": "A21N",
+          "alt_ft": 24850,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 58.296,
+          "lon": 17.508
+        },
+        {
+          "hex": "45ab21",
+          "flight": "FIN8KT",
+          "type": "B738",
+          "alt_ft": 36275,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 58.988,
+          "lon": 22.754
+        },
+        {
+          "hex": "461f69",
+          "flight": "FIN5DM",
+          "type": "A320",
+          "alt_ft": 28225,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 58.984,
+          "lon": 24.33
+        }
+      ]
+    },
+    {
+      "id": "gulf_of_finland",
+      "name": "Gulf of Finland",
+      "subtitle": "Helsinki \u2013 Tallinn \u2013 St. Petersburg axis",
+      "role": "target",
+      "unique_aircraft": 230,
+      "degraded_aircraft": 164,
+      "severe_aircraft": 153,
+      "mlat_fallback_aircraft": 61,
+      "drop_in_zone_aircraft": 147,
+      "degraded_pct": 71.3,
+      "severe_pct": 66.5,
+      "hourly_utc": [
+        {
+          "hour_utc": 0,
+          "unique": 2,
+          "degraded": 2,
+          "degraded_pct": 100.0
+        },
+        {
+          "hour_utc": 1,
+          "unique": 4,
+          "degraded": 3,
+          "degraded_pct": 75.0
+        },
+        {
+          "hour_utc": 2,
+          "unique": 8,
+          "degraded": 7,
+          "degraded_pct": 87.5
+        },
+        {
+          "hour_utc": 3,
+          "unique": 19,
+          "degraded": 16,
+          "degraded_pct": 84.2
+        },
+        {
+          "hour_utc": 4,
+          "unique": 26,
+          "degraded": 18,
+          "degraded_pct": 69.2
+        },
+        {
+          "hour_utc": 5,
+          "unique": 30,
+          "degraded": 23,
+          "degraded_pct": 76.7
+        },
+        {
+          "hour_utc": 6,
+          "unique": 29,
+          "degraded": 22,
+          "degraded_pct": 75.9
+        },
+        {
+          "hour_utc": 7,
+          "unique": 23,
+          "degraded": 17,
+          "degraded_pct": 73.9
+        },
+        {
+          "hour_utc": 8,
+          "unique": 27,
+          "degraded": 17,
+          "degraded_pct": 63.0
+        },
+        {
+          "hour_utc": 9,
+          "unique": 32,
+          "degraded": 11,
+          "degraded_pct": 34.4
+        },
+        {
+          "hour_utc": 10,
+          "unique": 29,
+          "degraded": 8,
+          "degraded_pct": 27.6
+        },
+        {
+          "hour_utc": 11,
+          "unique": 51,
+          "degraded": 9,
+          "degraded_pct": 17.6
+        },
+        {
+          "hour_utc": 12,
+          "unique": 43,
+          "degraded": 14,
+          "degraded_pct": 32.6
+        },
+        {
+          "hour_utc": 13,
+          "unique": 53,
+          "degraded": 12,
+          "degraded_pct": 22.6
+        },
+        {
+          "hour_utc": 14,
+          "unique": 59,
+          "degraded": 13,
+          "degraded_pct": 22.0
+        },
+        {
+          "hour_utc": 15,
+          "unique": 37,
+          "degraded": 8,
+          "degraded_pct": 21.6
+        },
+        {
+          "hour_utc": 16,
+          "unique": 37,
+          "degraded": 13,
+          "degraded_pct": 35.1
+        },
+        {
+          "hour_utc": 17,
+          "unique": 29,
+          "degraded": 20,
+          "degraded_pct": 69.0
+        },
+        {
+          "hour_utc": 18,
+          "unique": 12,
+          "degraded": 10,
+          "degraded_pct": 83.3
+        },
+        {
+          "hour_utc": 19,
+          "unique": 20,
+          "degraded": 13,
+          "degraded_pct": 65.0
+        },
+        {
+          "hour_utc": 20,
+          "unique": 17,
+          "degraded": 15,
+          "degraded_pct": 88.2
+        },
+        {
+          "hour_utc": 21,
+          "unique": 9,
+          "degraded": 8,
+          "degraded_pct": 88.9
+        },
+        {
+          "hour_utc": 22,
+          "unique": 14,
+          "degraded": 11,
+          "degraded_pct": 78.6
+        },
+        {
+          "hour_utc": 23,
+          "unique": 3,
+          "degraded": 3,
+          "degraded_pct": 100.0
+        }
+      ],
+      "affected_samples": [
+        {
+          "hex": "461fa8",
+          "flight": "FIN3AW",
+          "type": "A321",
+          "alt_ft": 10100,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 60.17,
+          "lon": 24.555
+        },
+        {
+          "hex": "461f56",
+          "flight": "FIN80",
+          "type": "A359",
+          "alt_ft": 28525,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 59.033,
+          "lon": 24.926
+        },
+        {
+          "hex": "461f69",
+          "flight": "FIN5DM",
+          "type": "A320",
+          "alt_ft": 10000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 60.049,
+          "lon": 24.766
+        },
+        {
+          "hex": "4aca87",
+          "flight": "NSZ2766",
+          "type": "B38M",
+          "alt_ft": 10125,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 60.212,
+          "lon": 24.363
+        },
+        {
+          "hex": "461f4b",
+          "flight": "FIN132",
+          "type": "A359",
+          "alt_ft": 17050,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 60.032,
+          "lon": 27.479
+        },
+        {
+          "hex": "461f63",
+          "flight": "FIN75D",
+          "type": "A320",
+          "alt_ft": 24425,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 59.278,
+          "lon": 25.076
+        },
+        {
+          "hex": "4601fb",
+          "flight": "FIN322",
+          "type": "AT75",
+          "alt_ft": 19000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 60.985,
+          "lon": 24.391
+        },
+        {
+          "hex": "8940c4",
+          "flight": "BCS3612",
+          "type": "B763",
+          "alt_ft": 34475,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 59.466,
+          "lon": 22.311
+        },
+        {
+          "hex": "155bd3",
+          "flight": "SDM6322",
+          "type": "SU95",
+          "alt_ft": 35000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 59.268,
+          "lon": 22.015
+        },
+        {
+          "hex": "780851",
+          "flight": "CES289",
+          "type": "A332",
+          "alt_ft": 40000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 60.013,
+          "lon": 26.56
+        }
+      ]
+    },
+    {
+      "id": "control_kattegat",
+      "name": "Control \u00b7 Kattegat",
+      "subtitle": "Western reference zone (Jutland \u2013 Kattegat)",
+      "role": "control",
+      "unique_aircraft": 497,
+      "degraded_aircraft": 7,
+      "severe_aircraft": 6,
+      "mlat_fallback_aircraft": 1,
+      "drop_in_zone_aircraft": 4,
+      "degraded_pct": 1.4,
+      "severe_pct": 1.2,
+      "hourly_utc": [
+        {
+          "hour_utc": 0,
+          "unique": 2,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 1,
+          "unique": 6,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 2,
+          "unique": 7,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 3,
+          "unique": 11,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 4,
+          "unique": 37,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 5,
+          "unique": 50,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 6,
+          "unique": 45,
+          "degraded": 1,
+          "degraded_pct": 2.2
+        },
+        {
+          "hour_utc": 7,
+          "unique": 45,
+          "degraded": 1,
+          "degraded_pct": 2.2
+        },
+        {
+          "hour_utc": 8,
+          "unique": 57,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 9,
+          "unique": 56,
+          "degraded": 1,
+          "degraded_pct": 1.8
+        },
+        {
+          "hour_utc": 10,
+          "unique": 62,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 11,
+          "unique": 69,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 12,
+          "unique": 55,
+          "degraded": 1,
+          "degraded_pct": 1.8
+        },
+        {
+          "hour_utc": 13,
+          "unique": 63,
+          "degraded": 1,
+          "degraded_pct": 1.6
+        },
+        {
+          "hour_utc": 14,
+          "unique": 62,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 15,
+          "unique": 64,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 16,
+          "unique": 60,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 17,
+          "unique": 50,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 18,
+          "unique": 42,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 19,
+          "unique": 41,
+          "degraded": 2,
+          "degraded_pct": 4.9
+        },
+        {
+          "hour_utc": 20,
+          "unique": 39,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 21,
+          "unique": 38,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 22,
+          "unique": 12,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        },
+        {
+          "hour_utc": 23,
+          "unique": 7,
+          "degraded": 0,
+          "degraded_pct": 0.0
+        }
+      ],
+      "affected_samples": [
+        {
+          "hex": "7820d7",
+          "flight": "CSC9605",
+          "type": "A333",
+          "alt_ft": 38000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": true,
+          "drop_in_zone": true,
+          "lat": 55.97,
+          "lon": 12.185
+        },
+        {
+          "hex": "8964a1",
+          "flight": "UAE3U",
+          "type": "B77W",
+          "alt_ft": 32000,
+          "min_nic": 0,
+          "min_nac_p": 9,
+          "mlat_fallback": false,
+          "drop_in_zone": true,
+          "lat": 55.524,
+          "lon": 11.72
+        },
+        {
+          "hex": "4ca811",
+          "flight": "RYR75VP",
+          "type": "B738",
+          "alt_ft": 38000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": false,
+          "drop_in_zone": true,
+          "lat": 55.598,
+          "lon": 12.166
+        },
+        {
+          "hex": "4cad4f",
+          "flight": "RYR6432",
+          "type": "B38M",
+          "alt_ft": 37000,
+          "min_nic": 6,
+          "min_nac_p": 9,
+          "mlat_fallback": false,
+          "drop_in_zone": true,
+          "lat": 56.225,
+          "lon": 8.56
+        },
+        {
+          "hex": "8880e7",
+          "flight": "HVN83",
+          "type": "A359",
+          "alt_ft": 40000,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": false,
+          "drop_in_zone": false,
+          "lat": 55.565,
+          "lon": 12.171
+        },
+        {
+          "hex": "45f0d4",
+          "flight": "OY9911",
+          "type": "\u2014",
+          "alt_ft": 10000,
+          "min_nic": 0,
+          "min_nac_p": 10,
+          "mlat_fallback": false,
+          "drop_in_zone": false,
+          "lat": 56.461,
+          "lon": 10.247
+        },
+        {
+          "hex": "45b423",
+          "flight": "SRR901",
+          "type": "B77L",
+          "alt_ft": 10175,
+          "min_nic": 0,
+          "min_nac_p": 0,
+          "mlat_fallback": false,
+          "drop_in_zone": false,
+          "lat": 55.706,
+          "lon": 9.534
+        }
+      ]
+    }
+  ]
+}
