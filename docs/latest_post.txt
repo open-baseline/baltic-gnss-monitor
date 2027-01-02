@@ -1,7 +1,7 @@
 Baltic GNSS Monitor · 2026-12-30
 
 • Baltic Sea: 537 affected flights (54.9%)
-• 264d total: 169,545 events (~642/day, 59.1%)
+• 299d total: 188,122 events (~629/day, 58.4%)
 • Kattegat control: 7 (1.5%)
 
 Open CSV & method (adsb.lol · ODbL 1.0): https://open-baseline.github.io/baltic-gnss-monitor/
